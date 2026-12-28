@@ -774,85 +774,94 @@ Login to Account
 
 </div>
 
-<!-- SERVICES PAGE -->
 
+<!-- SERVICES PAGE -->
 <div id="servicesPage" class="app-page">
 
-<div class="page-heading">
-<h2>Our Services</h2>
-<p>Select a service to continue.</p>
-</div>
+  <div class="page-heading">
+    <h2>Our Services</h2>
+    <p>Select a service to continue.</p>
+  </div>
 
-<div class="service-list">
+  <div class="service-list">
 
-<div class="service-option" data-service="Airtime">
-<div>📱</div>
-<h3>Airtime</h3>
-<p>Buy airtime instantly</p>
-</div>
+    <div class="service-option" data-service="Airtime">
+      <div>📱</div>
+      <h3>Airtime</h3>
+      <p>Buy airtime instantly</p>
+    </div>
 
-<div class="service-option" data-service="Data">
-<div>🌐</div>
-<h3>Data</h3>
-<p>Purchase data bundles</p>
-</div>
+    <div class="service-option" data-service="Data">
+      <div>🌐</div>
+      <h3>Data</h3>
+      <p>Purchase data bundles</p>
+    </div>
 
-<div class="service-option" data-service="Electricity">
-<div>⚡</div>
-<h3>Electricity</h3>
-<p>Pay electricity bills</p>
-</div>
+    <div class="service-option" data-service="Electricity">
+      <div>⚡</div>
+      <h3>Electricity</h3>
+      <p>Pay electricity bills</p>
+    </div>
 
-<div class="service-option" data-service="Cable TV">
-<div>📺</div>
-<h3>Cable TV</h3>
-<p>Renew TV subscriptions</p>
-</div>
+    <div class="service-option" data-service="Cable TV">
+      <div>📺</div>
+      <h3>Cable TV</h3>
+      <p>Renew TV subscriptions</p>
+    </div>
 
-<div class="service-option" data-service="School PINs">
-<div>🎓</div>
-<h3>School PINs</h3>
-<p>Education examination PINs</p>
-</div>
+    <div class="service-option" data-service="School PINs">
+      <div>🎓</div>
+      <h3>School PINs</h3>
+      <p>Education examination PINs</p>
+    </div>
 
-<div class="service-option" data-service="Fund Wallet">
-<div>💳</div>
-<h3>Fund Wallet</h3>
-<p>Add money to your wallet</p>
-</div>
-
-</div>
-  <div id="airtimePurchaseForm" class="panel hidden">
-
-  <h3>Buy Airtime</h3>
-  <p class="muted">Recharge any Nigerian network.</p>
-
-  <label for="airtimeNetwork">Select Network</label>
-  <select id="airtimeNetwork">
-    <option value="">Choose network</option>
-    <option value="mtn">MTN</option>
-    <option value="airtel">Airtel</option>
-    <option value="glo">Glo</option>
-    <option value="etisalat">9mobile</option>
-  </select>
-
-  <label for="airtimePhone">Phone Number</label>
-  <input id="airtimePhone"
-         type="tel"
-         placeholder="Enter phone number">
-
-  <label for="airtimeAmount">Amount (₦)</label>
-  <input id="airtimeAmount"
-         type="number"
-         min="50"
-         placeholder="Enter amount">
-
-  <button id="airtimeContinueButton">
-    Continue
-  </button>
+    <div class="service-option" data-service="Fund Wallet">
+      <div>💳</div>
+      <h3>Fund Wallet</h3>
+      <p>Add money to your wallet</p>
+    </div>
 
   </div>
+</div>
+
+<!-- AIRTIME PAGE -->
+<div id="airtimePage" class="app-page">
+
+  <div class="page-heading">
+    <h2>Buy Airtime</h2>
+    <p>Recharge any Nigerian network.</p>
   </div>
+
+  <div id="airtimePurchaseForm" class="panel">
+
+    <label for="airtimeNetwork">Select Network</label>
+    <select id="airtimeNetwork">
+      <option value="">Choose network</option>
+      <option value="mtn">MTN</option>
+      <option value="airtel">Airtel</option>
+      <option value="glo">Glo</option>
+      <option value="etisalat">9mobile</option>
+    </select>
+
+    <label for="airtimePhone">Phone Number</label>
+    <input id="airtimePhone" type="tel"
+           placeholder="Enter phone number">
+
+    <label for="airtimeAmount">Amount (₦)</label>
+    <input id="airtimeAmount" type="number"
+           min="50" placeholder="Enter amount">
+
+    <button id="airtimeContinueButton" type="button">
+      Continue
+    </button>
+
+    <button id="backToServicesButton" type="button">
+      ← Back to Services
+    </button>
+
+  </div>
+</div>
+
 
 
 <!-- HISTORY PAGE -->
