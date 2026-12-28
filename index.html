@@ -1,246 +1,1583 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartPay — Pay Smart. Live Easy.</title>
-<style>
-:root{--green:#079b3b;--green2:#087d32;--pale:#e8f8ed;--ink:#172033;--muted:#667085;--line:#e2e7ec;--bg:#f5f8f6;--white:#fff;--shadow:0 8px 28px rgba(16,24,40,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}
-.app{max-width:1180px;margin:auto;min-height:100vh;display:grid;grid-template-columns:245px 1fr;background:#fff;box-shadow:var(--shadow)}
-.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:850;color:var(--green);padding:0 9px}.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-size:23px}.nav-label{font-size:11px;letter-spacing:1.1px;color:#98a2b3;font-weight:800;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:12px;color:#475467;font-weight:650;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:var(--pale);color:var(--green2)}.nav .ico{width:22px;text-align:center;font-size:18px}.sidebar-bottom{margin-top:auto;border:1px solid #d8f0df;background:#f4fcf6;padding:15px;border-radius:15px;font-size:13px;color:#476252}.main{min-width:0;background:#fbfcfb}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.topbar-title{font-size:18px;font-weight:750}.top-actions{display:flex;align-items:center;gap:17px}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:12px;width:40px;height:40px}.avatar{width:39px;height:39px;border-radius:50%;background:#d9f4e1;color:var(--green2);display:grid;place-items:center;font-weight:800}.content{padding:30px 34px 50px;max-width:1050px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:15px}.welcome h1{font-size:25px;margin:0 0 5px}.welcome p{margin:0;color:var(--muted);font-size:14px}.date-pill{border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:#667085;font-size:12px;background:#fff}.balance{background:linear-gradient(115deg,#079b3b,#087d32);color:#fff;border-radius:20px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:0 12px 25px rgba(7,155,59,.16)}.balance small{opacity:.83;font-weight:600}.balance h2{font-size:34px;margin:7px 0 0;letter-spacing:-1px}.balance .wallet-icon{font-size:34px;background:#ffffff24;border-radius:15px;padding:12px}.btn{border:0;border-radius:12px;padding:12px 19px;font-weight:750;transition:.15s}.btn:hover{transform:translateY(-1px)}.btn-white{background:#fff;color:var(--green2)}.btn-green{background:var(--green);color:#fff}.btn-outline{border:1.5px solid var(--green);color:var(--green2);background:#fff}.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 14px}.section-head h2{font-size:18px;margin:0}.section-head span{font-size:13px;color:var(--muted)}.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.service{border:1px solid var(--line);background:#fff;border-radius:16px;padding:20px 13px;text-align:left;min-height:142px;transition:.18s}.service:hover{border-color:var(--green);box-shadow:0 8px 22px rgba(7,155,59,.09);transform:translateY(-2px)}.service .sico{width:43px;height:43px;border-radius:13px;background:var(--pale);display:grid;place-items:center;font-size:22px;margin-bottom:13px}.service b{display:block;font-size:14px;margin-bottom:4px}.service small{color:var(--muted);font-size:12px}.lower-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:17px;margin-top:27px}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px}.panel h3{font-size:15px;margin:0 0 16px}.transaction{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #f0f2f4;gap:10px}.tx-left{display:flex;align-items:center;gap:11px}.tx-icon{width:37px;height:37px;border-radius:11px;background:#effaf2;display:grid;place-items:center}.tx-left b{display:block;font-size:13px}.tx-left small{font-size:11px;color:var(--muted)}.amount{font-size:13px;font-weight:750}.positive{color:var(--green2)}.quick-list{display:grid;gap:10px}.quick{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:650}.quick span:last-child{color:var(--green2)}
-.page-title{display:flex;align-items:center;gap:12px;margin-bottom:22px}.back{width:39px;height:39px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:20px}.page-title h1{font-size:23px;margin:0}.page-title p{margin:4px 0 0;color:var(--muted);font-size:13px}.form-card{max-width:650px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}.hero-icon{width:72px;height:72px;border-radius:22px;background:var(--pale);display:grid;place-items:center;font-size:34px;margin:0 auto 14px}.form-card h2{text-align:center;margin:0 0 5px;font-size:22px}.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 23px}.provider-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:20px}.provider{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff;text-align:left;font-weight:750;display:flex;align-items:center;gap:12px}.provider .logo{width:42px;height:42px;border-radius:12px;background:#f0f7f2;display:grid;place-items:center;font-size:21px}.provider .logo:has(svg){width:66px;min-width:66px;height:46px;background:#fff;padding:2px;border-radius:8px}.provider .logo svg{display:block;width:100%;height:100%;overflow:visible}.provider .logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.provider.selected{border:2px solid var(--green);background:#f4fcf6;padding:14px}.field{margin:15px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;padding:13px 14px;border:1px solid #d7dee5;border-radius:11px;outline:none;background:#fff}.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #079b3b18}.plans{display:grid;gap:9px;margin:17px 0}.plan{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}.plan.selected{border:1.5px solid var(--green);background:#f5fcf7}.plan strong{font-size:14px}.plan small{color:var(--muted)}.plan input{accent-color:var(--green)}.full{width:100%;margin-top:12px}.method{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;margin:9px 0;cursor:pointer}.method.selected{border:1.5px solid var(--green);background:#f4fcf6}.method .micon{font-size:22px}.method b{font-size:14px;display:block}.method small{font-size:12px;color:var(--muted)}.amount-box{font-size:30px;font-weight:850;text-align:center;padding:17px;border:1px solid #d7dee5;border-radius:12px;margin:12px 0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:#fff;border-radius:25px;padding:9px 13px;font-size:12px;font-weight:700}.chip.active{background:var(--green);color:#fff;border-color:var(--green)}.summary{border:1px solid var(--line);border-radius:13px;padding:14px;margin:17px 0}.sumrow{display:flex;justify-content:space-between;padding:7px 0;font-size:13px}.notice{background:#e8f8ed;color:#21683a;border-radius:11px;padding:12px;font-size:12px;margin:15px 0}.success{text-align:center;padding:15px 0}.success-mark{width:85px;height:85px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:48px;margin:0 auto 18px}.success h2{font-size:23px}.success p{color:var(--muted);line-height:1.55}.pin-code{background:#e8f8ed;border:1px solid #b8e8c5;padding:15px;border-radius:12px;font-size:20px;font-weight:850;letter-spacing:2px;margin:18px 0}.hidden{display:none!important}.mobile-nav{display:none}
-@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{height:64px;padding:0 18px}.content{padding:23px 18px 90px}.services{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.mobile-nav button{border:0;background:none;color:#667085;font-size:10px;display:grid;gap:3px;justify-items:center}.mobile-nav button span{font-size:19px}.mobile-nav button.active{color:var(--green);font-weight:800}.date-pill{display:none}}
-@media(max-width:480px){.welcome h1{font-size:21px}.balance{padding:19px}.balance h2{font-size:29px}.balance .btn{padding:10px 12px;font-size:12px}.form-card{padding:19px}.provider-grid{grid-template-columns:1fr}.service{min-height:130px;padding:15px 12px}}
-
-.auth-screen{min-height:100vh;background:radial-gradient(circle at 10% 5%,#e8f8ed 0,transparent 34%),#f7faf8;display:flex;align-items:center;justify-content:center;padding:28px 16px}
-.auth-wrap{width:min(100%,490px)}.auth-brand{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--green);font-size:27px;font-weight:850;margin-bottom:22px}.auth-card{background:#fff;border:1px solid #e4ebe6;border-radius:23px;padding:30px;box-shadow:0 18px 55px rgba(16,50,28,.09)}
-.auth-card h1{font-size:25px;text-align:center;margin:0 0 7px}.auth-intro{text-align:center;color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 24px}
-.auth-card .field{margin:14px 0}.auth-card .field label{font-size:12px}.auth-card .field input{padding:14px 13px}.auth-submit{width:100%;margin-top:13px;padding:14px}.auth-switch{text-align:center;color:var(--muted);font-size:13px;margin:19px 0 0}.text-link{border:0;background:none;color:var(--green2);font-weight:800;padding:4px}.auth-foot{text-align:center;color:#98a2b3;font-size:11px;margin:16px 0 0}.auth-error{display:none;background:#fff1f0;color:#b42318;border:1px solid #ffd5d2;padding:10px 12px;border-radius:10px;font-size:12px;margin:12px 0}
-.pin-dots{display:flex;justify-content:center;gap:12px;margin:22px 0}.pin-dots span{width:13px;height:13px;border-radius:50%;background:#e3e9e5}.pin-dots span.filled{background:var(--green)}
-@media(max-width:520px){.auth-card{padding:23px 19px}.auth-screen{align-items:flex-start;padding-top:32px}.auth-brand{margin-bottom:18px}}
-</style>
+<meta name="theme-color" content="#079b3b">
 <meta name="description" content="SmartPay — airtime, data, bills and wallet services.">
+<title>SmartPay — Pay Smart. Live Easy.</title>
+
+<style>
+:root{
+--green:#079b3b;--green2:#087d32;--pale:#e8f8ed;
+--ink:#172033;--muted:#667085;--line:#e2e7ec;
+--bg:#f5f8f6;--white:#fff;--shadow:0 8px 28px rgba(16,24,40,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1180px;margin:auto;min-height:100vh;display:grid;grid-template-columns:245px 1fr;background:#fff;box-shadow:var(--shadow)}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:25px}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:850;color:var(--green);padding:0 9px}
+.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-size:23px}
+.nav-label{font-size:11px;letter-spacing:1.1px;color:#98a2b3;font-weight:800;padding:0 12px;margin-bottom:7px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:12px;color:#475467;font-weight:650;display:flex;align-items:center;gap:12px}
+.nav button:hover,.nav button.active{background:var(--pale);color:var(--green2)}
+.nav .ico{width:22px;text-align:center;font-size:18px}
+.sidebar-bottom{margin-top:auto;border:1px solid #d8f0df;background:#f4fcf6;padding:15px;border-radius:15px;font-size:13px;color:#476252}
+.main{min-width:0;background:#fbfcfb}
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}
+.topbar-title{font-size:18px;font-weight:750}
+.top-actions{display:flex;align-items:center;gap:17px}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:12px;width:40px;height:40px}
+.avatar{width:39px;height:39px;border-radius:50%;background:#d9f4e1;color:var(--green2);display:grid;place-items:center;font-weight:800}
+.content{padding:30px 34px 50px;max-width:1050px;margin:auto}
+.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:15px}
+.welcome h1{font-size:25px;margin:0 0 5px}
+.welcome p{margin:0;color:var(--muted);font-size:14px}
+.date-pill{border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:#667085;font-size:12px;background:#fff}
+.balance{background:linear-gradient(115deg,#079b3b,#087d32);color:#fff;border-radius:20px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:0 12px 25px rgba(7,155,59,.16)}
+.balance small{opacity:.83;font-weight:600}
+.balance h2{font-size:34px;margin:7px 0 0;letter-spacing:-1px}
+.balance .wallet-icon{font-size:34px;background:#ffffff24;border-radius:15px;padding:12px}
+.btn{border:0;border-radius:12px;padding:12px 19px;font-weight:750;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-white{background:#fff;color:var(--green2)}
+.btn-green{background:var(--green);color:#fff}
+.btn-outline{border:1.5px solid var(--green);color:var(--green2);background:#fff}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 14px}
+.section-head h2{font-size:18px;margin:0}
+.section-head span{font-size:13px;color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.service{border:1px solid var(--line);background:#fff;border-radius:16px;padding:20px 13px;text-align:left;min-height:142px;transition:.18s}
+.service:hover{border-color:var(--green);box-shadow:0 8px 22px rgba(7,155,59,.09);transform:translateY(-2px)}
+.service .sico{width:43px;height:43px;border-radius:13px;background:var(--pale);display:grid;place-items:center;font-size:22px;margin-bottom:13px}
+.service b{display:block;font-size:14px;margin-bottom:4px}
+.service small{color:var(--muted);font-size:12px}
+.lower-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:17px;margin-top:27px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px}
+.panel h3{font-size:15px;margin:0 0 16px}
+.transaction{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #f0f2f4;gap:10px}
+.tx-left{display:flex;align-items:center;gap:11px}
+.tx-icon{width:37px;height:37px;border-radius:11px;background:#effaf2;display:grid;place-items:center}
+.tx-left b{display:block;font-size:13px}
+.tx-left small{font-size:11px;color:var(--muted)}
+.amount{font-size:13px;font-weight:750}
+.positive{color:var(--green2)}
+.quick-list{display:grid;gap:10px}
+.quick{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:650}
+.quick span:last-child{color:var(--green2)}
+.page-title{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.back{width:39px;height:39px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:20px}
+.page-title h1{font-size:23px;margin:0}
+.page-title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.form-card{max-width:650px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+.hero-icon{width:72px;height:72px;border-radius:22px;background:var(--pale);display:grid;place-items:center;font-size:34px;margin:0 auto 14px}
+.form-card h2{text-align:center;margin:0 0 5px;font-size:22px}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 23px}
+.provider-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:20px}
+.provider{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff;text-align:left;font-weight:750;display:flex;align-items:center;gap:12px}
+.provider .logo{width:42px;height:42px;border-radius:12px;background:#f0f7f2;display:grid;place-items:center;font-size:21px}
+.provider.selected{border:2px solid var(--green);background:#f4fcf6;padding:14px}
+.field{margin:15px 0}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input,.field select{width:100%;padding:13px 14px;border:1px solid #d7dee5;border-radius:11px;outline:none;background:#fff}
+.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #079b3b18}
+.plans{display:grid;gap:9px;margin:17px 0}
+.plan{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.plan.selected{border:1.5px solid var(--green);background:#f5fcf7}
+.plan strong{font-size:14px}
+.plan small{color:var(--muted)}
+.plan input{accent-color:var(--green)}
+.full{width:100%;margin-top:12px}
+.method{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;margin:9px 0;cursor:pointer}
+.method.selected{border:1.5px solid var(--green);background:#f4fcf6}
+.method .micon{font-size:22px}
+.method b{font-size:14px;display:block}
+.method small{font-size:12px;color:var(--muted)}
+.amount-box{font-size:30px;font-weight:850;text-align:center;padding:17px;border:1px solid #d7dee5;border-radius:12px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:25px;padding:9px 13px;font-size:12px;font-weight:700}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.summary{border:1px solid var(--line);border-radius:13px;padding:14px;margin:17px 0}
+.sumrow{display:flex;justify-content:space-between;padding:7px 0;font-size:13px}
+.notice{background:#e8f8ed;color:#21683a;border-radius:11px;padding:12px;font-size:12px;margin:15px 0}
+.warning{background:#fff7e8;color:#8a4b08;border:1px solid #f6d9a8;border-radius:11px;padding:12px;font-size:12px;margin:15px 0}
+.success{text-align:center;padding:15px 0}
+.success-mark{width:85px;height:85px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:48px;margin:0 auto 18px}
+.success h2{font-size:23px}
+.success p{color:var(--muted);line-height:1.55}
+.pin-code{background:#e8f8ed;border:1px solid #b8e8c5;padding:15px;border-radius:12px;font-size:20px;font-weight:850;letter-spacing:2px;margin:18px 0}
+.empty{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
+.hidden{display:none!important}
+.mobile-nav{display:none}
+.auth-screen{min-height:100vh;background:radial-gradient(circle at 10% 5%,#e8f8ed 0,transparent 34%),#f7faf8;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.auth-wrap{width:min(100%,490px)}
+.auth-brand{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--green);font-size:27px;font-weight:850;margin-bottom:22px}
+.auth-card{background:#fff;border:1px solid #e4ebe6;border-radius:23px;padding:30px;box-shadow:0 18px 55px rgba(16,50,28,.09)}
+.auth-card h1{font-size:25px;text-align:center;margin:0 0 7px}
+.auth-intro{text-align:center;color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 24px}
+.auth-card .field{margin:14px 0}
+.auth-card .field label{font-size:12px}
+.auth-card .field input{padding:14px 13px}
+.auth-submit{width:100%;margin-top:13px;padding:14px}
+.auth-switch{text-align:center;color:var(--muted);font-size:13px;margin:19px 0 0}
+.text-link{border:0;background:none;color:var(--green2);font-weight:800;padding:4px}
+.auth-foot{text-align:center;color:#98a2b3;font-size:11px;margin:16px 0 0}
+.auth-error{display:none;background:#fff1f0;color:#b42318;border:1px solid #ffd5d2;padding:10px 12px;border-radius:10px;font-size:12px;margin:12px 0}
+
+@media(max-width:850px){
+.app{grid-template-columns:1fr}
+.sidebar{display:none}
+.topbar{height:64px;padding:0 18px}
+.content{padding:23px 18px 90px}
+.services{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lower-grid{grid-template-columns:1fr}
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.mobile-nav button{border:0;background:none;color:#667085;font-size:10px;display:grid;gap:3px;justify-items:center}
+.mobile-nav button span{font-size:19px}
+.mobile-nav button.active{color:var(--green);font-weight:800}
+.date-pill{display:none}
+}
+@media(max-width:480px){
+.welcome h1{font-size:21px}
+.balance{padding:19px}
+.balance h2{font-size:29px}
+.balance .btn{padding:10px 12px;font-size:12px}
+.form-card{padding:19px}
+.provider-grid{grid-template-columns:1fr}
+.service{min-height:130px;padding:15px 12px}
+}
+@media(max-width:520px){
+.auth-card{padding:23px 19px}
+.auth-screen{align-items:flex-start;padding-top:32px}
+.auth-brand{margin-bottom:18px}
+}
+</style>
 </head>
+
 <body>
+
 <section class="auth-screen" id="authScreen">
   <div class="auth-wrap">
-    <div class="auth-brand"><div class="brand-mark">▣</div>SmartPay</div>
+    <div class="auth-brand">
+      <div class="brand-mark">▣</div>SmartPay
+    </div>
     <div class="auth-card" id="authCard"></div>
     <div class="auth-foot">Secure payments made simple · SmartPay</div>
   </div>
 </section>
+
 <div class="app hidden" id="mainApp">
-<aside class="sidebar">
-  <div class="brand"><div class="brand-mark">▣</div>SmartPay</div>
-  <div><div class="nav-label">MENU</div><nav class="nav" id="sideNav">
-    <button class="active" data-page="home"><span class="ico">⌂</span>Dashboard</button>
-    <button data-page="airtime"><span class="ico">▣</span>Airtime</button>
-    <button data-page="data"><span class="ico">◎</span>Data bundles</button>
-    <button data-page="electricity"><span class="ico">ϟ</span>Electricity</button>
-    <button data-page="cable"><span class="ico">▣</span>Cable TV</button>
-    <button data-page="school"><span class="ico">🎓</span>School PIN</button>
-    <button data-page="wallet"><span class="ico">▰</span>Fund wallet</button>
-  </nav></div>
-  <div><div class="nav-label">ACCOUNT</div><nav class="nav">
-    <button data-page="history"><span class="ico">◷</span>Transaction history</button>
-    <button data-page="profile"><span class="ico">♙</span>My profile</button>
-  </nav></div>
-  <div class="sidebar-bottom"><b>Need help?</b><p style="margin:6px 0 0">Contact SmartPay support for assistance with your transactions.</p></div>
-</aside>
-<main class="main">
-<header class="topbar"><div class="topbar-title" id="topTitle">Dashboard</div><div class="top-actions"><button class="icon-btn" aria-label="Notifications">♧</button><div class="avatar">B</div></div></header>
-<div class="content" id="content"></div>
-</main>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">▣</div>SmartPay
+    </div>
+
+    <div>
+      <div class="nav-label">MENU</div>
+      <nav class="nav" id="sideNav">
+        <button class="active" data-page="home"><span class="ico">⌂</span>Dashboard</button>
+        <button data-page="airtime"><span class="ico">▣</span>Airtime</button>
+        <button data-page="data"><span class="ico">◎</span>Data bundles</button>
+        <button data-page="electricity"><span class="ico">ϟ</span>Electricity</button>
+        <button data-page="cable"><span class="ico">▣</span>Cable TV</button>
+        <button data-page="school"><span class="ico">🎓</span>School PIN</button>
+        <button data-page="wallet"><span class="ico">▰</span>Fund wallet</button>
+      </nav>
+    </div>
+
+    <div>
+      <div class="nav-label">ACCOUNT</div>
+      <nav class="nav">
+        <button data-page="history"><span class="ico">◷</span>Transaction history</button>
+        <button data-page="profile"><span class="ico">♙</span>My profile</button>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <b>Need help?</b>
+      <p style="margin:6px 0 0">Contact SmartPay support for assistance with your transactions.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title" id="topTitle">Dashboard</div>
+      <div class="top-actions">
+        <button class="icon-btn" aria-label="Notifications">♧</button>
+        <div class="avatar" id="topAvatar">B</div>
+      </div>
+    </header>
+    <div class="content" id="content"></div>
+  </main>
 </div>
-<nav class="mobile-nav" id="mobileNav">
-<button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="history"><span>◷</span>History</button><button data-page="wallet"><span>▰</span>Wallet</button><button data-page="profile"><span>♙</span>Profile</button>
+
+<nav class="mobile-nav hidden" id="mobileNav">
+  <button class="active" data-page="home"><span>⌂</span>Home</button>
+  <button data-page="history"><span>◷</span>History</button>
+  <button data-page="wallet"><span>▰</span>Wallet</button>
+  <button data-page="profile"><span>♙</span>Profile</button>
 </nav>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
 <script>
+// =====================================
+// SMARTPAY PART 2: CORE AND AUTHENTICATION
+// =====================================
 
 const cfg = window.SMARTPAY_CONFIG || {};
-const authCard = document.getElementById('authCard');
-const content = document.getElementById('content');
-let client = null, currentUser = null, profileData = null, page = 'home';
-let balance = 0, walletRow = null, selected = {}, historyRows = [], orderRows = [];
 
-const naira = n => '₦' + Number(n || 0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
-function escapeText(s){return String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function message(text, type='info'){
-  let box=document.getElementById('smartpayMessage');
-  if(!box){box=document.createElement('div');box.id='smartpayMessage';box.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;max-width:calc(100% - 24px);padding:12px 16px;border-radius:12px;background:#e8f8ed;color:#175c31;border:1px solid #b8e8c5;font-size:13px;box-shadow:0 8px 25px #0001';document.body.appendChild(box);}
-  box.textContent=text;
-  box.style.background=type==='error'?'#fff1f0':'#e8f8ed';
-  box.style.color=type==='error'?'#b42318':'#175c31';
-  box.style.borderColor=type==='error'?'#ffd5d2':'#b8e8c5';
-  box.style.display='block';
-  clearTimeout(message.timer); message.timer=setTimeout(()=>box.style.display='none',5000);
+let client = null;
+let currentUser = null;
+let profileData = null;
+let walletData = null;
+let transactionData = [];
+let page = 'home';
+
+let catalogue = {
+  airtime: [],
+  data: [],
+  electricity: [],
+  cable: [],
+  school: []
+};
+
+let selected = {
+  provider: '',
+  service: '',
+  plan: null,
+  variation: null
+};
+
+const content = document.getElementById('content');
+const authScreen = document.getElementById('authScreen');
+const mainApp = document.getElementById('mainApp');
+const authCard = document.getElementById('authCard');
+const topTitle = document.getElementById('topTitle');
+
+const pageTitles = {
+  home: 'Dashboard',
+  airtime: 'Airtime',
+  data: 'Data bundles',
+  dataPlans: 'Data bundles',
+  electricity: 'Electricity',
+  cable: 'Cable TV',
+  school: 'School PIN',
+  wallet: 'Fund wallet',
+  history: 'Transaction history',
+  profile: 'My profile'
+};
+
+function escapeText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
 }
-function authError(msg){const e=document.getElementById('authError');if(e){e.textContent=msg;e.style.display='block';}else message(msg,'error');}
-function showAuth(mode){
-  document.getElementById('authScreen').classList.remove('hidden');
-  document.getElementById('mainApp').classList.add('hidden');
-  document.getElementById('mobileNav').classList.add('hidden');
-  if(mode==='signup'){
-    authCard.innerHTML=`<h1>Create your SmartPay account</h1><p class="auth-intro">Join SmartPay to manage airtime, data, bills and wallet payments in one place.</p>
-    <div id="authError" class="auth-error"></div><form id="signupForm">
-    <div class="field"><label>Full name</label><input id="regName" autocomplete="name" placeholder="Enter your full name" required></div>
-    <div class="field"><label>Email address</label><input id="regEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-    <div class="field"><label>Phone number</label><input id="regPhone" type="tel" autocomplete="tel" placeholder="08012345678" required></div>
-    <div class="field"><label>Create password</label><input id="regPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></div>
-    <div class="field"><label>Confirm password</label><input id="regConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Enter password again" required></div>
-    <button class="btn btn-green auth-submit" type="submit">Create Account</button></form>
-    <p class="auth-switch">Already have an account? <button class="text-link" onclick="showAuth('login')">Log in</button></p>`;
-    document.getElementById('signupForm').onsubmit=async ev=>{
-      ev.preventDefault();
-      const name=document.getElementById('regName').value.trim(),email=document.getElementById('regEmail').value.trim(),phone=document.getElementById('regPhone').value.trim();
-      const password=document.getElementById('regPassword').value,confirm=document.getElementById('regConfirm').value;
-      if(password.length<8)return authError('Your password must contain at least 8 characters.');
-      if(password!==confirm)return authError('The passwords do not match.');
-      const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:name,phone}}});
-      if(error)return authError(error.message);
-      if(data.user){
-        const {error:profileError}=await client.from('Profile').upsert({id:data.user.id,full_name:name,phone,roll:'customer'},{onConflict:'id'});
-        if(profileError) message('Account created. Profile setup needs attention: '+profileError.message,'error');
-      }
-      if(data.session){await enterApp(data.user);}
-      else{
-        authCard.innerHTML=`<div class="success"><div class="success-mark">✓</div><h2>Check your email</h2><p>We sent a confirmation link to ${escapeText(email)}. Confirm your email, then log in.</p></div><button class="btn btn-green auth-submit" onclick="showAuth('login')">Go to Login</button>`;
-      }
-    };
-  }else if(mode==='login'){
-    authCard.innerHTML=`<h1>Welcome back</h1><p class="auth-intro">Log in to continue to your SmartPay account.</p><div id="authError" class="auth-error"></div>
-    <form id="loginForm"><div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="you@example.com" required></div>
-    <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
-    <div style="text-align:right"><button type="button" class="text-link" onclick="showAuth('forgot')">Forgot password?</button></div>
-    <button class="btn btn-green auth-submit" type="submit">Log In</button></form>
-    <p class="auth-switch">New to SmartPay? <button class="text-link" onclick="showAuth('signup')">Create an account</button></p>`;
-    document.getElementById('loginForm').onsubmit=async ev=>{
-      ev.preventDefault();
-      const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;
-      const {data,error}=await client.auth.signInWithPassword({email,password});
-      if(error)return authError(error.message);
-      await enterApp(data.user);
-    };
-  }else if(mode==='forgot'){
-    authCard.innerHTML=`<h1>Reset your password</h1><p class="auth-intro">Enter your registered email address. We’ll send you a password reset link.</p><div id="authError" class="auth-error"></div>
-    <div class="field"><label>Email address</label><input id="forgotEmail" type="email" placeholder="you@example.com"></div>
-    <button class="btn btn-green auth-submit" onclick="resetPassword()">Send Reset Link</button><p class="auth-switch"><button class="text-link" onclick="showAuth('login')">Back to login</button></p>`;
+
+function money(value) {
+  return '₦' + Number(value || 0).toLocaleString('en-NG', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function message(text, type = 'success') {
+  const old = document.getElementById('smartpayMessage');
+  if (old) old.remove();
+
+  const box = document.createElement('div');
+  box.id = 'smartpayMessage';
+  box.textContent = text;
+
+  box.style.cssText = `
+    position:fixed;
+    top:18px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:9999;
+    padding:13px 18px;
+    border-radius:12px;
+    background:${type === 'error' ? '#fff1f0' : '#e8f8ed'};
+    color:${type === 'error' ? '#b42318' : '#087d32'};
+    border:1px solid ${type === 'error' ? '#ffd5d2' : '#b8e8c5'};
+    box-shadow:0 5px 20px #0001;
+    font-size:13px;
+    max-width:90%;
+    text-align:center;
+  `;
+
+  document.body.appendChild(box);
+
+  setTimeout(() => {
+    box.remove();
+  }, 4000);
+}
+
+function authError(text) {
+  const box = document.getElementById('authError');
+
+  if (box) {
+    box.textContent = text;
+    box.style.display = 'block';
+  } else {
+    message(text, 'error');
   }
 }
-async function resetPassword(){
-  const email=document.getElementById('forgotEmail').value.trim();
-  if(!email)return authError('Enter your email address.');
-  const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
-  if(error)return authError(error.message);
-  authError('Password reset link sent. Check your email.');
+
+function showAuth(mode = 'login') {
+  authScreen.classList.remove('hidden');
+  mainApp.classList.add('hidden');
+  document.getElementById('mobileNav').classList.add('hidden');
+
+  renderAuth(mode);
 }
-async function enterApp(user){
-  currentUser=user;
-  document.getElementById('authScreen').classList.add('hidden');
-  document.getElementById('mainApp').classList.remove('hidden');
+
+function showApp() {
+  authScreen.classList.add('hidden');
+  mainApp.classList.remove('hidden');
   document.getElementById('mobileNav').classList.remove('hidden');
+
+  render();
+}
+
+function renderAuth(mode = 'login') {
+  const registering = mode === 'register';
+
+  authCard.innerHTML = `
+    <h1>${registering ? 'Create your account' : 'Welcome back'}</h1>
+
+    <p class="auth-intro">
+      ${registering
+        ? 'Register to start using SmartPay.'
+        : 'Sign in to continue to your SmartPay dashboard.'}
+    </p>
+
+    <div class="auth-error" id="authError"></div>
+
+    ${registering ? `
+      <div class="field">
+        <label>Full name</label>
+        <input id="authName" type="text"
+          placeholder="Enter your full name">
+      </div>
+    ` : ''}
+
+    <div class="field">
+      <label>Email address</label>
+      <input id="authEmail" type="email"
+        placeholder="Enter your email">
+    </div>
+
+    ${registering ? `
+      <div class="field">
+        <label>Phone number</label>
+        <input id="authPhone" type="tel"
+          placeholder="08012345678">
+      </div>
+    ` : ''}
+
+    <div class="field">
+      <label>Password</label>
+      <input id="authPassword" type="password"
+        placeholder="Enter your password">
+    </div>
+
+    <button class="btn btn-green auth-submit"
+      onclick="${registering ? 'registerUser()' : 'loginUser()'}">
+      ${registering ? 'Create account' : 'Sign in'}
+    </button>
+
+    ${!registering ? `
+      <p class="auth-switch">
+        <button class="text-link" onclick="resetPassword()">
+          Forgot password?
+        </button>
+      </p>
+    ` : ''}
+
+    <p class="auth-switch">
+      ${registering
+        ? 'Already have an account?'
+        : "Don't have an account?"}
+
+      <button class="text-link"
+        onclick="showAuth('${registering ? 'login' : 'register'}')">
+        ${registering ? 'Sign in' : 'Register'}
+      </button>
+    </p>
+  `;
+}
+
+async function loginUser() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+
+  if (!email || !password) {
+    return authError('Enter your email and password.');
+  }
+
+  const button = document.querySelector('.auth-submit');
+  button.disabled = true;
+  button.textContent = 'Signing in...';
+
+  try {
+    const { data, error } = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    await enterApp(data.user);
+
+  } catch (error) {
+    authError(error.message || 'Unable to sign in.');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Sign in';
+  }
+}
+
+async function registerUser() {
+  const full_name = document.getElementById('authName').value.trim();
+  const phone = document.getElementById('authPhone').value.trim();
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+
+  if (!full_name || !email || !password) {
+    return authError('Complete your name, email and password.');
+  }
+
+  if (password.length < 6) {
+    return authError('Password must contain at least 6 characters.');
+  }
+
+  const button = document.querySelector('.auth-submit');
+  button.disabled = true;
+  button.textContent = 'Creating account...';
+
+  try {
+    const { data, error } = await client.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name,
+          phone
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.user && data.session) {
+      await enterApp(data.user);
+    } else {
+      authError(
+        'Account created. Check your email to confirm your account, then sign in.'
+      );
+    }
+
+  } catch (error) {
+    authError(error.message || 'Registration failed.');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Create account';
+  }
+}
+
+async function resetPassword() {
+  const email = document.getElementById('authEmail').value.trim();
+
+  if (!email) {
+    return authError('Enter your email address first.');
+  }
+
+  try {
+    const { error } = await client.auth.resetPasswordForEmail(email);
+
+    if (error) throw error;
+
+    message('Password reset instructions have been sent to your email.');
+
+  } catch (error) {
+    authError(error.message || 'Unable to send reset instructions.');
+  }
+}
+
+async function logout() {
+  if (!client) return;
+
+  const { error } = await client.auth.signOut();
+
+  if (error) {
+    return message(error.message, 'error');
+  }
+
+  currentUser = null;
+  profileData = null;
+  walletData = null;
+  transactionData = [];
+
+  showAuth('login');
+}
+
+// End of Part 2
+// =====================================
+// SMARTPAY PART 3: ACCOUNT AND DASHBOARD
+// =====================================
+
+async function enterApp(user) {
+  currentUser = user;
+
   await loadAccountData();
-  go('home');
+
+  showApp();
 }
-async function logout(){
-  await client.auth.signOut();
-  currentUser=null;profileData=null;walletRow=null;balance=0;historyRows=[];orderRows=[];
-  selected={};showAuth('login');
+
+async function loadAccountData() {
+  if (!currentUser) return;
+
+  try {
+    const [profileResult, walletResult, historyResult] =
+      await Promise.all([
+        client.from('Profile')
+          .select('*')
+          .eq('id', currentUser.id)
+          .maybeSingle(),
+
+        client.from('Wallet')
+          .select('*')
+          .eq('user_id', currentUser.id)
+          .maybeSingle(),
+
+        client.from('Wallet transaction')
+          .select('*')
+          .eq('user_id', currentUser.id)
+          .order('created_at', { ascending: false })
+          .limit(5)
+      ]);
+
+    if (profileResult.error) {
+      console.error('Profile:', profileResult.error.message);
+    }
+
+    if (walletResult.error) {
+      console.error('Wallet:', walletResult.error.message);
+    }
+
+    if (historyResult.error) {
+      console.error('Transactions:', historyResult.error.message);
+    }
+
+    profileData = profileResult.data || null;
+    walletData = walletResult.data || null;
+    transactionData = historyResult.data || [];
+
+  } catch (error) {
+    console.error('Account loading error:', error);
+    message('Some account information could not be loaded.', 'error');
+  }
 }
-async function loadAccountData(){
-  if(!currentUser)return;
-  const [p,w,wt,so]=await Promise.all([
-    client.from('Profile').select('*').eq('id',currentUser.id).maybeSingle(),
-    client.from('Wallet').select('id,user_id,balance,created_at').eq('user_id',currentUser.id).maybeSingle(),
-    client.from('Wallet transaction').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(30),
-    client.from('Service order').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(30)
-  ]);
-  if(p.error)message('Could not load profile: '+p.error.message,'error'); else profileData=p.data;
-  if(w.error){balance=0;walletRow=null;message('Wallet data could not be loaded: '+w.error.message,'error');}
-  else{walletRow=w.data;balance=Number(w.data?.balance||0);}
-  historyRows=wt.error?[]:(wt.data||[]);
-  orderRows=so.error?[]:(so.data||[]);
-  window.smartpayHistoryError=wt.error?.message||so.error?.message||'';
+
+function userName() {
+  return (
+    profileData?.full_name ||
+    currentUser?.user_metadata?.full_name ||
+    currentUser?.email?.split('@')[0] ||
+    'Customer'
+  );
 }
-const services=[
- ['airtime','📱','Airtime','Buy airtime instantly'],['data','🌐','Data','Purchase data bundles'],
- ['electricity','⚡','Electricity','Pay electricity bills'],['cable','📺','Cable TV','Renew TV subscription'],
- ['school','🎓','School PIN','Get examination PIN'],['wallet','▰','Wallet','Fund your wallet']
-];
-function go(p){
- page=p;render();
- document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
- document.getElementById('topTitle').textContent=({home:'Dashboard',airtime:'Buy Airtime',data:'Data Bundles',electricity:'Electricity Payment',cable:'Cable TV',school:'School PIN',wallet:'Fund Wallet',history:'Transaction History',profile:'My Profile'})[p]||'SmartPay';
- window.scrollTo(0,0);
+
+function userInitial() {
+  return userName().trim().charAt(0).toUpperCase() || 'B';
 }
-function shell(title,subtitle,icon,body){return `<div class="page-title"><button class="back" onclick="go('home')">←</button><div><h1>${title}</h1><p>${subtitle}</p></div></div><section class="form-card"><div class="hero-icon">${icon}</div>${body}</section>`}
-function home(){
- const name=profileData?.full_name||currentUser?.user_metadata?.full_name||currentUser?.email?.split('@')[0]||'Customer';
- return `<div class="welcome"><div><h1>Welcome, ${escapeText(name)} 👋</h1><p>Manage your payments with ease.</p></div><div class="date-pill">● Account overview</div></div>
- <div class="balance"><div><small>YOUR WALLET BALANCE</small><h2>${naira(balance)}</h2></div><div style="display:flex;align-items:center;gap:13px"><div class="wallet-icon">▰</div><button class="btn btn-white" onclick="go('wallet')">Fund Wallet</button></div></div>
- <div class="section-head"><h2>Our Services</h2><span>Select a service to continue</span></div>
- <div class="services">${services.map(s=>`<button class="service" onclick="go('${s[0]}')"><div class="sico">${s[1]}</div><b>${s[2]}</b><small>${s[3]}</small></button>`).join('')}</div>
- <div class="lower-grid"><section class="panel"><h3>Recent transactions</h3>${recentTransactions(4)}</section><section class="panel"><h3>Quick actions</h3><div class="quick-list"><button class="quick" onclick="go('airtime')">Buy airtime <span>→</span></button><button class="quick" onclick="go('data')">Buy data <span>→</span></button><button class="quick" onclick="go('electricity')">Pay electricity <span>→</span></button><button class="quick" onclick="go('school')">School PIN <span>→</span></button></div></section></div>`;
+
+function walletBalance() {
+  return Number(walletData?.balance || 0);
 }
-function tx(t){
- const amount=Number(t.amount??t.total_amount??t.value??0);
- const label=t.description||t.service_name||t.service||t.type||t.product||'Transaction';
- const status=t.status||'Recorded';
- const date=t.created_at?new Date(t.created_at).toLocaleString('en-NG'):'';
- const isCredit=/credit|fund|deposit|top.?up/i.test(String(t.type||t.transaction_type||label));
- return `<div class="transaction"><div class="tx-left"><div class="tx-icon">${isCredit?'▰':'↗'}</div><div><b>${escapeText(label)}</b><small>${escapeText(date)} · ${escapeText(status)}</small></div></div><div class="amount ${isCredit?'positive':''}">${isCredit?'+':'−'}${naira(amount)}</div></div>`;
+
+function shell(title, description, icon, body) {
+  topTitle.textContent = title;
+
+  return `
+    <div class="page-title">
+      <button class="back" onclick="go('home')" aria-label="Go back">‹</button>
+      <div>
+        <h1>${escapeText(title)}</h1>
+        <p>${escapeText(description)}</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="hero-icon">${icon}</div>
+      ${body}
+    </div>
+  `;
 }
-function recentTransactions(limit){
- const rows=[...historyRows,...orderRows].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,limit);
- return rows.length?rows.map(tx).join(''):'<p style="color:#667085;font-size:13px">Your recent transactions will appear here when available.</p>';
+
+function home() {
+  topTitle.textContent = 'Dashboard';
+
+  const name = escapeText(userName());
+
+  const transactions = transactionData.length
+    ? transactionData.map(tx => {
+        const amount = Number(
+          tx.amount || tx.total_amount || 0
+        );
+
+        const description = escapeText(
+          tx.description || tx.service || tx.type || 'Wallet transaction'
+        );
+
+        const date = tx.created_at
+          ? new Date(tx.created_at).toLocaleDateString('en-NG')
+          : '';
+
+        const isCredit = String(
+          tx.type || tx.transaction_type || ''
+        ).toLowerCase().includes('credit');
+
+        return `
+          <div class="transaction">
+            <div class="tx-left">
+              <div class="tx-icon">${isCredit ? '↙' : '↗'}</div>
+              <div>
+                <b>${description}</b>
+                <small>${escapeText(date)}</small>
+              </div>
+            </div>
+            <span class="amount ${isCredit ? 'positive' : ''}">
+              ${isCredit ? '+' : '-'}${money(amount)}
+            </span>
+          </div>
+        `;
+      }).join('')
+    : `<div class="empty">Your recent transactions will appear here.</div>`;
+
+  return `
+    <div class="welcome">
+      <div>
+        <h1>Welcome, ${name}</h1>
+        <p>Manage your payments with ease.</p>
+      </div>
+      <div class="date-pill">
+        ${new Date().toLocaleDateString('en-NG', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        })}
+      </div>
+    </div>
+
+    <section class="balance">
+      <div>
+        <small>Available wallet balance</small>
+        <h2>${money(walletBalance())}</h2>
+        <button class="btn btn-white"
+          style="margin-top:16px"
+          onclick="go('wallet')">
+          Fund wallet
+        </button>
+      </div>
+      <div class="wallet-icon">▰</div>
+    </section>
+
+    <div class="section-head">
+      <h2>Our Services</h2>
+      <span>Select a service to continue.</span>
+    </div>
+
+    <div class="services">
+      <button class="service" onclick="go('airtime')">
+        <div class="sico">📱</div>
+        <b>Airtime</b>
+        <small>Buy airtime instantly</small>
+      </button>
+
+      <button class="service" onclick="go('data')">
+        <div class="sico">🌐</div>
+        <b>Data</b>
+        <small>Purchase data bundles</small>
+      </button>
+
+      <button class="service" onclick="go('electricity')">
+        <div class="sico">⚡</div>
+        <b>Electricity</b>
+        <small>Pay electricity bills</small>
+      </button>
+
+      <button class="service" onclick="go('cable')">
+        <div class="sico">📺</div>
+        <b>Cable TV</b>
+        <small>Renew TV subscription</small>
+      </button>
+
+      <button class="service" onclick="go('school')">
+        <div class="sico">🎓</div>
+        <b>Education PIN</b>
+        <small>Purchase examination PINs</small>
+      </button>
+
+      <button class="service" onclick="go('wallet')">
+        <div class="sico">💳</div>
+        <b>Fund wallet</b>
+        <small>Add money to your wallet</small>
+      </button>
+
+      <button class="service" onclick="go('history')">
+        <div class="sico">📄</div>
+        <b>Transactions</b>
+        <small>View payment history</small>
+      </button>
+
+      <button class="service" onclick="go('profile')">
+        <div class="sico">👤</div>
+        <b>My profile</b>
+        <small>Manage your account</small>
+      </button>
+    </div>
+
+    <div class="lower-grid">
+      <section class="panel">
+        <h3>Recent Transactions</h3>
+        ${transactions}
+        <button class="btn btn-outline full"
+          onclick="go('history')">
+          View all transactions
+        </button>
+      </section>
+
+      <section class="panel">
+        <h3>Quick Actions</h3>
+        <div class="quick-list">
+          <button class="quick" onclick="go('airtime')">
+            Buy airtime <span>→</span>
+          </button>
+          <button class="quick" onclick="go('data')">
+            Buy data <span>→</span>
+          </button>
+          <button class="quick" onclick="go('wallet')">
+            Fund wallet <span>→</span>
+          </button>
+          <button class="quick" onclick="go('history')">
+            Transaction history <span>→</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  `;
 }
-function networkLogo(name){
- const logos={'MTN':'https://upload.wikimedia.org/wikipedia/commons/2/2a/MTN_2022_logo.svg','Airtel':'https://upload.wikimedia.org/wikipedia/commons/d/da/Airtel_Africa_logo.svg','Glo':'https://upload.wikimedia.org/wikipedia/commons/8/86/GloLogo.png','9mobile':'https://logowik.com/content/uploads/images/9-mobile6691.logowik.com.webp'};
- const src=logos[name];return src?`<img src="${src}" alt="${name} official logo" loading="lazy" referrerpolicy="no-referrer">`:`<span>${name}</span>`;
+
+// =====================================
+// END OF PART 3
+// =====================================
+// =====================================
+// SMARTPAY PART 4: AIRTIME AND DATA
+// =====================================
+
+const serviceIdentifiers = {
+  airtime: 'airtime',
+  data: 'data',
+  electricity: 'electricity-bill',
+  cable: 'tv-subscription',
+  school: 'education'
+};
+
+function getItems(response) {
+  let result = response?.content || response?.data || response;
+
+  if (result?.content) result = result.content;
+  if (result?.data) result = result.data;
+
+  return Array.isArray(result) ? result : [];
 }
-function providers(items){return `<div class="provider-grid">${items.map(x=>`<button class="provider ${selected.provider===x[0]?'selected':''}" onclick="selected.provider='${x[0]}';render()"><span class="logo">${['MTN','Airtel','Glo','9mobile'].includes(x[0])?networkLogo(x[0]):x[1]}</span><span>${x[0]}</span></button>`).join('')}</div>`}
-function dataPage(){return shell('Buy Data','Select your network provider.','🌐',`${providers([['MTN','🟡'],['Airtel','🔴'],['Glo','🟢'],['9mobile','🟩']])}<div class="notice">Available data plans and live prices will load after the VTpass service-list integration is completed.</div><button class="btn btn-green full" onclick="servicePending()">Continue</button>`)}
-function plansPage(){return dataPage()}
-function airtime(){return shell('Buy Airtime','Choose a network and enter the amount.','📱',`${providers([['MTN','🟡'],['Airtel','🔴'],['Glo','🟢'],['9mobile','🟩']])}<div class="field"><label>Phone number</label><input id="phone" placeholder="08012345678" inputmode="numeric"></div><div class="field"><label>Amount (₦)</label><input id="amount" type="number" min="50" placeholder="Enter amount"></div><div class="notice">This form is ready for integration. No payment will be taken until the secure purchase backend is completed.</div><button class="btn btn-green full" onclick="servicePending()">Continue</button>`)}
-function electricity(){return shell('Electricity Payment','Select your DisCo and enter meter details.','⚡',`${providers([['AEDC','🔵'],['EKEDC','🟠'],['Ikeja Electric','🟢'],['PHED','🔷']])}<div class="field"><label>Meter type</label><select id="meterType"><option>Prepaid</option><option>Postpaid</option></select></div><div class="field"><label>Meter number</label><input id="meter" placeholder="Enter meter number"></div><div class="field"><label>Amount (₦)</label><input id="amount" type="number" min="1" placeholder="Enter amount"></div><div class="notice">Meter verification and secure payment are not yet connected.</div><button class="btn btn-green full" onclick="servicePending()">Continue</button>`)}
-function cable(){return shell('Cable TV','Choose your provider and package.','📺',`${providers([['DStv','🔵'],['GOtv','🔴'],['StarTimes','🔶'],['Showmax','🌈']])}<div class="field"><label>Smartcard / IUC number</label><input id="meter" placeholder="Enter decoder number"></div><div class="field"><label>Package</label><select id="package"><option value="">Select a package after plans load</option></select></div><div class="notice">Live packages and subscription prices are not connected yet.</div><button class="btn btn-green full" onclick="servicePending()">Continue</button>`)}
-function school(){return shell('School PIN','Select your examination provider.','🎓',`${providers([['JAMB','🎓'],['WAEC','🌟'],['NECO','📚'],['KNEC','🏫']])}<div class="field"><label>Email address</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Phone number</label><input id="phone" placeholder="08012345678"></div><div class="notice">Examination PIN products and current prices are not connected yet.</div><button class="btn btn-green full" onclick="servicePending()">Continue</button>`)}
-function wallet(){return shell('Fund Your Wallet','Add money securely to your SmartPay wallet.','▰',`<div class="summary"><div class="sumrow"><span>Current balance</span><b>${naira(balance)}</b></div></div><div class="field"><label>Amount to add (₦)</label><input id="amount" type="number" min="100" placeholder="Enter amount"></div><div class="notice">Wallet funding requires a verified payment gateway and webhook. It is not enabled yet, so no money will be requested or added here.</div><button class="btn btn-green full" onclick="fundingPending()">Continue</button>`)}
-function servicePending(){message('Service purchases are not enabled yet. The secure VTpass purchase connection must be completed first.','error');}
-function fundingPending(){message('Wallet funding is not enabled yet. A payment gateway must be connected first.','error');}
-function historyPage(){
- const rows=[...historyRows,...orderRows].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
- return `<div class="page-title"><div><h1>Transaction History</h1><p>Your recorded wallet and service activity.</p></div></div><section class="panel">${rows.length?rows.map(tx).join(''):'<p style="color:#667085">No transaction records were returned for this account.</p>'}${window.smartpayHistoryError?`<p class="notice">Some history data could not load: ${escapeText(window.smartpayHistoryError)}</p>`:''}</section>`;
+
+async function loadCatalogue(category) {
+  const identifier = serviceIdentifiers[category];
+
+  if (!identifier) {
+    throw new Error('Invalid service category.');
+  }
+
+  const { data, error } = await client.functions.invoke(
+    'bright-handler',
+    {
+      body: {
+        action: 'services',
+        identifier
+      }
+    }
+  );
+
+  if (error) throw error;
+
+  if (data?.error) {
+    throw new Error(data.error);
+  }
+
+  const items = getItems(data);
+
+  catalogue[category] = items;
+
+  return items;
 }
-function profile(){
- const name=profileData?.full_name||currentUser?.user_metadata?.full_name||'';
- const phone=profileData?.phone||currentUser?.user_metadata?.phone||'';
- return shell('My Profile','Your SmartPay account information.','♙',`<div class="field"><label>Full name</label><input id="profileName" value="${escapeText(name)}" required></div><div class="field"><label>Email address</label><input value="${escapeText(currentUser?.email||'')}" disabled></div><div class="field"><label>Phone number</label><input id="profilePhone" value="${escapeText(phone)}" placeholder="08012345678"></div><button class="btn btn-green full" onclick="saveProfile()">Save changes</button><button class="btn btn-outline full" onclick="logout()">Log out</button>`);
+
+function providerName(item) {
+  return (
+    item?.name ||
+    item?.serviceName ||
+    item?.serviceID ||
+    item?.variation_code ||
+    'Service'
+  );
 }
-async function saveProfile(){
- const full_name=document.getElementById('profileName').value.trim(),phone=document.getElementById('profilePhone').value.trim();
- if(!full_name)return message('Enter your full name.','error');
- const {data,error}=await client.from('Profile').upsert({id:currentUser.id,full_name,phone},{onConflict:'id'}).select().single();
- if(error)return message('Profile could not be saved: '+error.message,'error');
- profileData=data;message('Profile updated successfully.');go('profile');
+
+function providerCode(item) {
+  return (
+    item?.serviceID ||
+    item?.serviceCode ||
+    item?.service_id ||
+    item?.identifier ||
+    ''
+  );
 }
-function render(){
- content.innerHTML=page==='home'?home():page==='data'?dataPage():page==='dataPlans'?plansPage():page==='airtime'?airtime():page==='electricity'?electricity():page==='cable'?cable():page==='school'?school():page==='wallet'?wallet():page==='history'?historyPage():page==='profile'?profile():home();
+
+function providerLogo(item) {
+  const name = providerName(item).toLowerCase();
+
+  if (name.includes('mtn')) return '🟡';
+  if (name.includes('glo')) return '🟢';
+  if (name.includes('airtel')) return '🔴';
+  if (name.includes('9mobile') || name.includes('etisalat')) return '🟢';
+
+  return '📱';
 }
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-async function boot(){
- if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY){showAuth('login');return authError('Supabase configuration is missing. Check config.js.');}
- if(!window.supabase?.createClient){showAuth('login');return authError('Supabase library could not load. Refresh the page.');}
- client=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
- const {data:{session}}=await client.auth.getSession();
- if(session?.user)await enterApp(session.user);else showAuth('login');
- client.auth.onAuthStateChange((event,session)=>{
-   if(event==='SIGNED_OUT'){currentUser=null;showAuth('login');}
- });
+
+function providers(items, category) {
+  if (!items.length) {
+    return '<div class="empty">No providers are available right now.</div>';
+  }
+
+  return `
+    <div class="provider-grid">
+      ${items.map((item, index) => {
+        const code = providerCode(item);
+        const name = providerName(item);
+        const active = selected.provider === code;
+
+        return `
+          <button class="provider ${active ? 'selected' : ''}"
+            onclick="chooseProvider('${escapeText(code)}','${category}')">
+            <span class="logo">${providerLogo(item)}</span>
+            <span>${escapeText(name)}</span>
+          </button>
+        `;
+      }).join('')}
+    </div>
+  `;
 }
+
+async function chooseProvider(code, category) {
+  selected.provider = code;
+  selected.service = '';
+  selected.plan = null;
+  selected.variation = null;
+
+  if (category === 'data') {
+    page = 'dataPlans';
+    render();
+
+    await loadDataPlans(code);
+    return;
+  }
+
+  render();
+}
+
+function airtime() {
+  topTitle.textContent = 'Airtime';
+
+  const items = catalogue.airtime || [];
+
+  const chosen = items.find(
+    item => providerCode(item) === selected.provider
+  );
+
+  return `
+    <div class="page-title">
+      <button class="back" onclick="go('home')">‹</button>
+      <div>
+        <h1>Buy Airtime</h1>
+        <p>Choose a network and enter your details.</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="hero-icon">📱</div>
+      <h2>Airtime Purchase</h2>
+      <p class="sub">Select your mobile network.</p>
+
+      <div id="airtimeProviders">
+        ${items.length
+          ? providers(items, 'airtime')
+          : '<div class="empty">Loading available networks...</div>'}
+      </div>
+
+      ${chosen ? `
+        <div class="field">
+          <label>Phone number</label>
+          <input id="airtimePhone" type="tel"
+            placeholder="08012345678" maxlength="11">
+        </div>
+
+        <div class="field">
+          <label>Amount (₦)</label>
+          <input id="airtimeAmount" type="number"
+            min="50" placeholder="Enter amount">
+        </div>
+
+        <div class="notice">
+          Check the network, phone number and amount before proceeding.
+        </div>
+
+        <button class="btn btn-green full"
+          onclick="previewAirtime()">
+          Continue
+        </button>
+      ` : ''}
+    </div>
+  `;
+}
+
+async function openAirtime() {
+  selected.provider = '';
+  page = 'airtime';
+  render();
+
+  try {
+    const items = await loadCatalogue('airtime');
+
+    if (!items.length) {
+      message('No airtime providers were returned.', 'error');
+    }
+
+    render();
+
+  } catch (error) {
+    message('Could not load airtime providers: ' + error.message, 'error');
+  }
+}
+
+function previewAirtime() {
+  const phone = document.getElementById('airtimePhone')?.value.trim();
+  const amount = Number(
+    document.getElementById('airtimeAmount')?.value
+  );
+
+  if (!selected.provider) {
+    return message('Select a network first.', 'error');
+  }
+
+  if (!/^0\d{10}$/.test(phone || '')) {
+    return message('Enter a valid 11-digit phone number.', 'error');
+  }
+
+  if (!Number.isFinite(amount) || amount < 50) {
+    return message('Enter a valid airtime amount.', 'error');
+  }
+
+  const item = catalogue.airtime.find(
+    entry => providerCode(entry) === selected.provider
+  );
+
+  const body = `
+    <div class="success">
+      <div class="hero-icon">📱</div>
+      <h2>Review Airtime Details</h2>
+      <p>Confirm your details before continuing.</p>
+    </div>
+
+    <div class="summary">
+      <div class="sumrow">
+        <span>Network</span>
+        <b>${escapeText(providerName(item))}</b>
+      </div>
+      <div class="sumrow">
+        <span>Phone number</span>
+        <b>${escapeText(phone)}</b>
+      </div>
+      <div class="sumrow">
+        <span>Amount</span>
+        <b>${money(amount)}</b>
+      </div>
+    </div>
+
+    <div class="warning">
+      Purchases are not enabled yet. No money will be deducted.
+    </div>
+
+    <button class="btn btn-outline full" onclick="go('airtime')">
+      Back to Airtime
+    </button>
+  `;
+
+  content.innerHTML = shell(
+    'Airtime Review',
+    'Review your airtime details.',
+    '📱',
+    body
+  );
+}
+
+// =====================================
+// DATA BUNDLES
+// =====================================
+
+async function openData() {
+  selected.provider = '';
+  selected.plan = null;
+  selected.variation = null;
+
+  page = 'data';
+  render();
+
+  try {
+    const items = await loadCatalogue('data');
+
+    if (!items.length) {
+      message('No data providers were returned.', 'error');
+    }
+
+    render();
+
+  } catch (error) {
+    message('Could not load data providers: ' + error.message, 'error');
+  }
+}
+
+function dataPage() {
+  topTitle.textContent = 'Data bundles';
+
+  const items = catalogue.data || [];
+
+  return `
+    <div class="page-title">
+      <button class="back" onclick="go('home')">‹</button>
+      <div>
+        <h1>Buy Data</h1>
+        <p>Choose a network to view available data plans.</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="hero-icon">🌐</div>
+      <h2>Data Bundles</h2>
+      <p class="sub">Select your network provider.</p>
+
+      ${items.length
+        ? providers(items, 'data')
+        : '<div class="empty">Loading available networks...</div>'}
+    </div>
+  `;
+}
+
+async function loadDataPlans(serviceID) {
+  const card = document.querySelector('.form-card');
+
+  if (card) {
+    card.insertAdjacentHTML(
+      'beforeend',
+      '<div class="empty" id="planLoading">Loading data plans...</div>'
+    );
+  }
+
+  try {
+    const { data, error } = await client.functions.invoke(
+      'bright-handler',
+      {
+        body: {
+          action: 'variations',
+          serviceID
+        }
+      }
+    );
+
+    if (error) throw error;
+
+    if (data?.error) {
+      throw new Error(data.error);
+    }
+
+    const plans = getItems(data);
+
+    selected.plan = null;
+
+    content.innerHTML = dataPlansView(plans);
+
+  } catch (error) {
+    message('Could not load data plans: ' + error.message, 'error');
+    go('data');
+  }
+}
+
+function dataPlansView(plans) {
+  const provider = catalogue.data.find(
+    item => providerCode(item) === selected.provider
+  );
+
+  const planHTML = plans.length
+    ? plans.map((plan, index) => {
+        const code = plan.variation_code || plan.variationCode || '';
+        const name = plan.name || plan.variation_name || 'Data plan';
+        const amount = Number(plan.variation_amount || plan.amount || 0);
+
+        return `
+          <label class="plan">
+            <span>
+              <strong>${escapeText(name)}</strong><br>
+              <small>${money(amount)}</small>
+            </span>
+            <input type="radio" name="dataPlan"
+              value="${index}"
+              onchange="selectDataPlan(${index})">
+          </label>
+        `;
+      }).join('')
+    : '<div class="empty">No data plans were returned.</div>';
+
+  window.smartpayDataPlans = plans;
+
+  return `
+    <div class="page-title">
+      <button class="back" onclick="go('data')">‹</button>
+      <div>
+        <h1>Choose Data Plan</h1>
+        <p>${escapeText(provider ? providerName(provider) : 'Data')}</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="hero-icon">🌐</div>
+      <h2>Available Data Plans</h2>
+      <p class="sub">Select a plan and enter the recipient number.</p>
+
+      <div class="plans">${planHTML}</div>
+
+      <div class="field">
+        <label>Phone number</label>
+        <input id="dataPhone" type="tel"
+          placeholder="08012345678" maxlength="11">
+      </div>
+
+      <button class="btn btn-green full"
+        onclick="previewData()">
+        Continue
+      </button>
+
+      <div class="warning">
+        Purchases are not enabled yet. No money will be deducted.
+      </div>
+    </div>
+  `;
+}
+
+function selectDataPlan(index) {
+  const plans = window.smartpayDataPlans || [];
+
+  selected.plan = plans[index] || null;
+
+  document.querySelectorAll('.plan').forEach((item, i) => {
+    item.classList.toggle('selected', i === index);
+  });
+}
+
+function previewData() {
+  const phone = document.getElementById('dataPhone')?.value.trim();
+
+  if (!selected.plan) {
+    return message('Select a data plan.', 'error');
+  }
+
+  if (!/^0\d{10}$/.test(phone || '')) {
+    return message('Enter a valid 11-digit phone number.', 'error');
+  }
+
+  const plan = selected.plan;
+
+  const body = `
+    <div class="success">
+      <div class="hero-icon">🌐</div>
+      <h2>Review Data Details</h2>
+      <p>Confirm your selected data plan.</p>
+    </div>
+
+    <div class="summary">
+      <div class="sumrow">
+        <span>Network</span>
+        <b>${escapeText(
+          providerName(
+            catalogue.data.find(
+              item => providerCode(item) === selected.provider
+            )
+          )
+        )}</b>
+      </div>
+
+      <div class="sumrow">
+        <span>Data plan</span>
+        <b>${escapeText(
+          plan.name || plan.variation_name || 'Selected plan'
+        )}</b>
+      </div>
+
+      <div class="sumrow">
+        <span>Phone number</span>
+        <b>${escapeText(phone)}</b>
+      </div>
+
+      <div class="sumrow">
+        <span>Amount</span>
+        <b>${money(plan.variation_amount || plan.amount)}</b>
+      </div>
+    </div>
+
+    <div class="warning">
+      Purchases are not enabled yet. No money will be deducted.
+    </div>
+
+    <button class="btn btn-outline full" onclick="go('dataPlans')">
+      Back to Data Plans
+    </button>
+  `;
+
+  content.innerHTML = shell(
+    'Data Review',
+    'Review your selected data bundle.',
+    '🌐',
+    body
+  );
+}
+
+// =====================================
+// END OF PART 4
+// =====================================
+  const phone = profileData?.phone || '';
+
+  return `
+    <div class="page-title">
+      <button class="back" onclick="go('home')">‹</button>
+      <div>
+        <h1>My Profile</h1>
+        <p>View your account information.</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="profile-avatar">${escapeText(userInitial())}</div>
+
+      <div class="field">
+        <label>Full name</label>
+        <input id="profileName" type="text"
+          value="${escapeText(name)}"
+          placeholder="Enter your full name">
+      </div>
+
+      <div class="field">
+        <label>Phone number</label>
+        <input id="profilePhone" type="tel"
+          value="${escapeText(phone)}"
+          placeholder="Enter your phone number">
+      </div>
+
+      <div class="field">
+        <label>Email address</label>
+        <input type="email"
+          value="${escapeText(currentUser?.email || '')}"
+          disabled>
+      </div>
+
+      <button class="btn btn-green full" onclick="saveProfile()">
+        Save Profile
+      </button>
+
+      <button class="btn btn-outline full" onclick="logout()">
+        Sign Out
+      </button>
+    </div>
+  `;
+}
+
+async function saveProfile() {
+  const full_name = document.getElementById('profileName')?.value.trim();
+  const phone = document.getElementById('profilePhone')?.value.trim();
+
+  if (!full_name) {
+    return message('Please enter your full name.', 'error');
+  }
+
+  try {
+    const { error } = await client
+      .from('Profile')
+      .upsert({
+        id: currentUser.id,
+        full_name,
+        phone
+      }, { onConflict: 'id' });
+
+    if (error) throw error;
+
+    profileData = {
+      ...profileData,
+      id: currentUser.id,
+      full_name,
+      phone
+    };
+
+    message('Profile updated successfully.', 'success');
+    render();
+
+  } catch (error) {
+    message('Profile update failed: ' + error.message, 'error');
+  }
+}
+
+// =====================================
+// END OF PART 5
+// =====================================
+  
+// =====================================
+// SMARTPAY PART 6: NAVIGATION
+// =====================================
+
+function plansPage() {
+  return shell(
+    'Data Plans',
+    'Choose your preferred data bundle.',
+    '🌐',
+    `
+      <div class="form-card">
+        <div class="hero-icon">🌐</div>
+        <h2>Available Data Plans</h2>
+        <p>Loading available plans...</p>
+        <div class="notice">
+          Please wait while we retrieve the available plans.
+        </div>
+        <button class="btn btn-outline full" onclick="go('data')">
+          Back to Data
+        </button>
+      </div>
+    `
+  );
+}
+
+function go(nextPage) {
+  page = nextPage;
+
+  document.querySelectorAll('[data-page]').forEach(item => {
+    item.classList.toggle(
+      'active',
+      item.dataset.page === nextPage
+    );
+  });
+
+  if (nextPage === 'airtime') {
+    openAirtime();
+    return;
+  }
+
+  if (nextPage === 'data') {
+    openData();
+    return;
+  }
+
+  if (nextPage === 'electricity' ||
+      nextPage === 'cable' ||
+      nextPage === 'school') {
+    openCategory(nextPage);
+    return;
+  }
+
+  if (nextPage === 'history') {
+    loadFullHistory();
+    return;
+  }
+
+  render();
+}
+
+// =====================================
+// MAIN PAGE RENDERER
+// =====================================
+
+function render() {
+  if (!content) return;
+
+  if (page === 'home') {
+    content.innerHTML = home();
+    return;
+  }
+
+  if (page === 'airtime') {
+    content.innerHTML = airtime();
+    return;
+  }
+
+  if (page === 'data') {
+    content.innerHTML = dataPage();
+    return;
+  }
+
+  if (page === 'dataPlans') {
+    content.innerHTML = plansPage();
+    return;
+  }
+
+  if (page === 'electricity') {
+    content.innerHTML = shell(
+      'Electricity',
+      'Pay your electricity bill.',
+      '⚡',
+      electricity()
+    );
+    return;
+  }
+
+  if (page === 'cable') {
+    content.innerHTML = shell(
+      'Cable TV',
+      'Renew your television subscription.',
+      '📺',
+      cable()
+    );
+    return;
+  }
+
+  if (page === 'school') {
+    content.innerHTML = shell(
+      'Education PIN',
+      'Get examination PIN services.',
+      '🎓',
+      school()
+    );
+    return;
+  }
+
+  if (page === 'wallet') {
+    content.innerHTML = shell(
+      'My Wallet',
+      'Manage your wallet.',
+      '💳',
+      wallet()
+    );
+    return;
+  }
+
+  if (page === 'history') {
+    content.innerHTML = historyPage();
+    return;
+  }
+
+  if (page === 'profile') {
+    content.innerHTML = shell(
+      'My Profile',
+      'Manage your account details.',
+      '👤',
+      profile()
+    );
+    return;
+  }
+
+  page = 'home';
+  content.innerHTML = home();
+}
+
+// =====================================
+// NAVIGATION BUTTONS
+// =====================================
+
+document.querySelectorAll('[data-page]').forEach(item => {
+  item.addEventListener('click', () => {
+    const destination = item.dataset.page;
+
+    if (destination) {
+      go(destination);
+    }
+  });
+});
+
+// =====================================
+// SUPABASE INITIALIZATION
+// =====================================
+
+async function boot() {
+  try {
+    if (!window.supabase || !window.supabase.createClient) {
+      throw new Error('Supabase library could not be loaded.');
+    }
+
+    if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
+      throw new Error('SmartPay configuration is missing.');
+    }
+
+    client = window.supabase.createClient(
+      cfg.SUPABASE_URL,
+      cfg.SUPABASE_ANON_KEY
+    );
+
+    const { data, error } = await client.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session && data.session.user) {
+      await enterApp(data.session.user);
+    } else {
+      showAuth();
+    }
+
+    client.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT') {
+        currentUser = null;
+        profileData = null;
+        walletData = null;
+        transactionData = [];
+        showAuth();
+        return;
+      }
+
+      if (session && session.user && !currentUser) {
+        enterApp(session.user);
+      }
+    });
+
+  } catch (error) {
+    console.error('SmartPay initialization error:', error);
+
+    if (typeof authError === 'function') {
+      authError(
+        'SmartPay could not start: ' + error.message
+      );
+    } else {
+      alert('SmartPay could not start: ' + error.message);
+    }
+  }
+}
+
+// =====================================
+// SMARTPAY INITIALIZATION
+// =====================================
+
 boot();
 
 </script>
