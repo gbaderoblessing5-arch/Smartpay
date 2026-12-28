@@ -382,7 +382,13 @@ footer strong{font-size:20px;color:var(--green)}
           <button type="button" id="historyButton">Transaction History</button>
         </div>
       </div>
-
+<div id="historyPanel" class="panel hidden" style="margin-top:20px">
+  <h2>Transaction History</h2>
+  <p class="muted">Your recent wallet transactions.</p>
+  <div id="historyList" style="margin-top:15px">
+    Loading transactions...
+  </div>
+</div>
       <div class="info-grid">
         <div class="info-card">
           <span>Account Status</span>
