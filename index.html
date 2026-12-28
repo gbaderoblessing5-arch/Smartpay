@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087a43">
+<meta name="description" content="SmartPay - Pay Smart. Live Easy.">
+<title>SmartPay | Pay Smart. Live Easy.</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f9f5;color:#183328}
+header{background:#087a43;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:bold}
+button{cursor:pointer;border:0;border-radius:8px;padding:12px 18px;font-weight:bold}
+.primary{background:#087a43;color:white}
+.secondary{background:#e8f5ed;color:#087a43}
+main{max-width:1100px;margin:auto;padding:25px 16px}
+.hero{background:#087a43;color:white;text-align:center;padding:45px 20px;border-radius:18px}
+.hero h1{font-size:34px;margin-bottom:12px}
+.hero p{line-height:1.7}
+.section{margin-top:30px}
+.section h2{color:#087a43;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.service{background:white;border:1px solid #dcebe1;border-radius:13px;padding:22px 10px;text-align:center}
+.emoji{font-size:32px;margin-bottom:10px}
+.service h3{font-size:16px;margin-bottom:7px}
+.service p,.muted{font-size:13px;color:#718078;line-height:1.6}
+.panel{background:white;border:1px solid #dcebe1;border-radius:14px;padding:22px;margin-top:20px}
+label{display:block;font-weight:bold;font-size:13px;margin-top:12px}
+input{width:100%;padding:13px;border:1px solid #ccd9d0;border-radius:8px;margin-top:7px;font-size:15px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.hidden{display:none!important}
+#message{font-size:14px;margin-top:14px;line-height:1.6}
+footer{text-align:center;padding:25px;color:#718078;font-size:13px}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">💚 SmartPay</div>
+<button class="secondary" id="accountButton">Login / Sign Up</button>
+</header>
+
+<main>
+<section class="hero">
+<h1>PAY SMART. LIVE EASY.</h1>
+<p>Your convenient platform for airtime, data, electricity, cable TV and education PINs.</p>
+<br>
+<button class="secondary" id="startButton">Get Started</button>
+</section>
+
+<section class="section">
+<h2>Our Services</h2>
+<div class="grid">
+<div class="service"><div class="emoji">📱</div><h3>Airtime</h3><p>Recharge your phone</p></div>
+<div class="service"><div class="emoji">🌐</div><h3>Data</h3><p>Buy data bundles</p></div>
+<div class="service"><div class="emoji">⚡</div><h3>Electricity</h3><p>Pay electricity bills</p></div>
+<div class="service"><div class="emoji">📺</div><h3>Cable TV</h3><p>Renew subscriptions</p></div>
+<div class="service"><div class="emoji">🎓</div><h3>Education PINs</h3><p>JAMB, WAEC and NECO</p></div>
+<div class="service"><div class="emoji">💳</div><h3>Wallet</h3><p>Manage your funds</p></div>
+</div>
+</section>
+
+<section class="section panel" id="accountPanel">
+<h2>Customer Account</h2>
+<p class="muted">Create your account or log in to access your SmartPay dashboard.</p>
+
+<div id="authArea">
+<label for="fullName">Full Name</label>
+<input id="fullName" placeholder="Enter your full name">
+
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="Enter your email">
+
+<label for="password">Password</label>
+<input id="password" type="password" placeholder="At least 6 characters">
+
+<div class="actions">
+<button class="primary" id="signupButton">Create Account</button>
+<button class="secondary" id="loginButton">Login</button>
+</div>
+</div>
+
+<div id="dashboard" class="hidden">
+<h3 id="welcome"></h3>
+<p style="margin-top:15px">Wallet balance</p>
+<h2 id="balance">₦0.00</h2>
+<p class="muted">Deposits and purchases will be enabled after secure payment and service-provider integrations.</p>
+<button class="secondary" id="logoutButton" style="margin-top:15px">Logout</button>
+</div>
+
+<p id="message" role="status"></p>
+</section>
+
+<section class="section panel">
+<h2>How SmartPay Works</h2>
+<p class="muted">1. Create your customer account.</p>
+<p class="muted">2. Access your personal dashboard.</p>
+<p class="muted">3. Fund your wallet when deposits are enabled.</p>
+<p class="muted">4. Purchase available services securely.</p>
+</section>
+</main>
+
+<footer>
+<strong>SmartPay</strong><br>
+PAY SMART. LIVE EASY.<br><br>
+© 2026 SmartPay. All rights reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const config = window.SMARTPAY_CONFIG;
+  const message = document.getElementById("message");
+  const authArea = document.getElementById("authArea");
+  const dashboard = document.getElementById("dashboard");
+
+  function showMessage(text) {
+    message.textContent = text;
+  }
+
+  function scrollToAccount() {
+    document.getElementById("accountPanel").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+
+  document.getElementById("accountButton").onclick = scrollToAccount;
+  document.getElementById("startButton").onclick = scrollToAccount;
+
+  if (!config || !config.SUPABASE_URL || !config.SUPABASE_ANON_KEY || !window.supabase) {
+    showMessage("SmartPay connection is not configured. Please check config.js.");
+    return;
+  }
+
+  const client = window.supabase.createClient(
+    config.SUPABASE_URL,
+    config.SUPABASE_ANON_KEY
+  );
+
+  async function loadDashboard(user) {
+    authArea.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+
+    document.getElementById("welcome").textContent =
+      "Welcome to SmartPay, " +
+      (user.user_metadata.full_name || user.email);
+
+    const {data, error} = await client
+      .from("wallets")
+      .select("balance")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    document.getElementById("balance").textContent =
+      error || !data ? "Not available" :
+      "₦" + Number(data.balance).toLocaleString("en-NG", {
+        minimumFractionDigits: 2
+      });
+  }
+
+  document.getElementById("signupButton").onclick = async function () {
+    const name = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!name || !email || password.length < 6) {
+      showMessage("Enter your full name, valid email and password of at least 6 characters.");
+      return;
+    }
+
+    showMessage("Creating your account...");
+
+    const {data, error} = await client.auth.signUp({
+      email,
+      password,
+      options: {data: {full_name: name}}
+    });
+
+    if (error) {
+      showMessage(error.message);
+    } else if (data.session) {
+      await loadDashboard(data.user);
+      showMessage("Account created successfully.");
+    } else {
+      showMessage("Account created. Check your email to confirm, then log in.");
+    }
+  };
+
+  document.getElementById("loginButton").onclick = async function () {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    showMessage("Logging in...");
+
+    const {data, error} = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      showMessage(error.message);
+    } else {
+      await loadDashboard(data.user);
+      showMessage("Login successful.");
+    }
+  };
+
+  document.getElementById("logoutButton").onclick = async function () {
+    const {error} = await client.auth.signOut();
+
+    if (error) {
+      showMessage(error.message);
+    } else {
+      dashboard.classList.add("hidden");
+      authArea.classList.remove("hidden");
+      showMessage("You have logged out.");
+    }
+  };
+
+  client.auth.getSession().then(async function ({data}) {
+    if (data.session) {
+      await loadDashboard(data.session.user);
+    }
+  });
+});
+</script>
+</body>
+</html>
