@@ -1098,13 +1098,24 @@ document.querySelectorAll(".quick-action").forEach(item=>{
 item.onclick=()=>switchPage(item.dataset.page);
 });
 
-document.querySelectorAll(".service-option").forEach(item=>{
-item.onclick=()=>{
-const service=item.dataset.service;
-alert(service+" service will be connected after provider integration.");
-};
+
+document.querySelectorAll(".service-option").forEach(item => {
+  item.onclick = () => {
+    const service = item.dataset.service;
+
+    if (service === "Airtime") {
+      switchPage("airtimePage");
+      return;
+    }
+
+    alert(service + " service will be connected after provider integration.");
+  };
 });
 
+document.getElementById("backToServicesButton").onclick = () => {
+  switchPage("servicesPage");
+};
+  
 $("viewHistory").onclick=()=>switchPage("historyPage");
 
 if(!config||
