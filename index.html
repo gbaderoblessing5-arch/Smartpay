@@ -1274,6 +1274,33 @@ showMessage("Wallet funding requires secure payment integration.");
 $("walletDepositButton").onclick=()=>{
 alert("Wallet funding is not enabled yet. Payment gateway integration is required.");
 };
+  document.querySelectorAll(".service-option").forEach(item => {
+  item.onclick = async function () {
+    const service = item.dataset.service;
+
+    const { data, error } = await client.functions.invoke(
+      "bright-handler",
+      { body: {} }
+    );
+
+    if (error) {
+      alert("Connection error: " + error.message);
+      return;
+    }
+
+    if (!data || !data.success) {
+      alert("Unable to load VTpass services.");
+      return;
+    }
+
+    const categories = data.data.content || [];
+
+    alert(
+      service + " selected.\n\nVTpass services:\n" +
+      categories.map(category => category.name).join("\n")
+    );
+  };
+});
 
 client.auth.getSession().then(async({data,error})=>{
 
