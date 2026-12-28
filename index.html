@@ -822,7 +822,38 @@ Login to Account
 </div>
 
 </div>
-</div>
+  <div id="airtimePurchaseForm" class="panel hidden">
+
+  <h3>Buy Airtime</h3>
+  <p class="muted">Recharge any Nigerian network.</p>
+
+  <label for="airtimeNetwork">Select Network</label>
+  <select id="airtimeNetwork">
+    <option value="">Choose network</option>
+    <option value="mtn">MTN</option>
+    <option value="airtel">Airtel</option>
+    <option value="glo">Glo</option>
+    <option value="etisalat">9mobile</option>
+  </select>
+
+  <label for="airtimePhone">Phone Number</label>
+  <input id="airtimePhone"
+         type="tel"
+         placeholder="Enter phone number">
+
+  <label for="airtimeAmount">Amount (₦)</label>
+  <input id="airtimeAmount"
+         type="number"
+         min="50"
+         placeholder="Enter amount">
+
+  <button id="airtimeContinueButton">
+    Continue
+  </button>
+
+  </div>
+  </div>
+
 
 <!-- HISTORY PAGE -->
 
