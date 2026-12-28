@@ -447,6 +447,7 @@ footer strong{font-size:20px;color:var(--green)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
+
 <script>
 document.addEventListener("DOMContentLoaded", function(){
 
@@ -454,15 +455,11 @@ document.addEventListener("DOMContentLoaded", function(){
   const message = document.getElementById("message");
   const authArea = document.getElementById("authArea");
   const dashboard = document.getElementById("dashboard");
+  const historyPanel = document.getElementById("historyPanel");
+  const historyList = document.getElementById("historyList");
 
   function showMessage(text){
     message.textContent = text;
-  }
-
-  function scrollToAccount(){
-    document.getElementById("accountPanel")?.scrollIntoView({
-      behavior:"smooth"
-    });
   }
 
   function openAccount(){
@@ -508,7 +505,78 @@ document.addEventListener("DOMContentLoaded", function(){
       });
   }
 
+  async function loadTransactionHistory(){
+
+    historyList.textContent = "Loading transactions...";
+
+    const {data,error} = await client
+      .from("wallet_transactions")
+      .select("id,type,amount,status,reference,description,created_at")
+      .order("created_at",{ascending:false})
+      .limit(30);
+
+    if(error){
+      historyList.textContent =
+        "Unable to load transactions: " + error.message;
+      return;
+    }
+
+    historyList.replaceChildren();
+
+    if(!data || data.length === 0){
+      historyList.textContent = "You have no transactions yet.";
+      return;
+    }
+
+    data.forEach(function(transaction){
+
+      const item = document.createElement("div");
+      item.style.cssText =
+        "padding:15px;margin-bottom:12px;background:#f3fbf5;border:1px solid #e3eee6;border-radius:12px";
+
+      const title = document.createElement("strong");
+      title.textContent = transaction.type || "Transaction";
+
+      const amount = document.createElement("div");
+      amount.style.cssText =
+        "font-weight:800;color:#16834b;margin-top:7px";
+      amount.textContent =
+        "₦" + Number(transaction.amount).toLocaleString("en-NG",{
+          minimumFractionDigits:2,
+          maximumFractionDigits:2
+        });
+
+      const status = document.createElement("p");
+      status.className = "muted";
+      status.style.marginTop = "6px";
+      status.textContent = "Status: " + (transaction.status || "Unknown");
+
+      const description = document.createElement("p");
+      description.className = "muted";
+      description.textContent =
+        transaction.description || "No description";
+
+      const date = document.createElement("p");
+      date.className = "muted";
+      date.textContent = transaction.created_at
+        ? new Date(transaction.created_at).toLocaleString("en-NG")
+        : "Date unavailable";
+
+      item.append(title,amount,status,description,date);
+
+      if(transaction.reference){
+        const reference = document.createElement("p");
+        reference.className = "muted";
+        reference.textContent = "Reference: " + transaction.reference;
+        item.appendChild(reference);
+      }
+
+      historyList.appendChild(item);
+    });
+  }
+
   document.getElementById("signupButton").onclick = async function(){
+
     const name = document.getElementById("fullName").value.trim();
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
@@ -537,6 +605,7 @@ document.addEventListener("DOMContentLoaded", function(){
   };
 
   document.getElementById("loginButton").onclick = async function(){
+
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
@@ -561,6 +630,7 @@ document.addEventListener("DOMContentLoaded", function(){
   };
 
   document.getElementById("logoutButton").onclick = async function(){
+
     const {error} = await client.auth.signOut();
 
     if(error){
@@ -568,6 +638,7 @@ document.addEventListener("DOMContentLoaded", function(){
     }else{
       dashboard.classList.add("hidden");
       authArea.classList.remove("hidden");
+      historyPanel.classList.add("hidden");
       showMessage("You have logged out.");
     }
   };
@@ -576,8 +647,14 @@ document.addEventListener("DOMContentLoaded", function(){
     showMessage("Wallet funding is not enabled yet. Secure payment integration is still required.");
   };
 
-  document.getElementById("historyButton").onclick = function(){
-    showMessage("Transaction history will be available after the transaction system is completed.");
+  document.getElementById("historyButton").onclick = async function(){
+
+    historyPanel.classList.toggle("hidden");
+
+    if(!historyPanel.classList.contains("hidden")){
+      historyPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
+      await loadTransactionHistory();
+    }
   };
 
   client.auth.getSession().then(async function({data}){
@@ -588,6 +665,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
 });
 </script>
+
 
 </body>
 </html>
