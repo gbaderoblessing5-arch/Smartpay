@@ -1309,17 +1309,29 @@ alert("Wallet funding is not enabled yet. Payment gateway integration is require
   item.onclick = async function () {
     const service = item.dataset.service;
 
+    if (service === "Airtime") {
+      const airtimeForm = document.getElementById("airtimePurchaseForm");
+
+      if (!airtimeForm) {
+        alert("Airtime form not found.");
+        return;
+      }
+
+      airtimeForm.classList.remove("hidden");
+      airtimeForm.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      return;
+    }
+
     const { data, error } = await client.functions.invoke(
       "bright-handler",
       { body: {} }
     );
 
-    if (error) {
-      alert("Connection error: " + error.message);
-      return;
-    }
-
-    if (!data || !data.success) {
+    if (error || !data || !data.success) {
       alert("Unable to load VTpass services.");
       return;
     }
@@ -1332,7 +1344,6 @@ alert("Wallet funding is not enabled yet. Payment gateway integration is require
     );
   };
 });
-
 client.auth.getSession().then(async({data,error})=>{
 
 if(error){
