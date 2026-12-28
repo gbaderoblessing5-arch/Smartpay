@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartPay Catalogue Test</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f0faf3;padding:20px;color:#172033}
+.box{background:white;padding:20px;border-radius:12px;max-width:600px;margin:auto}
+h2{color:#079b3b}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f4f4;padding:12px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>SmartPay Connection Test</h2>
+<p id="status">Checking connection...</p>
+<pre id="result"></pre>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+(async function(){
+ const status=document.getElementById("status");
+ const result=document.getElementById("result");
+ const cfg=window.SMARTPAY_CONFIG||{};
+
+ if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY){
+   status.textContent="Configuration not found.";
+   return;
+ }
+
+ const client=window.supabase.createClient(
+   cfg.SUPABASE_URL,
+   cfg.SUPABASE_ANON_KEY
+ );
+
+ const {data,error}=await client.auth.getSession();
+
+ if(error||!data.session){
+   status.textContent="Please log in to SmartPay first.";
+   return;
+ }
+
+ status.textContent="Testing VTpass catalogue connection...";
+
+ const response=await client.functions.invoke(
+   "bright-handler",
+   {body:{action:"categories"}}
+ );
+
+ if(response.error){
+   status.textContent="Connection failed.";
+   result.textContent=response.error.message;
+   return;
+ }
+
+ status.textContent=response.data?.success
+   ?"Connection successful!"
+   :"The function returned an error.";
+
+ result.textContent=JSON.stringify(response.data,null,2);
+})();
+</script>
+</body>
+</html>
