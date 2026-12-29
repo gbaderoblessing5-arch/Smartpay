@@ -7,777 +7,495 @@
 <title>SmartPay — Pay Smart. Live Easy.</title>
 
 <style>
-:root {
-  --green: #079b3b;
-  --green-dark: #087d32;
-  --green-light: #e8f8ed;
-  --white: #ffffff;
-  --background: #f5f8f6;
-  --ink: #172033;
-  --muted: #667085;
-  --line: #e5e9e7;
-  --red: #e53935;
-  --radius: 18px;
+:root{
+--green:#079b3b;
+--green2:#087d32;
+--pale:#e8f8ed;
+--white:#fff;
+--bg:#f5f8f6;
+--ink:#172033;
+--muted:#667085;
+--line:#e2e8e4;
+--red:#e53935;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:var(--ink);
+min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+.app{
+width:100%;
+max-width:480px;
+min-height:100vh;
+margin:auto;
+background:var(--bg);
+position:relative;
+padding-bottom:85px;
+overflow:hidden;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--background);
-  color: var(--ink);
-  min-height: 100vh;
+.header{
+background:var(--white);
+padding:20px 18px 14px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+width:42px;height:42px;
+background:var(--green);
+color:white;
+border-radius:13px;
+display:flex;align-items:center;justify-content:center;
+font-size:23px;font-weight:bold;
+}
+.brand-name{font-size:21px;font-weight:800;color:var(--green)}
+.brand-tagline{font-size:10px;color:var(--muted);margin-top:3px}
+.header-icon{
+width:40px;height:40px;
+border:1px solid var(--line);
+border-radius:50%;
+background:white;font-size:19px;
 }
 
-button, input, select {
-  font: inherit;
+main{padding:16px}
+.greeting{margin:8px 0 18px}
+.greeting small{color:var(--muted);font-size:13px}
+.greeting h2{font-size:22px;margin-top:5px}
+
+.wallet-card{
+background:linear-gradient(135deg,#079b3b,#087d32);
+border-radius:22px;padding:23px 20px;
+color:white;
+box-shadow:0 8px 22px rgba(7,155,59,.18);
+}
+.wallet-card .label{font-size:13px;opacity:.9}
+.wallet-balance{font-size:31px;font-weight:800;margin:12px 0 20px}
+.wallet-actions{display:flex;gap:10px}
+.wallet-actions button{
+flex:1;padding:12px 8px;
+border:1px solid rgba(255,255,255,.4);
+border-radius:12px;
+background:rgba(255,255,255,.15);
+color:white;font-weight:700;
 }
 
-button {
-  cursor: pointer;
+.section-heading{
+display:flex;align-items:center;
+justify-content:space-between;
+margin:25px 0 14px;
+}
+.section-heading h3{font-size:17px}
+.section-heading span{color:var(--green);font-size:12px}
+
+.summary-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+.summary-card{
+background:white;border:1px solid var(--line);
+border-radius:15px;padding:14px 10px;
+min-width:0;
+}
+.summary-icon{font-size:21px;margin-bottom:10px}
+.summary-card small{color:var(--muted);font-size:10px}
+.summary-card strong{
+display:block;font-size:15px;margin-top:6px;
+overflow-wrap:anywhere;
 }
 
-.app {
-  width: 100%;
-  max-width: 480px;
-  min-height: 100vh;
-  margin: auto;
-  background: var(--background);
-  position: relative;
-  padding-bottom: 85px;
-  overflow: hidden;
+.service-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:11px;
+}
+.service-card{
+background:white;border:1px solid var(--line);
+border-radius:16px;padding:17px 8px;
+text-align:center;color:var(--ink);
+}
+.service-card:active{background:var(--pale)}
+.service-icon{
+width:43px;height:43px;border-radius:14px;
+background:var(--pale);color:var(--green);
+display:flex;align-items:center;justify-content:center;
+margin:0 auto 10px;font-size:21px;
+}
+.service-card strong{font-size:11px}
+
+.network-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;margin:14px 0;
+}
+.network{
+background:white;border:1px solid var(--line);
+border-radius:14px;padding:13px 5px;
+text-align:center;
+}
+.net-logo{
+width:42px;height:42px;margin:0 auto 7px;
+border-radius:50%;
+display:flex;justify-content:center;
+align-items:center;color:white;
+font-size:11px;font-weight:bold;
+}
+.mtn{background:#ffcc00;color:#111}
+.airtel{background:#e60000}
+.glo{background:#008f43}
+.nine{background:#0066a4}
+.network small{font-size:10px;font-weight:bold}
+
+.transaction-list{
+background:white;border:1px solid var(--line);
+border-radius:16px;overflow:hidden;
+}
+.transaction{
+display:flex;justify-content:space-between;
+align-items:center;padding:15px;
+border-bottom:1px solid var(--line);
+}
+.transaction:last-child{border-bottom:0}
+.transaction-info strong{display:block;font-size:13px}
+.transaction-info small{
+display:block;margin-top:5px;
+color:var(--muted);font-size:11px;
+}
+.transaction-amount{font-size:13px;font-weight:bold}
+.positive{color:var(--green)}
+.negative{color:var(--red)}
+
+.bottom-nav{
+position:fixed;bottom:0;left:50%;
+transform:translateX(-50%);
+width:100%;max-width:480px;
+background:white;border-top:1px solid var(--line);
+display:grid;grid-template-columns:repeat(5,1fr);
+padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+z-index:50;
+}
+.nav-item{
+border:0;background:transparent;color:var(--muted);
+font-size:10px;display:flex;
+flex-direction:column;align-items:center;gap:5px;
+}
+.nav-item span{font-size:20px}
+.nav-item.active{color:var(--green);font-weight:bold}
+
+.page{display:none}
+.page.active{display:block}
+
+.form-card{
+background:white;padding:20px;
+border-radius:18px;border:1px solid var(--line);
+}
+.form-card label{
+display:block;font-size:13px;
+font-weight:bold;margin:15px 0 7px;
+}
+.form-card input,.form-card select{
+width:100%;padding:14px;
+border:1px solid var(--line);
+border-radius:12px;outline:none;background:white;
+}
+.form-card input:focus,.form-card select:focus{
+border-color:var(--green);
+}
+.primary-btn{
+width:100%;border:0;background:var(--green);
+color:white;padding:15px;border-radius:12px;
+font-weight:bold;margin-top:18px;
+}
+.primary-btn:active{background:var(--green2)}
+
+.empty-state{
+background:white;border:1px solid var(--line);
+border-radius:16px;padding:30px 15px;
+text-align:center;color:var(--muted);font-size:13px;
+}
+.notice{
+position:fixed;top:15px;left:50%;
+transform:translateX(-50%);
+width:calc(100% - 30px);max-width:450px;
+background:#172033;color:white;padding:14px;
+border-radius:12px;z-index:100;
+display:none;font-size:13px;
 }
 
-.header {
-  background: var(--white);
-  padding: 20px 18px 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logo {
-  width: 42px;
-  height: 42px;
-  background: var(--green);
-  color: white;
-  border-radius: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 23px;
-  font-weight: bold;
-}
-
-.brand-name {
-  font-size: 21px;
-  font-weight: 800;
-  color: var(--green);
-}
-
-.brand-tagline {
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 3px;
-}
-
-.header-icon {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: white;
-  font-size: 19px;
-}
-
-main {
-  padding: 16px;
-}
-
-.greeting {
-  margin: 8px 0 18px;
-}
-
-.greeting small {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.greeting h2 {
-  font-size: 22px;
-  margin-top: 5px;
-}
-
-.wallet-card {
-  background: linear-gradient(135deg, #079b3b, #087d32);
-  border-radius: 22px;
-  padding: 23px 20px;
-  color: white;
-  box-shadow: 0 8px 22px rgba(7,155,59,.18);
-}
-
-.wallet-card .label {
-  font-size: 13px;
-  opacity: .9;
-}
-
-.wallet-balance {
-  font-size: 31px;
-  font-weight: 800;
-  margin: 12px 0 20px;
-}
-
-.wallet-actions {
-  display: flex;
-  gap: 10px;
-}
-
-.wallet-actions button {
-  flex: 1;
-  padding: 12px 8px;
-  border: 1px solid rgba(255,255,255,.4);
-  border-radius: 12px;
-  background: rgba(255,255,255,.15);
-  color: white;
-  font-weight: 700;
-}
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 25px 0 14px;
-}
-
-.section-heading h3 {
-  font-size: 17px;
-}
-
-.section-heading span {
-  color: var(--green);
-  font-size: 12px;
-}
-
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.summary-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 14px 10px;
-  min-width: 0;
-}
-
-.summary-icon {
-  font-size: 21px;
-  margin-bottom: 10px;
-}
-
-.summary-card small {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.summary-card strong {
-  display: block;
-  font-size: 15px;
-  margin-top: 6px;
-  overflow-wrap: anywhere;
-}
-
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 11px;
-}
-
-.service-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 17px 8px;
-  text-align: center;
-  color: var(--ink);
-}
-
-.service-card:active {
-  background: var(--green-light);
-}
-
-.service-icon {
-  width: 43px;
-  height: 43px;
-  border-radius: 14px;
-  background: var(--green-light);
-  color: var(--green);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 10px;
-  font-size: 21px;
-}
-
-.service-card strong {
-  font-size: 11px;
-}
-
-.network-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-.network {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 13px 5px;
-  text-align: center;
-}
-
-.net-logo {
-  width: 39px;
-  height: 39px;
-  margin: auto auto 7px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-  font-size: 11px;
-  font-weight: bold;
-}
-
-.mtn { background: #ffcc00; color: #111; }
-.airtel { background: #e60000; }
-.glo { background: #008f43; }
-.nine { background: #0066a4; }
-
-.network small {
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.transaction-list {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.transaction {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px;
-  border-bottom: 1px solid var(--line);
-}
-
-.transaction:last-child {
-  border-bottom: 0;
-}
-
-.transaction-info strong {
-  display: block;
-  font-size: 13px;
-}
-
-.transaction-info small {
-  display: block;
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.transaction-amount {
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.positive { color: var(--green); }
-.negative { color: var(--red); }
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 480px;
-  background: white;
-  border-top: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
-  z-index: 50;
-}
-
-.nav-item {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-}
-
-.nav-item span {
-  font-size: 20px;
-}
-
-.nav-item.active {
-  color: var(--green);
-  font-weight: bold;
-}
-
-.page {
-  display: none;
-}
-
-.page.active {
-  display: block;
-}
-
-.form-card {
-  background: white;
-  padding: 20px;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-}
-
-.form-card label {
-  display: block;
-  font-size: 13px;
-  font-weight: bold;
-  margin: 15px 0 7px;
-}
-
-.form-card input,
-.form-card select {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  outline: none;
-  background: white;
-}
-
-.form-card input:focus,
-.form-card select:focus {
-  border-color: var(--green);
-}
-
-.primary-btn {
-  width: 100%;
-  border: 0;
-  background: var(--green);
-  color: white;
-  padding: 15px;
-  border-radius: 12px;
-  font-weight: bold;
-  margin-top: 18px;
-}
-
-.primary-btn:active {
-  background: var(--green-dark);
-}
-
-.empty-state {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 30px 15px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.notice {
-  position: fixed;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 30px);
-  max-width: 450px;
-  background: #172033;
-  color: white;
-  padding: 14px;
-  border-radius: 12px;
-  z-index: 100;
-  display: none;
-  font-size: 13px;
-}
-
-@media (min-width: 481px) {
-  body {
-    padding: 15px 0;
-  }
-  .app {
-    border-radius: 20px;
-    box-shadow: 0 5px 35px rgba(0,0,0,.08);
-  }
-  .bottom-nav {
-    bottom: 15px;
-    border-radius: 0 0 20px 20px;
-  }
+@media(min-width:481px){
+body{padding:15px 0}
+.app{border-radius:20px;box-shadow:0 5px 35px rgba(0,0,0,.08)}
+.bottom-nav{bottom:15px;border-radius:0 0 20px 20px}
 }
 </style>
 </head>
 <body>
-
 <div class="app">
 
-  <div class="notice" id="notice"></div>
+<div class="notice" id="notice"></div>
 
-  <header class="header">
-    <div class="brand">
-      <div class="logo">S</div>
-      <div>
-        <div class="brand-name">SmartPay</div>
-        <div class="brand-tagline">Pay Smart. Live Easy.</div>
+<header class="header">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <div class="brand-name">SmartPay</div>
+      <div class="brand-tagline">Pay Smart. Live Easy.</div>
+    </div>
+  </div>
+  <button class="header-icon" onclick="showNotice('Notifications')">♧</button>
+</header>
+
+<main>
+
+<!-- DASHBOARD -->
+<section class="page active" id="homePage">
+
+  <div class="greeting">
+    <small>Welcome back,</small>
+    <h2 id="welcomeName">SmartPay Customer 👋</h2>
+  </div>
+
+  <div class="wallet-card">
+    <div class="label">Available Wallet Balance</div>
+    <div class="wallet-balance" id="walletBalance">₦0.00</div>
+    <div class="wallet-actions">
+      <button onclick="openPage('walletPage')">＋ Add Money</button>
+      <button onclick="openPage('historyPage')">↗ History</button>
+    </div>
+  </div>
+
+  <div class="section-heading"><h3>Account Overview</h3></div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="summary-icon">💰</div>
+      <small>Wallet</small>
+      <strong id="overviewWallet">₦0.00</strong>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon">🎁</div>
+      <small>Cashback</small>
+      <strong id="cashbackBalance">₦0.00</strong>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon">📋</div>
+      <small>Orders</small>
+      <strong id="orderCount">0</strong>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h3>Quick Services</h3>
+    <span onclick="openPage('servicesPage')">See all</span>
+  </div>
+
+  <div class="service-grid">
+    <button class="service-card" onclick="openService('airtime')">
+      <div class="service-icon">📱</div><strong>Airtime</strong>
+    </button>
+    <button class="service-card" onclick="openService('data')">
+      <div class="service-icon">🌐</div><strong>Data</strong>
+    </button>
+    <button class="service-card" onclick="openService('electricity')">
+      <div class="service-icon">💡</div><strong>Electricity</strong>
+    </button>
+    <button class="service-card" onclick="openService('cable')">
+      <div class="service-icon">📺</div><strong>Cable TV</strong>
+    </button>
+    <button class="service-card" onclick="openService('exam')">
+      <div class="service-icon">🎓</div><strong>Exam PIN</strong>
+    </button>
+    <button class="service-card" onclick="openService('pin')">
+      <div class="service-icon">🔐</div><strong>PIN Top Up</strong>
+    </button>
+  </div>
+
+  <div class="section-heading"><h3>Recent Transactions</h3>
+    <span onclick="openPage('historyPage')">View all</span>
+  </div>
+  <div class="transaction-list" id="recentTransactions">
+    <div class="empty-state">Your transactions will appear here.</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="page" id="servicesPage">
+  <div class="greeting">
+    <small>SmartPay</small><h2>All Services</h2>
+  </div>
+
+  <div class="service-grid">
+    <button class="service-card" onclick="openService('airtime')">
+      <div class="service-icon">📱</div><strong>Airtime</strong>
+    </button>
+    <button class="service-card" onclick="openService('data')">
+      <div class="service-icon">🌐</div><strong>Data</strong>
+    </button>
+    <button class="service-card" onclick="openService('electricity')">
+      <div class="service-icon">💡</div><strong>Electricity</strong>
+    </button>
+    <button class="service-card" onclick="openService('cable')">
+      <div class="service-icon">📺</div><strong>Cable TV</strong>
+    </button>
+    <button class="service-card" onclick="openService('exam')">
+      <div class="service-icon">🎓</div><strong>Exam PIN</strong>
+    </button>
+    <button class="service-card" onclick="openService('pin')">
+      <div class="service-icon">🔐</div><strong>PIN Top Up</strong>
+    </button>
+    <button class="service-card" onclick="openPage('walletPage')">
+      <div class="service-icon">💳</div><strong>Fund Wallet</strong>
+    </button>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="page" id="historyPage">
+  <div class="greeting">
+    <small>Account activity</small><h2>Transaction History</h2>
+  </div>
+  <div class="transaction-list" id="allTransactions">
+    <div class="empty-state">No transactions available yet.</div>
+  </div>
+</section>
+
+<!-- WALLET -->
+<section class="page" id="walletPage">
+  <div class="greeting">
+    <small>Manage your funds</small><h2>My Wallet</h2>
+  </div>
+  <div class="wallet-card">
+    <div class="label">Available Balance</div>
+    <div class="wallet-balance" id="walletPageBalance">₦0.00</div>
+    <div class="label">Your SmartPay wallet</div>
+  </div>
+  <div class="section-heading"><h3>Fund Wallet</h3></div>
+  <div class="form-card">
+    <p style="font-size:13px;color:var(--muted)">
+      Secure wallet funding will be available after payment gateway configuration.
+    </p>
+    <button class="primary-btn"
+      onclick="showNotice('Wallet funding is not yet available.')">
+      Funding Information
+    </button>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profilePage">
+  <div class="greeting">
+    <small>Manage your account</small><h2>My Profile</h2>
+  </div>
+  <div class="form-card">
+    <label>Full Name</label>
+    <input id="profileName" type="text" placeholder="Your full name">
+
+    <label>Email Address</label>
+    <input id="profileEmail" type="email" placeholder="Your email" disabled>
+
+    <label>Phone Number</label>
+    <input id="profilePhone" type="tel" placeholder="Your phone number">
+
+    <button class="primary-btn" onclick="saveProfile()">Save Profile</button>
+    <button class="primary-btn"
+      style="background:white;color:#d93025;border:1px solid #f1caca"
+      onclick="logout()">Sign Out</button>
+  </div>
+</section>
+
+<!-- SERVICE DETAILS -->
+<section class="page" id="servicePage">
+  <div class="greeting">
+    <small>SmartPay services</small><h2 id="serviceTitle">Service</h2>
+  </div>
+
+  <div class="form-card">
+
+    <!-- NETWORK LOGOS APPEAR HERE FOR AIRTIME AND DATA -->
+    <div id="networkPicker" style="display:none">
+      <label>Select Network</label>
+      <div class="network-grid" id="networkGrid">
+        <button class="network" type="button" onclick="selectNetwork('mtn')">
+          <div class="net-logo mtn">MTN</div><small>MTN</small>
+        </button>
+        <button class="network" type="button" onclick="selectNetwork('airtel')">
+          <div class="net-logo airtel">airtel</div><small>Airtel</small>
+        </button>
+        <button class="network" type="button" onclick="selectNetwork('glo')">
+          <div class="net-logo glo">Glo</div><small>Glo</small>
+        </button>
+        <button class="network" type="button" onclick="selectNetwork('9mobile')">
+          <div class="net-logo nine">9M</div><small>9mobile</small>
+        </button>
       </div>
     </div>
-    <button class="header-icon" onclick="showNotice('Notifications')">♧</button>
-  </header>
 
-  <main>
+    <div id="providerPicker">
+      <label>Provider</label>
+      <select id="serviceProvider">
+        <option value="">Select provider</option>
+      </select>
+    </div>
 
-    <!-- DASHBOARD -->
-    <section class="page active" id="homePage">
+    <div id="serviceFields"></div>
 
-      <div class="greeting">
-        <small>Welcome back,</small>
-        <h2 id="welcomeName">SmartPay Customer 👋</h2>
-      </div>
+    <button class="primary-btn" onclick="submitService()">Continue</button>
+    <button class="primary-btn"
+      style="background:white;color:var(--green);border:1px solid var(--green)"
+      onclick="openPage('servicesPage')">Go Back</button>
+  </div>
+</section>
 
-      <div class="wallet-card">
-        <div class="label">Available Wallet Balance</div>
-        <div class="wallet-balance" id="walletBalance">₦0.00</div>
-        <div class="wallet-actions">
-          <button onclick="openPage('walletPage')">＋ Add Money</button>
-          <button onclick="openPage('historyPage')">↗ History</button>
-        </div>
-      </div>
+<!-- LOGIN / SIGNUP -->
+<section class="page" id="authPage">
+  <div class="greeting">
+    <small>Welcome to SmartPay</small><h2 id="authTitle">Sign In</h2>
+  </div>
+  <div class="form-card">
+    <div id="signupFields" style="display:none">
+      <label>Full Name</label>
+      <input id="signupName" type="text" placeholder="Enter full name">
+    </div>
+    <label>Email Address</label>
+    <input id="authEmail" type="email" placeholder="Enter email address">
+    <label>Password</label>
+    <input id="authPassword" type="password" placeholder="Enter password">
+    <button class="primary-btn" onclick="authenticate()">Continue</button>
+    <p style="text-align:center;font-size:13px;margin-top:18px">
+      <span id="authSwitchText">Don't have an account?</span>
+      <span style="color:var(--green);font-weight:bold"
+        onclick="toggleAuth()"> Switch</span>
+    </p>
+  </div>
+</section>
 
-      <div class="section-heading">
-        <h3>Account Overview</h3>
-      </div>
+</main>
 
-      <div class="summary-grid">
-        <div class="summary-card">
-          <div class="summary-icon">💰</div>
-          <small>Wallet</small>
-          <strong id="overviewWallet">₦0.00</strong>
-        </div>
-        <div class="summary-card">
-          <div class="summary-icon">🎁</div>
-          <small>Cashback</small>
-          <strong id="cashbackBalance">₦0.00</strong>
-        </div>
-        <div class="summary-card">
-          <div class="summary-icon">📋</div>
-          <small>Orders</small>
-          <strong id="orderCount">0</strong>
-        </div>
-      </div>
-
-      <div class="section-heading">
-        <h3>Quick Services</h3>
-        <span onclick="openPage('servicesPage')">See all</span>
-      </div>
-
-      <div class="service-grid">
-        <button class="service-card" onclick="openService('airtime')">
-          <div class="service-icon">📱</div>
-          <strong>Airtime</strong>
-        </button>
-        <button class="service-card" onclick="openService('data')">
-          <div class="service-icon">🌐</div>
-          <strong>Data</strong>
-        </button>
-        <button class="service-card" onclick="openService('electricity')">
-          <div class="service-icon">💡</div>
-          <strong>Electricity</strong>
-        </button>
-        <button class="service-card" onclick="openService('cable')">
-          <div class="service-icon">📺</div>
-          <strong>Cable TV</strong>
-        </button>
-        <button class="service-card" onclick="openService('exam')">
-          <div class="service-icon">🎓</div>
-          <strong>Exam PIN</strong>
-        </button>
-        <button class="service-card" onclick="openService('pin')">
-          <div class="service-icon">🔐</div>
-          <strong>PIN Top Up</strong>
-        </button>
-      </div>
-
-      <div class="section-heading">
-        <h3>Network Providers</h3>
-      </div>
-
-      <div class="network-grid">
-        <div class="network">
-          <div class="net-logo mtn">MTN</div>
-          <small>MTN</small>
-        </div>
-        <div class="network">
-          <div class="net-logo airtel">airtel</div>
-          <small>Airtel</small>
-        </div>
-        <div class="network">
-          <div class="net-logo glo">Glo</div>
-          <small>Glo</small>
-        </div>
-        <div class="network">
-          <div class="net-logo nine">9M</div>
-          <small>9mobile</small>
-        </div>
-      </div>
-
-      <div class="section-heading">
-        <h3>Recent Transactions</h3>
-        <span onclick="openPage('historyPage')">View all</span>
-      </div>
-
-      <div class="transaction-list" id="recentTransactions">
-        <div class="empty-state">Your transactions will appear here.</div>
-      </div>
-
-    </section>
-
-    <!-- SERVICES -->
-    <section class="page" id="servicesPage">
-
-      <div class="greeting">
-        <small>SmartPay</small>
-        <h2>All Services</h2>
-      </div>
-
-      <div class="service-grid">
-        <button class="service-card" onclick="openService('airtime')">
-          <div class="service-icon">📱</div>
-          <strong>Airtime</strong>
-        </button>
-        <button class="service-card" onclick="openService('data')">
-          <div class="service-icon">🌐</div>
-          <strong>Data</strong>
-        </button>
-        <button class="service-card" onclick="openService('electricity')">
-          <div class="service-icon">💡</div>
-          <strong>Electricity</strong>
-        </button>
-        <button class="service-card" onclick="openService('cable')">
-          <div class="service-icon">📺</div>
-          <strong>Cable TV</strong>
-        </button>
-        <button class="service-card" onclick="openService('exam')">
-          <div class="service-icon">🎓</div>
-          <strong>Exam PIN</strong>
-        </button>
-        <button class="service-card" onclick="openService('pin')">
-          <div class="service-icon">🔐</div>
-          <strong>PIN Top Up</strong>
-        </button>
-        <button class="service-card" onclick="openPage('walletPage')">
-          <div class="service-icon">💳</div>
-          <strong>Fund Wallet</strong>
-        </button>
-      </div>
-
-    </section>
-
-    <!-- HISTORY -->
-    <section class="page" id="historyPage">
-
-      <div class="greeting">
-        <small>Account activity</small>
-        <h2>Transaction History</h2>
-      </div>
-
-      <div class="transaction-list" id="allTransactions">
-        <div class="empty-state">
-          No transactions available yet.
-        </div>
-      </div>
-
-    </section>
-
-    <!-- WALLET -->
-    <section class="page" id="walletPage">
-
-      <div class="greeting">
-        <small>Manage your funds</small>
-        <h2>My Wallet</h2>
-      </div>
-
-      <div class="wallet-card">
-        <div class="label">Available Balance</div>
-        <div class="wallet-balance" id="walletPageBalance">₦0.00</div>
-        <div class="label">Your SmartPay wallet</div>
-      </div>
-
-      <div class="section-heading">
-        <h3>Fund Wallet</h3>
-      </div>
-
-      <div class="form-card">
-        <p style="font-size:13px;color:var(--muted)">
-          Wallet funding options will appear here when payment
-          processing is configured.
-        </p>
-        <button class="primary-btn" onclick="showNotice('Wallet funding is not yet available.')">
-          Funding Information
-        </button>
-      </div>
-
-    </section>
-
-    <!-- PROFILE -->
-    <section class="page" id="profilePage">
-
-      <div class="greeting">
-        <small>Manage your account</small>
-        <h2>My Profile</h2>
-      </div>
-
-      <div class="form-card">
-        <label>Full Name</label>
-        <input id="profileName" type="text" placeholder="Your full name">
-
-        <label>Email Address</label>
-        <input id="profileEmail" type="email" placeholder="Your email" disabled>
-
-        <label>Phone Number</label>
-        <input id="profilePhone" type="tel" placeholder="Your phone number">
-
-        <button class="primary-btn" onclick="saveProfile()">
-          Save Profile
-        </button>
-
-        <button class="primary-btn"
-          style="background:#fff;color:#d93025;border:1px solid #f1caca"
-          onclick="logout()">
-          Sign Out
-        </button>
-      </div>
-
-    </section>
-
-    <!-- SERVICE DETAILS -->
-    <section class="page" id="servicePage">
-
-      <div class="greeting">
-        <small>SmartPay services</small>
-        <h2 id="serviceTitle">Service</h2>
-      </div>
-
-      <div class="form-card">
-
-        <label>Network / Provider</label>
-        <select id="serviceProvider">
-          <option value="">Select provider</option>
-        </select>
-
-        <div id="serviceFields"></div>
-
-        <button class="primary-btn" onclick="submitService()">
-          Continue
-        </button>
-
-        <button class="primary-btn"
-          style="background:#fff;color:var(--green);border:1px solid var(--green)"
-          onclick="openPage('servicesPage')">
-          Go Back
-        </button>
-
-      </div>
-
-    </section>
-
-    <!-- LOGIN / SIGNUP -->
-    <section class="page" id="authPage">
-
-      <div class="greeting">
-        <small>Welcome to SmartPay</small>
-        <h2 id="authTitle">Sign In</h2>
-      </div>
-
-      <div class="form-card">
-
-        <div id="signupFields">
-          <label>Full Name</label>
-          <input id="signupName" type="text" placeholder="Enter full name">
-        </div>
-
-        <label>Email Address</label>
-        <input id="authEmail" type="email" placeholder="Enter email address">
-
-        <label>Password</label>
-        <input id="authPassword" type="password" placeholder="Enter password">
-
-        <button class="primary-btn" onclick="authenticate()">
-          Continue
-        </button>
-
-        <p style="text-align:center;font-size:13px;margin-top:18px">
-          <span id="authSwitchText">Already have an account?</span>
-          <span style="color:var(--green);font-weight:bold"
-            onclick="toggleAuth()"> Switch</span>
-        </p>
-
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav" id="bottomNav">
-
-    <button class="nav-item active" onclick="openPage('homePage',this)">
-      <span>⌂</span>
-      Home
-    </button>
-
-    <button class="nav-item" onclick="openPage('servicesPage',this)">
-      <span>▦</span>
-      Services
-    </button>
-
-    <button class="nav-item" onclick="openPage('historyPage',this)">
-      <span>▤</span>
-      History
-    </button>
-
-    <button class="nav-item" onclick="openPage('walletPage',this)">
-      <span>▣</span>
-      Wallet
-    </button>
-
-    <button class="nav-item" onclick="openPage('profilePage',this)">
-      <span>♙</span>
-      Profile
-    </button>
-
-  </nav>
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" onclick="openPage('homePage',this)">
+    <span>⌂</span>Home
+  </button>
+  <button class="nav-item" onclick="openPage('servicesPage',this)">
+    <span>▦</span>Services
+  </button>
+  <button class="nav-item" onclick="openPage('historyPage',this)">
+    <span>▤</span>History
+  </button>
+  <button class="nav-item" onclick="openPage('walletPage',this)">
+    <span>▣</span>Wallet
+  </button>
+  <button class="nav-item" onclick="openPage('profilePage',this)">
+    <span>♙</span>Profile
+  </button>
+</nav>
 
 </div>
 </body>
@@ -786,26 +504,23 @@ main {
 <script src="config.js"></script>
 
 <script>
-/* SMARTPAY SUPABASE SETUP */
+/* SMARTPAY DATABASE CONFIGURATION */
 
 const SUPABASE_URL = window.SMARTPAY_CONFIG?.SUPABASE_URL;
 const SUPABASE_ANON_KEY = window.SMARTPAY_CONFIG?.SUPABASE_ANON_KEY;
-
-if (!window.supabase || !SUPABASE_URL || !SUPABASE_ANON_KEY) {
-  alert("SmartPay connection settings are missing. Please check config.js.");
-}
 
 const db = window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 
 let currentUser = null;
+let currentProfile = null;
 let authMode = "login";
 let currentService = "";
+let selectedNetwork = "";
 let serviceCatalogue = [];
-let currentProfile = null;
 
-/* GENERAL HELPERS */
+/* GENERAL FUNCTIONS */
 
 function money(value) {
   return "₦" + Number(value || 0).toLocaleString("en-NG", {
@@ -832,6 +547,7 @@ function showNotice(message) {
   notice.style.display = "block";
 
   clearTimeout(window.smartPayNoticeTimer);
+
   window.smartPayNoticeTimer = setTimeout(() => {
     notice.style.display = "none";
   }, 3000);
@@ -854,27 +570,30 @@ function openPage(pageId, clickedButton) {
   if (clickedButton) {
     clickedButton.classList.add("active");
   } else {
-    const navButtons = document.querySelectorAll(".nav-item");
-    const pageIndex = {
+    const indexes = {
       homePage: 0,
       servicesPage: 1,
       historyPage: 2,
       walletPage: 3,
       profilePage: 4
-    }[pageId];
+    };
 
-    if (pageIndex !== undefined && navButtons[pageIndex]) {
-      navButtons[pageIndex].classList.add("active");
+    const index = indexes[pageId];
+
+    if (index !== undefined) {
+      document.querySelectorAll(".nav-item")[index]
+        ?.classList.add("active");
     }
   }
 
   const nav = document.getElementById("bottomNav");
+
   if (nav) {
     nav.style.display = pageId === "authPage" ? "none" : "grid";
   }
 }
 
-/* AUTHENTICATION SCREEN */
+/* LOGIN AND REGISTRATION */
 
 function toggleAuth() {
   authMode = authMode === "login" ? "signup" : "login";
@@ -893,7 +612,7 @@ function toggleAuth() {
 
 async function authenticate() {
   if (!db) {
-    showNotice("Supabase connection is not configured.");
+    showNotice("Supabase configuration is missing.");
     return;
   }
 
@@ -906,13 +625,13 @@ async function authenticate() {
     return;
   }
 
-  if (authMode === "signup" && !name) {
-    showNotice("Enter your full name.");
+  if (password.length < 6) {
+    showNotice("Password must contain at least 6 characters.");
     return;
   }
 
-  if (password.length < 6) {
-    showNotice("Password must contain at least 6 characters.");
+  if (authMode === "signup" && !name) {
+    showNotice("Enter your full name.");
     return;
   }
 
@@ -941,17 +660,13 @@ async function authenticate() {
         if (profileError) throw profileError;
       }
 
-      showNotice(
-        data.session
-          ? "Account created successfully."
-          : "Account created. Check your email to confirm it."
-      );
-
       if (data.session) {
         currentUser = data.user;
+        showNotice("Account created successfully.");
         await loadSmartPayAccount();
       } else {
-        authMode = "login";
+        showNotice("Check your email to confirm your account.");
+        authMode = "signup";
         toggleAuth();
       }
 
@@ -969,6 +684,7 @@ async function authenticate() {
     }
 
   } catch (error) {
+    console.error(error);
     showNotice(error.message || "Authentication failed.");
   } finally {
     button.disabled = false;
@@ -976,7 +692,7 @@ async function authenticate() {
   }
 }
 
-/* LOAD PROFILE AND WALLET */
+/* LOAD USER PROFILE AND WALLET */
 
 async function loadSmartPayAccount() {
   if (!db || !currentUser) return;
@@ -986,7 +702,7 @@ async function loadSmartPayAccount() {
   try {
     const { data: profile, error: profileError } = await db
       .from("Profile")
-      .select("id, full_name, phone, roll")
+      .select("id,full_name,phone,roll")
       .eq("id", currentUser.id)
       .maybeSingle();
 
@@ -994,13 +710,15 @@ async function loadSmartPayAccount() {
 
     currentProfile = profile || {};
 
-    const name = currentProfile.full_name || "SmartPay Customer";
+    document.getElementById("welcomeName").textContent =
+      currentProfile.full_name || "SmartPay Customer";
 
-    document.getElementById("welcomeName").textContent = name;
     document.getElementById("profileName").value =
       currentProfile.full_name || "";
+
     document.getElementById("profilePhone").value =
       currentProfile.phone || "";
+
     document.getElementById("profileEmail").value =
       currentUser.email || "";
 
@@ -1018,15 +736,13 @@ async function loadSmartPayAccount() {
     document.getElementById("overviewWallet").textContent = money(balance);
     document.getElementById("walletPageBalance").textContent = money(balance);
 
-    await loadTransactions();
-
   } catch (error) {
-    console.error("SmartPay account loading:", error);
-    showNotice("Could not load your account. Check your database access.");
+    console.error("Account loading error:", error);
+    showNotice("Unable to load your profile or wallet.");
   }
 }
 
-/* SAVE PROFILE */
+/* UPDATE PROFILE */
 
 async function saveProfile() {
   if (!db || !currentUser) {
@@ -1061,6 +777,7 @@ async function saveProfile() {
     };
 
     document.getElementById("welcomeName").textContent = fullName;
+
     showNotice("Profile updated successfully.");
 
   } catch (error) {
@@ -1086,6 +803,7 @@ async function loadTransactions() {
 
   } catch (error) {
     console.error("Transaction history:", error);
+
     document.getElementById("recentTransactions").innerHTML =
       '<div class="empty-state">Transaction history is unavailable.</div>';
 
@@ -1095,35 +813,40 @@ async function loadTransactions() {
 }
 
 function renderTransactions(items) {
-  const html = items.length
-    ? items.map(item => {
-        const description = safeText(
-          item.description || item.type || "Wallet transaction"
-        );
+  if (!items.length) {
+    const empty = '<div class="empty-state">No transactions available yet.</div>';
+    document.getElementById("recentTransactions").innerHTML = empty;
+    document.getElementById("allTransactions").innerHTML = empty;
+    return;
+  }
 
-        const amount = Number(item.amount || 0);
-        const isCredit = String(item.type || "").toLowerCase()
-          .includes("credit");
+  const html = items.map(item => {
+    const description = safeText(
+      item.description || item.type || "Wallet transaction"
+    );
 
-        return `
-          <div class="transaction">
-            <div class="transaction-info">
-              <strong>${description}</strong>
-              <small>${safeText(item.created_at || "")}</small>
-            </div>
-            <div class="transaction-amount ${isCredit ? "positive" : "negative"}">
-              ${isCredit ? "+" : "-"}${money(amount)}
-            </div>
-          </div>
-        `;
-      }).join("")
-    : '<div class="empty-state">No transactions available yet.</div>';
+    const amount = Number(item.amount || 0);
+    const isCredit = String(item.type || "")
+      .toLowerCase().includes("credit");
+
+    return `
+      <div class="transaction">
+        <div class="transaction-info">
+          <strong>${description}</strong>
+          <small>${safeText(item.created_at || "")}</small>
+        </div>
+        <div class="transaction-amount ${isCredit ? "positive" : "negative"}">
+          ${isCredit ? "+" : "-"}${money(amount)}
+        </div>
+      </div>
+    `;
+  }).join("");
 
   document.getElementById("recentTransactions").innerHTML = html;
   document.getElementById("allTransactions").innerHTML = html;
 }
 
-/* LOG OUT */
+/* SIGN OUT */
 
 async function logout() {
   if (!db) return;
@@ -1138,50 +861,17 @@ async function logout() {
   currentUser = null;
   currentProfile = null;
 
-  document.getElementById("walletBalance").textContent = money(0);
-  document.getElementById("overviewWallet").textContent = money(0);
-  document.getElementById("walletPageBalance").textContent = money(0);
-
-  document.getElementById("welcomeName").textContent = "SmartPay Customer";
-
   openPage("authPage");
   authMode = "login";
-  toggleAuth();
+
+  document.getElementById("authTitle").textContent = "Sign In";
+  document.getElementById("signupFields").style.display = "none";
+
   showNotice("You have signed out.");
 }
-
-/* CHECK EXISTING LOGIN SESSION */
-
-async function initialiseSmartPay() {
-  if (!db) {
-    openPage("authPage");
-    return;
-  }
-
-  const { data, error } = await db.auth.getSession();
-
-  if (error) {
-    showNotice("Could not check your login session.");
-    openPage("authPage");
-    return;
-  }
-
-  if (data.session) {
-    currentUser = data.session.user;
-    await loadSmartPayAccount();
-  } else {
-    openPage("authPage");
-  }
-
-  db.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_OUT") {
-      currentUser = null;
-      openPage("authPage");
-    }
-  });
-}
 </script>
-/* SMARTPAY SERVICE CATALOGUE */
+<script>
+/* SMARTPAY VTU SERVICE CONNECTION */
 
 const SERVICE_MAP = {
   airtime: "airtime",
@@ -1196,30 +886,37 @@ const SERVICE_NAMES = {
   airtime: "Buy Airtime",
   data: "Buy Data",
   electricity: "Electricity Bill",
-  cable: "Cable TV Subscription",
+  cable: "Cable TV",
   exam: "Exam PIN",
   pin: "PIN Top Up"
 };
 
+const NETWORK_NAMES = {
+  mtn: "MTN",
+  airtel: "Airtel",
+  glo: "Glo",
+  "9mobile": "9mobile"
+};
+
+/* CALL EXISTING SUPABASE EDGE FUNCTION */
+
 async function callBrightHandler(body) {
   if (!db || !currentUser) {
-    throw new Error("Please sign in before using SmartPay services.");
+    throw new Error("Please sign in first.");
   }
 
-  const { data, error } = await db.functions.invoke("bright-handler", {
-    body
-  });
+  const { data, error } = await db.functions.invoke(
+    "bright-handler",
+    { body }
+  );
 
   if (error) throw error;
-
-  if (data?.error) {
-    throw new Error(data.error);
-  }
+  if (data?.error) throw new Error(data.error);
 
   return data;
 }
 
-/* OPEN A SERVICE */
+/* OPEN SERVICE */
 
 async function openService(service) {
   if (!currentUser) {
@@ -1229,33 +926,36 @@ async function openService(service) {
   }
 
   currentService = service;
+  selectedNetwork = "";
+  serviceCatalogue = [];
 
   document.getElementById("serviceTitle").textContent =
     SERVICE_NAMES[service] || "SmartPay Service";
 
+  const networkPicker = document.getElementById("networkPicker");
   const provider = document.getElementById("serviceProvider");
   const fields = document.getElementById("serviceFields");
 
-  provider.innerHTML = '<option value="">Select provider</option>';
+  const needsNetwork = service === "airtime" || service === "data";
 
-  fields.innerHTML = `
-    <div class="empty-state">
-      Loading available options...
-    </div>
-  `;
+  networkPicker.style.display = needsNetwork ? "block" : "none";
+
+  provider.innerHTML = '<option value="">Select provider</option>';
+  provider.disabled = needsNetwork;
+
+  document.querySelectorAll("#networkGrid .network").forEach(button => {
+    button.style.borderColor = "var(--line)";
+    button.style.background = "white";
+  });
+
+  fields.innerHTML = '<div class="empty-state">Loading services...</div>';
 
   openPage("servicePage");
 
   try {
-    const identifier = SERVICE_MAP[service];
-
-    if (!identifier) {
-      throw new Error("This service is not configured.");
-    }
-
     const result = await callBrightHandler({
       action: "services",
-      identifier: identifier
+      identifier: SERVICE_MAP[service]
     });
 
     serviceCatalogue = Array.isArray(result?.content)
@@ -1267,56 +967,28 @@ async function openService(service) {
           : [];
 
     if (!serviceCatalogue.length) {
-      fields.innerHTML = `
-        <div class="empty-state">
-          No service options were returned. Please try again later.
-        </div>
-      `;
+      fields.innerHTML =
+        '<div class="empty-state">No services were returned. Please try again.</div>';
       return;
     }
 
-    serviceCatalogue.forEach(item => {
-      const option = document.createElement("option");
-
-      const value =
-        item.serviceID ||
-        item.service_id ||
-        item.variation_code ||
-        item.variationCode ||
-        item.id ||
-        "";
-
-      const label =
-        item.name ||
-        item.serviceName ||
-        item.variation_name ||
-        item.variationName ||
-        value;
-
-      if (value) {
-        option.value = value;
-        option.textContent = label;
-        provider.appendChild(option);
-      }
-    });
-
-    if (!provider.options.length || provider.options.length === 1) {
+    if (needsNetwork) {
       fields.innerHTML = `
         <div class="empty-state">
-          Catalogue received, but the provider format needs checking.
+          Select your network above to continue.
         </div>
       `;
-      return;
+    } else {
+      fillProviderOptions();
+      renderServiceFields();
     }
-
-    renderServiceFields(service);
 
   } catch (error) {
-    console.error("Service catalogue:", error);
+    console.error("Catalogue error:", error);
 
     fields.innerHTML = `
       <div class="empty-state">
-        ${safeText(error.message || "Unable to load service options.")}
+        ${safeText(error.message || "Unable to load services.")}
       </div>
       <button class="primary-btn" onclick="openService(currentService)">
         Try Again
@@ -1325,23 +997,123 @@ async function openService(service) {
   }
 }
 
-/* SERVICE INPUT FIELDS */
+/* SELECT NETWORK */
 
-function renderServiceFields(service) {
+function selectNetwork(network) {
+  selectedNetwork = network;
+
+  document.querySelectorAll("#networkGrid .network").forEach(button => {
+    button.style.borderColor = "var(--line)";
+    button.style.background = "white";
+  });
+
+  const buttons = [...document.querySelectorAll("#networkGrid .network")];
+
+  const selectedButton = buttons.find(button =>
+    button.textContent.toLowerCase().includes(network.toLowerCase())
+  );
+
+  if (selectedButton) {
+    selectedButton.style.borderColor = "var(--green)";
+    selectedButton.style.background = "var(--pale)";
+  }
+
+  fillProviderOptions();
+
+  const provider = document.getElementById("serviceProvider");
+
+  if (provider.options.length > 1) {
+    provider.selectedIndex = 1;
+  }
+
+  renderServiceFields();
+}
+
+/* PROVIDER CATALOGUE */
+
+function getItemId(item) {
+  return item.serviceID ||
+    item.service_id ||
+    item.variation_code ||
+    item.variationCode ||
+    item.id ||
+    "";
+}
+
+function getItemName(item) {
+  return item.name ||
+    item.serviceName ||
+    item.service_name ||
+    item.variation_name ||
+    item.variationName ||
+    getItemId(item);
+}
+
+function fillProviderOptions() {
+  const provider = document.getElementById("serviceProvider");
+
+  provider.innerHTML = '<option value="">Select provider</option>';
+
+  const filtered = serviceCatalogue.filter(item => {
+    if (!selectedNetwork) return true;
+
+    const name = [
+      item.name,
+      item.serviceName,
+      item.service_name,
+      item.serviceID,
+      item.service_id
+    ].filter(Boolean).join(" ").toLowerCase();
+
+    const networkName = NETWORK_NAMES[selectedNetwork].toLowerCase();
+
+    return name.includes(networkName) ||
+      name.includes(selectedNetwork.toLowerCase());
+  });
+
+  filtered.forEach(item => {
+    const id = getItemId(item);
+    if (!id) return;
+
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = getItemName(item);
+    provider.appendChild(option);
+  });
+
+  if (selectedNetwork && provider.options.length === 1) {
+    provider.innerHTML +=
+      '<option value="" disabled>No matching network service found</option>';
+  }
+
+  provider.disabled = false;
+}
+
+/* SERVICE INPUTS */
+
+function renderServiceFields() {
   const fields = document.getElementById("serviceFields");
+
+  if (
+    (currentService === "airtime" || currentService === "data") &&
+    !selectedNetwork
+  ) {
+    fields.innerHTML =
+      '<div class="empty-state">Select MTN, Airtel, Glo or 9mobile.</div>';
+    return;
+  }
 
   let html = "";
 
-  if (service === "airtime" || service === "data") {
+  if (currentService === "airtime" || currentService === "data") {
     html += `
       <label>Phone Number</label>
       <input id="servicePhone" type="tel"
-        placeholder="Enter phone number"
-        maxlength="11">
+        placeholder="Enter phone number" maxlength="11">
     `;
   }
 
-  if (service === "electricity") {
+  if (currentService === "electricity") {
     html += `
       <label>Meter Number</label>
       <input id="serviceAccount" type="text"
@@ -1355,7 +1127,7 @@ function renderServiceFields(service) {
     `;
   }
 
-  if (service === "cable") {
+  if (currentService === "cable") {
     html += `
       <label>Smartcard / IUC Number</label>
       <input id="serviceAccount" type="text"
@@ -1363,7 +1135,7 @@ function renderServiceFields(service) {
     `;
   }
 
-  if (service === "exam" || service === "pin") {
+  if (currentService === "exam" || currentService === "pin") {
     html += `
       <label>Quantity</label>
       <input id="serviceQuantity" type="number"
@@ -1373,22 +1145,21 @@ function renderServiceFields(service) {
 
   html += `
     <div style="margin-top:15px;padding:12px;
-      background:var(--green-light);border-radius:12px;
+      background:var(--pale);border-radius:12px;
       color:var(--green);font-size:12px">
-      Service catalogue connected. Final purchases are not yet enabled.
+      Select your service details. Secure purchase processing is not yet enabled.
     </div>
   `;
 
   fields.innerHTML = html;
 }
 
-/* CHECK SERVICE INPUTS */
+/* CONTINUE SERVICE */
 
 function submitService() {
-  const selectedProvider =
-    document.getElementById("serviceProvider").value;
+  const provider = document.getElementById("serviceProvider").value;
 
-  if (!selectedProvider) {
+  if (!provider) {
     showNotice("Please select a provider.");
     return;
   }
@@ -1420,13 +1191,56 @@ function submitService() {
   );
 }
 
-/* AUTHENTICATION STARTUP */
+/* LOAD TRANSACTIONS AND ACCOUNT */
+
+async function refreshSmartPay() {
+  if (!db || !currentUser) return;
+
+  await loadSmartPayAccount();
+  await loadTransactions();
+}
+
+/* CHECK LOGIN SESSION */
+
+async function initialiseSmartPay() {
+  if (!db) {
+    openPage("authPage");
+    showNotice("Check your Supabase config.js settings.");
+    return;
+  }
+
+  try {
+    const { data, error } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+      currentUser = data.session.user;
+      await refreshSmartPay();
+    } else {
+      openPage("authPage");
+    }
+
+    db.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") {
+        currentUser = null;
+        currentProfile = null;
+        openPage("authPage");
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    showNotice("Unable to check your login session.");
+    openPage("authPage");
+  }
+}
+
+/* START SMARTPAY */
 
 document.addEventListener("DOMContentLoaded", () => {
   initialiseSmartPay();
 });
-
-/* END OF SMARTPAY */
 
 </script>
 </body>
