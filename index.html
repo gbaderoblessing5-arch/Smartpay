@@ -1,914 +1,1021 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087a43">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087d32">
 <title>SmartPay — Pay Smart. Live Easy.</title>
 
 <style>
 :root{
---green:#079b3b;
---dark:#087a43;
---pale:#e8f8ed;
---ink:#172033;
---muted:#667085;
---line:#e5e7eb;
+ --green:#079b3b;
+ --dark:#087d32;
+ --pale:#e8f8ed;
+ --ink:#172033;
+ --muted:#667085;
+ --line:#e2e8f0;
+ --white:#fff;
+ --red:#dc2626;
 }
 *{box-sizing:border-box}
 body{
-margin:0;
-font-family:Arial,Helvetica,sans-serif;
-background:#f3f7f4;
-color:var(--ink);
+ margin:0;
+ background:#f5f8f6;
+ color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;
 }
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
-.app{
-width:100%;
-max-width:480px;
-min-height:100vh;
-margin:auto;
-background:#fff;
-}
-.page{
-display:none;
-min-height:100vh;
-padding:25px 22px;
-}
-.page.active{display:block}
-.welcome{
-min-height:100vh;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-text-align:center;
-}
-.logo{
-width:75px;
-height:75px;
-border-radius:23px;
-background:var(--green);
-color:white;
-display:grid;
-place-items:center;
-font-size:38px;
-font-weight:900;
-margin-bottom:17px;
-}
+.hidden{display:none!important}
 .brand{
-font-size:29px;
-font-weight:900;
-color:var(--green);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ color:var(--green);
+ font-size:24px;
+ font-weight:800;
+ margin-bottom:25px;
 }
-.tagline{
-color:var(--muted);
-font-size:14px;
-margin:10px 0 38px;
+.brand-icon{
+ width:42px;height:42px;
+ display:grid;place-items:center;
+ color:white;background:var(--green);
+ border-radius:13px;
 }
-.welcome h1{
-font-size:25px;
-margin-bottom:10px;
+.auth-screen{
+ min-height:100vh;
+ display:grid;
+ place-items:center;
+ padding:20px;
+ background:linear-gradient(140deg,#e8f8ed,#fff);
 }
-.welcome p{
-color:var(--muted);
-font-size:14px;
-line-height:1.6;
-max-width:300px;
-margin-bottom:30px;
+.auth-card{
+ width:100%;max-width:430px;
+ padding:30px;
+ background:white;
+ border-radius:20px;
+ box-shadow:0 10px 35px rgba(0,0,0,.08);
 }
-.primary-btn,.outline-btn{
-width:100%;
-padding:16px;
-border-radius:12px;
-font-weight:800;
-font-size:15px;
-margin-bottom:13px;
+.auth-card h2{text-align:center;margin:0 0 8px}
+.subtitle{
+ text-align:center;color:var(--muted);
+ font-size:14px;margin:0 0 25px;
 }
-.primary-btn{
-border:0;
-background:var(--green);
-color:white;
+.btn{
+ border:0;border-radius:10px;
+ padding:14px 18px;font-weight:700;
 }
-.outline-btn{
-border:1.5px solid var(--green);
-background:white;
-color:var(--green);
+.btn-green{background:var(--green);color:white}
+.btn-light{background:var(--pale);color:var(--green)}
+.full{width:100%}
+.field{margin:15px 0}
+.field label{
+ display:block;font-size:13px;
+ font-weight:700;margin-bottom:7px;
 }
-.auth-logo{
-width:55px;
-height:55px;
-border-radius:17px;
-background:var(--green);
-color:white;
-display:grid;
-place-items:center;
-font-size:27px;
-font-weight:900;
-margin-bottom:18px;
+.field input,.field select{
+ width:100%;padding:14px;
+ border:1px solid var(--line);
+ border-radius:10px;outline:none;
+ background:white;
 }
-.auth-heading{
-margin:15px 0 25px;
+.field input:focus,.field select:focus{
+ border-color:var(--green);
 }
-.auth-heading h2{
-font-size:25px;
-margin-bottom:8px;
-}
-.auth-heading p{
-color:var(--muted);
-font-size:14px;
-line-height:1.5;
-}
-.form-group{margin-bottom:17px}
-.form-group label{
-display:block;
-font-size:13px;
-font-weight:700;
-margin-bottom:8px;
-}
-.form-group input{
-width:100%;
-padding:15px;
-border:1px solid var(--line);
-border-radius:11px;
-outline:none;
-background:#fff;
-}
-.form-group input:focus{
-border-color:var(--green);
+.password-wrap{position:relative}
+.password-wrap input{padding-right:75px}
+.password-toggle{
+ position:absolute;right:10px;top:50%;
+ transform:translateY(-50%);
+ border:0;background:transparent;
+ color:var(--green);font-size:12px;
+ font-weight:700;
 }
 .auth-switch{
-text-align:center;
-font-size:13px;
-color:var(--muted);
-margin-top:20px;
+ text-align:center;font-size:14px;
+ margin-top:20px;
 }
 .auth-switch button{
-border:0;
-background:none;
-color:var(--green);
-font-weight:800;
+ border:0;background:none;
+ color:var(--green);font-weight:700;
 }
-.back{
-border:0;
-background:var(--pale);
-color:var(--green);
-border-radius:50%;
-width:38px;
-height:38px;
-font-size:20px;
-margin-bottom:22px;
+.message{font-size:13px;margin-top:12px}
+.error{color:var(--red)}
+.success{color:var(--green)}
+.back-btn{
+ border:0;background:var(--pale);
+ color:var(--green);padding:10px 14px;
+ border-radius:9px;margin-top:15px;
 }
-.message{
-font-size:13px;
-margin:10px 0;
-line-height:1.5;
+#app{min-height:100vh}
+.topbar{
+ height:68px;background:white;
+ border-bottom:1px solid var(--line);
+ display:flex;align-items:center;
+ justify-content:space-between;
+ padding:0 24px;position:sticky;
+ top:0;z-index:10;
 }
-.error{color:#c62828}
-.success{color:#087a43}
-@media(min-width:481px){
-body{padding:20px 0}
-.app{border-radius:18px;overflow:hidden}
+.topbar .brand{margin:0;font-size:21px}
+.user-area{display:flex;align-items:center;gap:10px}
+.avatar{
+ width:38px;height:38px;border-radius:50%;
+ background:var(--pale);color:var(--green);
+ display:grid;place-items:center;font-weight:800;
+}
+.app-layout{display:flex;min-height:calc(100vh - 68px)}
+.sidebar{
+ width:230px;background:white;
+ border-right:1px solid var(--line);
+ padding:20px 13px;flex-shrink:0;
+}
+.nav-title{
+ font-size:11px;color:#98a2b3;
+ font-weight:800;padding:12px;
+}
+.nav-item{
+ width:100%;border:0;background:transparent;
+ text-align:left;padding:13px;
+ border-radius:10px;color:#475467;
+ font-weight:600;margin:3px 0;
+}
+.nav-item.active,.nav-item:hover{
+ background:var(--pale);color:var(--green);
+}
+.main{flex:1;min-width:0;padding:25px}
+.page{display:none}
+.page.active{display:block}
+.page-heading{margin-bottom:22px}
+.page-heading h1{font-size:25px;margin:0 0 7px}
+.page-heading p{color:var(--muted);margin:0;font-size:14px}
+.welcome{
+ background:linear-gradient(120deg,#087d32,#079b3b);
+ color:white;padding:25px;border-radius:17px;
+ margin-bottom:22px;
+}
+.welcome h2{margin:0 0 8px}
+.welcome p{margin:0}
+.cards{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:15px;margin-bottom:25px;
+}
+.card,.panel{
+ background:white;border:1px solid var(--line);
+ border-radius:15px;padding:20px;
+ box-shadow:0 5px 18px rgba(0,0,0,.04);
+}
+.card-label{font-size:13px;color:var(--muted)}
+.card-value{font-size:24px;font-weight:800;margin-top:10px}
+.section-title{font-size:18px;margin:25px 0 15px}
+.service-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:15px;
+}
+.service-card{
+ background:white;border:1px solid var(--line);
+ border-radius:15px;padding:18px;text-align:left;
+ color:var(--ink);
+}
+.service-card:hover{border-color:var(--green)}
+.service-icon{
+ width:45px;height:45px;border-radius:13px;
+ background:var(--pale);display:grid;
+ place-items:center;font-size:22px;margin-bottom:12px;
+}
+.service-card strong{display:block;margin-bottom:6px}
+.service-card small{color:var(--muted)}
+.provider-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:10px;margin:15px 0;
+}
+.provider{
+ padding:13px 5px;border:1px solid var(--line);
+ background:white;border-radius:10px;font-weight:700;
+}
+.provider.selected{
+ border:2px solid var(--green);
+ background:var(--pale);color:var(--green);
+}
+.primary-btn{
+ width:100%;padding:14px;border:0;
+ border-radius:10px;background:var(--green);
+ color:white;font-weight:700;
+}
+.notice{
+ background:#fff8e6;color:#875b00;
+ padding:13px;border-radius:10px;
+ font-size:13px;margin:15px 0;
+}
+.bottom-nav{display:none}
+table{width:100%;border-collapse:collapse}
+th,td{
+ padding:12px;border-bottom:1px solid var(--line);
+ text-align:left;font-size:13px;
+}
+@media(max-width:800px){
+ .sidebar{display:none}
+ .main{padding:18px 13px 85px}
+ .cards{grid-template-columns:1fr 1fr}
+ .service-grid{grid-template-columns:1fr 1fr}
+ .bottom-nav{
+  display:flex;position:fixed;bottom:0;
+  left:0;right:0;background:white;
+  border-top:1px solid var(--line);
+  justify-content:space-around;padding:10px 2px;
+  z-index:20;
+ }
+ .bottom-nav button{
+  border:0;background:none;color:var(--muted);
+  font-size:11px;display:grid;gap:4px;
+ }
+ .bottom-nav button.active{color:var(--green)}
+}
+@media(max-width:420px){
+ .auth-card{padding:22px}
+ .provider-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
-
 <body>
-<div class="app">
 
-<!-- FIRST SCREEN -->
-<section class="page active welcome" id="welcomePage">
-  <div class="logo">S</div>
-  <div class="brand">SmartPay</div>
-  <div class="tagline">Pay Smart. Live Easy.</div>
-
-  <h1>Welcome to SmartPay</h1>
-  <p>Your easy and reliable platform for airtime, data, electricity and other payments.</p>
-
-  <button class="primary-btn" onclick="showPage('loginPage')">
-    Login
+<!-- WELCOME PAGE -->
+<section id="welcomePage" class="auth-screen">
+ <div class="auth-card">
+  <div class="brand">
+   <span class="brand-icon">S</span>
+   <span>SmartPay</span>
+  </div>
+  <h2>Welcome to SmartPay</h2>
+  <p class="subtitle">Pay Smart. Live Easy.</p>
+  <button class="btn btn-green full" onclick="openAuth('login')">
+   Login
   </button>
-
-  <button class="outline-btn" onclick="showPage('signupPage')">
-    Create Account
+  <div style="height:12px"></div>
+  <button class="btn btn-light full" onclick="openAuth('signup')">
+   Create Account
   </button>
-
-  <p style="font-size:11px;margin-top:25px">
-    Secure payments. Simple living.
-  </p>
+ </div>
 </section>
 
-<!-- LOGIN SCREEN -->
-<section class="page" id="loginPage">
-  <button class="back" onclick="showPage('welcomePage')">←</button>
-
-  <div class="auth-logo">S</div>
-
-  <div class="auth-heading">
-    <h2>Welcome Back</h2>
-    <p>Login to your SmartPay account.</p>
+<!-- AUTHENTICATION PAGE -->
+<section id="authPage" class="auth-screen hidden">
+ <div class="auth-card">
+  <div class="brand">
+   <span class="brand-icon">S</span>
+   <span>SmartPay</span>
   </div>
 
-  <form id="loginForm">
-    <div class="form-group">
-      <label>Email Address</label>
-      <input type="email" id="loginEmail" placeholder="Enter your email" required>
+  <!-- LOGIN FORM -->
+  <div id="loginBox">
+   <h2>Welcome Back</h2>
+   <p class="subtitle">Login to your SmartPay account</p>
+   <form id="loginForm">
+    <div class="field">
+     <label>Email Address</label>
+     <input id="loginEmail" type="email"
+      placeholder="Enter your email" required>
     </div>
-
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" id="loginPassword" placeholder="Enter your password" required>
+    <div class="field">
+     <label>Password</label>
+     <div class="password-wrap">
+      <input id="loginPassword" type="password"
+       placeholder="Enter password" required>
+      <button class="password-toggle" type="button"
+       onclick="togglePassword('loginPassword',this)">Show</button>
+     </div>
     </div>
-
-    <div class="message error" id="loginMessage"></div>
-
-    <button class="primary-btn" id="loginButton" type="submit">
-      Login
+    <button id="loginButton" class="btn btn-green full" type="submit">
+     Login
     </button>
-  </form>
-
-  <div class="auth-switch">
+    <p id="loginMessage" class="message"></p>
+   </form>
+   <div class="auth-switch">
     Don't have an account?
-    <button onclick="showPage('signupPage')">Create Account</button>
-  </div>
-</section>
-
-<!-- CREATE ACCOUNT SCREEN -->
-<section class="page" id="signupPage">
-  <button class="back" onclick="showPage('welcomePage')">←</button>
-
-  <div class="auth-logo">S</div>
-
-  <div class="auth-heading">
-    <h2>Create Account</h2>
-    <p>Register to start using SmartPay.</p>
-  </div>
-
-  <form id="signupForm">
-    <div class="form-group">
-      <label>Full Name</label>
-      <input type="text" id="signupName" placeholder="Enter your full name" required>
-    </div>
-
-    <div class="form-group">
-      <label>Phone Number</label>
-      <input type="tel" id="signupPhone" placeholder="Enter your phone number" required>
-    </div>
-
-    <div class="form-group">
-      <label>Email Address</label>
-      <input type="email" id="signupEmail" placeholder="Enter your email" required>
-    </div>
-
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" id="signupPassword" placeholder="Create a password" minlength="6" required>
-    </div>
-
-    <div class="message error" id="signupMessage"></div>
-
-    <button class="primary-btn" id="signupButton" type="submit">
-      Create Account
+    <button type="button" onclick="switchAuth('signup')">
+     Create Account
     </button>
-  </form>
+   </div>
+  </div>
 
-  <div class="auth-switch">
+  <!-- CREATE ACCOUNT FORM -->
+  <div id="signupBox" class="hidden">
+   <h2>Create Account</h2>
+   <p class="subtitle">Register your SmartPay account</p>
+   <form id="signupForm">
+    <div class="field">
+     <label>Full Name</label>
+     <input id="signupName" type="text"
+      placeholder="Enter full name" required>
+    </div>
+    <div class="field">
+     <label>Email Address</label>
+     <input id="signupEmail" type="email"
+      placeholder="Enter email address" required>
+    </div>
+    <div class="field">
+     <label>Phone Number</label>
+     <input id="signupPhone" type="tel"
+      placeholder="Enter phone number" required>
+    </div>
+    <div class="field">
+     <label>Password (minimum 8 characters)</label>
+     <div class="password-wrap">
+      <input id="signupPassword" type="password"
+       minlength="8" placeholder="At least 8 characters" required>
+      <button class="password-toggle" type="button"
+       onclick="togglePassword('signupPassword',this)">Show</button>
+     </div>
+    </div>
+    <div class="field">
+     <label>Confirm Password</label>
+     <div class="password-wrap">
+      <input id="confirmPassword" type="password"
+       minlength="8" placeholder="Confirm password" required>
+      <button class="password-toggle" type="button"
+       onclick="togglePassword('confirmPassword',this)">Show</button>
+     </div>
+    </div>
+    <button id="signupButton" class="btn btn-green full" type="submit">
+     Create Account
+    </button>
+    <p id="signupMessage" class="message"></p>
+   </form>
+   <div class="auth-switch">
     Already have an account?
-    <button onclick="showPage('loginPage')">Login</button>
+    <button type="button" onclick="switchAuth('login')">Login</button>
+   </div>
   </div>
+
+  <button class="back-btn" type="button" onclick="showWelcome()">
+   ← Back
+  </button>
+ </div>
 </section>
+<!-- SMARTPAY APPLICATION -->
+<div id="app" class="hidden">
 
-<script>
-function showPage(pageId){
-  document.querySelectorAll('.page').forEach(page=>{
-    page.classList.remove('active');
-  });
-  const page=document.getElementById(pageId);
-  if(page) page.classList.add('active');
-  window.scrollTo(0,0);
-}
-</script>
-</div>
-</body>
-</html>
-<!-- SMARTPAY DASHBOARD -->
-<section class="page" id="dashboardPage">
-  <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-    <div>
-      <p style="color:#667085;font-size:13px;margin-bottom:5px">Welcome to SmartPay</p>
-      <h2 id="dashboardName">Hello, User</h2>
+ <header class="topbar">
+  <div class="brand">
+   <span class="brand-icon">S</span>
+   <span>SmartPay</span>
+  </div>
+  <div class="user-area">
+   <span id="headerUser">Account</span>
+   <div class="avatar" id="userAvatar">S</div>
+  </div>
+ </header>
+
+ <div class="app-layout">
+  <aside class="sidebar">
+   <div class="nav-title">MAIN MENU</div>
+   <button class="nav-item active" onclick="showPage('dashboardPage')">🏠 Dashboard</button>
+   <button class="nav-item" onclick="showPage('airtimePage')">📱 Airtime</button>
+   <button class="nav-item" onclick="showPage('dataPage')">🌐 Data</button>
+   <button class="nav-item" onclick="showPage('electricityPage')">⚡ Electricity</button>
+   <button class="nav-item" onclick="showPage('cablePage')">📺 Cable TV</button>
+   <button class="nav-item" onclick="showPage('walletPage')">💳 Wallet</button>
+   <button class="nav-item" onclick="showPage('historyPage')">📄 Transactions</button>
+   <button class="nav-item" onclick="showPage('profilePage')">👤 Profile</button>
+   <div class="nav-title">ACCOUNT</div>
+   <button class="nav-item" onclick="logout()">🚪 Logout</button>
+  </aside>
+
+  <main class="main">
+
+   <!-- DASHBOARD -->
+   <section id="dashboardPage" class="page active">
+    <div class="welcome">
+     <h2>Hello, <span id="welcomeName">Customer</span> 👋</h2>
+     <p>Welcome to SmartPay. Pay Smart. Live Easy.</p>
     </div>
-    <div class="auth-logo" style="margin:0;width:42px;height:42px">S</div>
-  </header>
 
-  <div style="background:linear-gradient(135deg,#087a43,#079b3b);padding:23px;border-radius:18px;color:white">
-    <p style="font-size:13px">Wallet Balance</p>
-    <h1 id="walletBalance">₦0.00</h1>
-    <div style="display:flex;gap:10px">
-      <button onclick="showPage('walletPage')" style="flex:1;padding:12px;border:1px solid white;background:#ffffff20;color:white;border-radius:9px">Fund Wallet</button>
-      <button onclick="showPage('historyPage')" style="flex:1;padding:12px;border:1px solid white;background:#ffffff20;color:white;border-radius:9px">Transactions</button>
+    <div class="cards">
+     <div class="card">
+      <div class="card-label">Wallet Balance</div>
+      <div class="card-value" id="dashboardBalance">₦0.00</div>
+     </div>
+     <div class="card">
+      <div class="card-label">Account Status</div>
+      <div class="card-value" style="font-size:19px">Active</div>
+     </div>
+     <div class="card">
+      <div class="card-label">Transactions</div>
+      <div class="card-value" id="transactionCount">0</div>
+     </div>
     </div>
-  </div>
 
-  <h3 style="margin:25px 0 14px">Our Services</h3>
-
-  <div class="service-grid">
-    <button class="service-item" onclick="openService('airtime')">
-      <span class="service-icon">📱</span>
-      <span>Airtime</span>
-    </button>
-    <button class="service-item" onclick="openService('data')">
-      <span class="service-icon">🌐</span>
-      <span>Data</span>
-    </button>
-    <button class="service-item" onclick="openService('electricity')">
-      <span class="service-icon">⚡</span>
-      <span>Electricity</span>
-    </button>
-    <button class="service-item" onclick="openService('cable')">
-      <span class="service-icon">📺</span>
-      <span>Cable TV</span>
-    </button>
-    <button class="service-item" onclick="openService('exam')">
-      <span class="service-icon">🎓</span>
-      <span>Exam Pins</span>
-    </button>
-    <button class="service-item" onclick="openService('pin')">
-      <span class="service-icon">📚</span>
-      <span>Education</span>
-    </button>
-  </div>
-
-  <h3 style="margin:25px 0 14px">Recent Activity</h3>
-  <div class="card">
-    <div id="recentTransactions" class="empty">No transactions yet.</div>
-  </div>
-</section>
-
-<!-- AIRTIME PAGE -->
-<section class="page" id="airtimePage">
-  <div class="page-topbar">
-    <button class="back-btn" onclick="showPage('dashboardPage')">←</button>
-    <div class="page-mini-logo">S</div>
-    <span class="page-brand-name">SmartPay</span>
-    <span class="page-heading">Airtime</span>
-  </div>
-  <div class="card" style="margin-top:20px">
-    <h2>Buy Airtime</h2>
-    <p class="muted">Select your network and enter your details.</p>
-    <div class="provider-grid" id="airtimeProviders">
-      <button class="provider" onclick="selectNetwork('MTN',this)">MTN</button>
-      <button class="provider" onclick="selectNetwork('Airtel',this)">Airtel</button>
-      <button class="provider" onclick="selectNetwork('Glo',this)">Glo</button>
-      <button class="provider" onclick="selectNetwork('9mobile',this)">9mobile</button>
+    <h3 class="section-title">Our Services</h3>
+    <div class="service-grid">
+     <button class="service-card" onclick="showPage('airtimePage')">
+      <div class="service-icon">📱</div>
+      <strong>Buy Airtime</strong>
+      <small>Recharge your line</small>
+     </button>
+     <button class="service-card" onclick="showPage('dataPage')">
+      <div class="service-icon">🌐</div>
+      <strong>Buy Data</strong>
+      <small>Subscribe to data plans</small>
+     </button>
+     <button class="service-card" onclick="showPage('electricityPage')">
+      <div class="service-icon">⚡</div>
+      <strong>Electricity</strong>
+      <small>Pay electricity bills</small>
+     </button>
+     <button class="service-card" onclick="showPage('cablePage')">
+      <div class="service-icon">📺</div>
+      <strong>Cable TV</strong>
+      <small>Renew subscriptions</small>
+     </button>
+     <button class="service-card" onclick="showPage('walletPage')">
+      <div class="service-icon">💳</div>
+      <strong>My Wallet</strong>
+      <small>View your balance</small>
+     </button>
+     <button class="service-card" onclick="showPage('historyPage')">
+      <div class="service-icon">📄</div>
+      <strong>History</strong>
+      <small>View transactions</small>
+     </button>
     </div>
-    <div class="form-group">
+   </section>
+
+   <!-- AIRTIME -->
+   <section id="airtimePage" class="page">
+    <div class="page-heading">
+     <h1>Buy Airtime</h1>
+     <p>Recharge any supported network.</p>
+    </div>
+    <div class="panel">
+     <label>Choose Network</label>
+     <div class="provider-grid">
+      <button class="provider" onclick="selectProvider(this,'airtimeNetwork','MTN')">MTN</button>
+      <button class="provider" onclick="selectProvider(this,'airtimeNetwork','Airtel')">Airtel</button>
+      <button class="provider" onclick="selectProvider(this,'airtimeNetwork','Glo')">Glo</button>
+      <button class="provider" onclick="selectProvider(this,'airtimeNetwork','9mobile')">9mobile</button>
+     </div>
+     <input id="airtimeNetwork" type="hidden">
+     <div class="field">
       <label>Phone Number</label>
       <input id="airtimePhone" type="tel" placeholder="08012345678">
-    </div>
-    <div class="form-group">
+     </div>
+     <div class="field">
       <label>Amount (₦)</label>
       <input id="airtimeAmount" type="number" min="50" placeholder="Enter amount">
+     </div>
+     <button class="primary-btn" onclick="submitService('airtime')">Continue</button>
+     <p id="airtimeMessage" class="message"></p>
     </div>
-    <button class="primary-btn" onclick="submitService('airtime')">Continue</button>
-    <div id="airtimeMessage" class="message"></div>
-  </div>
-</section>
+   </section>
 
-<!-- DATA PAGE -->
-<section class="page" id="dataPage">
-  <div class="page-topbar">
-    <button class="back-btn" onclick="showPage('dashboardPage')">←</button>
-    <div class="page-mini-logo">S</div>
-    <span class="page-brand-name">SmartPay</span>
-    <span class="page-heading">Data</span>
-  </div>
-  <div class="card" style="margin-top:20px">
-    <h2>Buy Data</h2>
-    <p class="muted">Choose your network and data plan.</p>
-    <div class="provider-grid" id="dataProviders">
-      <button class="provider" onclick="selectNetwork('MTN',this)">MTN</button>
-      <button class="provider" onclick="selectNetwork('Airtel',this)">Airtel</button>
-      <button class="provider" onclick="selectNetwork('Glo',this)">Glo</button>
-      <button class="provider" onclick="selectNetwork('9mobile',this)">9mobile</button>
+   <!-- DATA -->
+   <section id="dataPage" class="page">
+    <div class="page-heading">
+     <h1>Buy Data</h1>
+     <p>Choose a network and data plan.</p>
     </div>
-    <div class="form-group">
+    <div class="panel">
+     <label>Choose Network</label>
+     <div class="provider-grid">
+      <button class="provider" onclick="selectProvider(this,'dataNetwork','MTN')">MTN</button>
+      <button class="provider" onclick="selectProvider(this,'dataNetwork','Airtel')">Airtel</button>
+      <button class="provider" onclick="selectProvider(this,'dataNetwork','Glo')">Glo</button>
+      <button class="provider" onclick="selectProvider(this,'dataNetwork','9mobile')">9mobile</button>
+     </div>
+     <input id="dataNetwork" type="hidden">
+     <div class="field">
       <label>Phone Number</label>
       <input id="dataPhone" type="tel" placeholder="08012345678">
-    </div>
-    <div class="form-group">
+     </div>
+     <div class="field">
       <label>Data Plan</label>
       <select id="dataPlan">
-        <option value="">Select a data plan</option>
+       <option value="">Select a plan</option>
+       <option value="500MB">500MB</option>
+       <option value="1GB">1GB</option>
+       <option value="2GB">2GB</option>
+       <option value="5GB">5GB</option>
       </select>
+     </div>
+     <button class="primary-btn" onclick="submitService('data')">Continue</button>
+     <p id="dataMessage" class="message"></p>
     </div>
-    <button class="primary-btn" onclick="submitService('data')">Continue</button>
-    <div id="dataMessage" class="message"></div>
-  </div>
-</section>
+   </section>
 
-<!-- ELECTRICITY PAGE -->
-<section class="page" id="electricityPage">
-  <div class="page-topbar">
-    <button class="back-btn" onclick="showPage('dashboardPage')">←</button>
-    <div class="page-mini-logo">S</div>
-    <span class="page-brand-name">SmartPay</span>
-    <span class="page-heading">Electricity</span>
-  </div>
-  <div class="card" style="margin-top:20px">
-    <h2>Electricity Bill</h2>
-    <div class="form-group">
-      <label>Electricity Provider</label>
-      <select id="electricityProvider">
-        <option value="">Select provider</option>
-        <option value="ikeja">Ikeja Electric</option>
-        <option value="eko">Eko Electric</option>
-        <option value="ibadan">Ibadan Electric</option>
-        <option value="abuja">Abuja Electric</option>
-        <option value="kano">Kano Electric</option>
-      </select>
+   <!-- ELECTRICITY -->
+   <section id="electricityPage" class="page">
+    <div class="page-heading">
+     <h1>Electricity Bill</h1>
+     <p>Pay your electricity bill.</p>
     </div>
-    <div class="form-group">
+    <div class="panel">
+     <div class="field">
+      <label>Distribution Company</label>
+      <select id="electricityCompany">
+       <option value="">Select company</option>
+       <option value="IKEDC">IKEDC</option>
+       <option value="EKEDC">EKEDC</option>
+       <option value="IBEDC">IBEDC</option>
+       <option value="AEDC">AEDC</option>
+       <option value="BEDC">BEDC</option>
+       <option value="EEDC">EEDC</option>
+       <option value="PHED">PHED</option>
+      </select>
+     </div>
+     <div class="field">
+      <label>Meter Number</label>
+      <input id="meterNumber" type="text" placeholder="Enter meter number">
+     </div>
+     <div class="field">
       <label>Meter Type</label>
       <select id="meterType">
-        <option value="prepaid">Prepaid</option>
-        <option value="postpaid">Postpaid</option>
+       <option value="">Select meter type</option>
+       <option value="prepaid">Prepaid</option>
+       <option value="postpaid">Postpaid</option>
       </select>
-    </div>
-    <div class="form-group">
-      <label>Meter Number</label>
-      <input id="meterNumber" placeholder="Enter meter number">
-    </div>
-    <div class="form-group">
+     </div>
+     <div class="field">
       <label>Amount (₦)</label>
-      <input id="electricityAmount" type="number" placeholder="Enter amount">
+      <input id="electricityAmount" type="number" min="100" placeholder="Enter amount">
+     </div>
+     <button class="primary-btn" onclick="submitService('electricity')">Continue</button>
+     <p id="electricityMessage" class="message"></p>
     </div>
-    <button class="primary-btn" onclick="submitService('electricity')">Continue</button>
-    <div id="electricityMessage" class="message"></div>
-  </div>
-</section>
+   </section>
 
-<!-- CABLE TV PAGE -->
-<section class="page" id="cablePage">
-  <div class="page-topbar">
-    <button class="back-btn" onclick="showPage('dashboardPage')">←</button>
-    <div class="page-mini-logo">S</div>
-    <span class="page-brand-name">SmartPay</span>
-    <span class="page-heading">Cable TV</span>
-  </div>
-  <div class="card" style="margin-top:20px">
-    <h2>TV Subscription</h2>
-    <div class="form-group">
-      <label>TV Provider</label>
+   <!-- CABLE TV -->
+   <section id="cablePage" class="page">
+    <div class="page-heading">
+     <h1>Cable TV</h1>
+     <p>Renew your television subscription.</p>
+    </div>
+    <div class="panel">
+     <div class="field">
+      <label>Provider</label>
       <select id="cableProvider">
-        <option value="">Select provider</option>
-        <option value="dstv">DStv</option>
-        <option value="gotv">GOtv</option>
-        <option value="startimes">StarTimes</option>
+       <option value="">Select provider</option>
+       <option value="DStv">DStv</option>
+       <option value="GOtv">GOtv</option>
+       <option value="StarTimes">StarTimes</option>
       </select>
-    </div>
-    <div class="form-group">
+     </div>
+     <div class="field">
       <label>Smartcard / IUC Number</label>
-      <input id="cableNumber" placeholder="Enter smartcard number">
-    </div>
-    <div class="form-group">
+      <input id="cableNumber" type="text" placeholder="Enter number">
+     </div>
+     <div class="field">
       <label>Package</label>
-      <select id="cablePackage">
-        <option value="">Select package</option>
-      </select>
+      <input id="cablePackage" type="text" placeholder="Enter package">
+     </div>
+     <div class="field">
+      <label>Amount (₦)</label>
+      <input id="cableAmount" type="number" min="100" placeholder="Enter amount">
+     </div>
+     <button class="primary-btn" onclick="submitService('cable')">Continue</button>
+     <p id="cableMessage" class="message"></p>
     </div>
-    <button class="primary-btn" onclick="submitService('cable')">Continue</button>
-    <div id="cableMessage" class="message"></div>
-  </div>
-</section>
+   </section>
+## Picture preview
 
-<!-- WALLET PAGE -->
-<section class="page" id="walletPage">
-  <div class="page-topbar">
-    <button class="back-btn" onclick="showPage('dashboardPage')">←</button>
-    <div class="page-mini-logo">S</div>
-    <span class="page-brand-name">SmartPay</span>
-    <span class="page-heading">Wallet</span>
-  </div>
-  <div class="card" style="margin-top:20px">
-    <h2>My Wallet</h2>
-    <p class="muted">Available balance</p>
-    <h1 id="walletPageBalance">₦0.00</h1>
-    <p class="muted">Wallet funding will be available after payment gateway setup.</p>
-  </div>
-</section>
+<badge color="success">Part 2 design preview</badge>
 
-<!-- HISTORY PAGE -->
-<section class="page" id="historyPage">
-  <div class="page-topbar">
-    <button class="back-btn" onclick="showPage('dashboardPage')">←</button>
-    <div class="page-mini-logo">S</div>
-    <span class="page-brand-name">SmartPay</span>
-    <span class="page-heading">History</span>
-  </div>
-  <div class="card" style="margin-top:20px">
-    <h2>Transactions</h2>
-    <div id="transactionList" class="empty">No transactions yet.</div>
-  </div>
-</section>
+This shows how the welcome, login, account creation and dashboard screens will look together.
 
-<!-- PROFILE PAGE -->
-<section class="page" id="profilePage">
-  <div class="page-topbar">
-    <button class="back-btn" onclick="showPage('dashboardPage')">←</button>
-    <div class="page-mini-logo">S</div>
-    <span class="page-brand-name">SmartPay</span>
-    <span class="page-heading">Profile</span>
-  </div>
-  <div class="card" style="margin-top:20px">
-    <h2>My Profile</h2>
-    <p id="profileName">User</p>
-    <p id="profileEmail" class="muted"></p>
-    <button class="primary-btn" onclick="logout()">Logout</button>
-  </div>
-</section>
+**Important:** The picture is a design mockup, not a screenshot of the functioning website.
 
-<!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav" id="bottomNav" style="display:none">
-  <button class="nav-item active" onclick="showPage('dashboardPage')">
-    <span class="nav-icon">⌂</span>Home
+When Part 2 is pasted, reply **3**. We will then add Wallet, Transaction History and Profile.
+    
+   <!-- WALLET PAGE -->
+   <section id="walletPage" class="page">
+    <div class="page-heading">
+     <h1>My Wallet</h1>
+     <p>Manage your SmartPay wallet.</p>
+    </div>
+
+    <div class="panel">
+     <div class="card-label">Available Balance</div>
+     <div class="card-value" id="walletBalance">₦0.00</div>
+
+     <div class="notice">
+      Secure wallet funding will be available after payment gateway setup.
+     </div>
+
+     <button class="primary-btn" onclick="showFundingNotice()">
+      Fund Wallet
+     </button>
+     <p id="walletMessage" class="message"></p>
+    </div>
+   </section>
+
+   <!-- TRANSACTION HISTORY -->
+   <section id="historyPage" class="page">
+    <div class="page-heading">
+     <h1>Transaction History</h1>
+     <p>View your account transactions.</p>
+    </div>
+
+    <div class="panel">
+     <div style="overflow-x:auto">
+      <table>
+       <thead>
+        <tr>
+         <th>Description</th>
+         <th>Amount</th>
+         <th>Status</th>
+         <th>Date</th>
+        </tr>
+       </thead>
+       <tbody id="transactionList">
+        <tr>
+         <td colspan="4">No transactions available.</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </section>
+
+   <!-- PROFILE PAGE -->
+   <section id="profilePage" class="page">
+    <div class="page-heading">
+     <h1>My Profile</h1>
+     <p>Manage your account information.</p>
+    </div>
+
+    <div class="panel">
+     <div class="field">
+      <label>Full Name</label>
+      <input id="profileName" type="text" readonly>
+     </div>
+
+     <div class="field">
+      <label>Email Address</label>
+      <input id="profileEmail" type="email" readonly>
+     </div>
+
+     <div class="field">
+      <label>Phone Number</label>
+      <input id="profilePhone" type="tel" readonly>
+     </div>
+
+     <button class="btn btn-light full" onclick="logout()">
+      Logout
+     </button>
+    </div>
+   </section>
+
+  </main>
+ </div>
+
+ <!-- MOBILE NAVIGATION -->
+ <nav class="bottom-nav">
+  <button class="active" onclick="showPage('dashboardPage')">
+   🏠<span>Home</span>
   </button>
-  <button class="nav-item" onclick="showPage('walletPage')">
-    <span class="nav-icon">▣</span>Wallet
+  <button onclick="showPage('walletPage')">
+   💳<span>Wallet</span>
   </button>
-  <button class="nav-item" onclick="showPage('historyPage')">
-    <span class="nav-icon">↻</span>History
+  <button onclick="showPage('historyPage')">
+   📄<span>History</span>
   </button>
-  <button class="nav-item" onclick="showPage('profilePage')">
-    <span class="nav-icon">◉</span>Profile
+  <button onclick="showPage('profilePage')">
+   👤<span>Profile</span>
   </button>
-</nav>
+ </nav>
+
 </div>
+<!-- SUPABASE CONNECTION -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+
 <script>
-/* SMARTPAY ACCOUNT AND NAVIGATION */
+"use strict";
 
+/* SMARTPAY INITIALIZATION */
+let smartpay = null;
 let currentUser = null;
-let currentNetwork = "";
-let currentPage = "welcomePage";
-let transactions = [];
 
-function showPage(pageId) {
-  const page = document.getElementById(pageId);
-  if (!page) return;
+/* ELEMENT HELPER */
+function el(id){
+ return document.getElementById(id);
+}
 
-  document.querySelectorAll(".page").forEach(p => {
-    p.classList.remove("active");
-  });
+/* INITIALIZE SUPABASE */
+function initializeSupabase(){
+ if(!window.supabase || !window.SMARTPAY_CONFIG){
+  alert("SmartPay configuration could not load. Please check config.js.");
+  return false;
+ }
 
+ const url = window.SMARTPAY_CONFIG.SUPABASE_URL;
+ const key = window.SMARTPAY_CONFIG.SUPABASE_ANON_KEY;
+
+ if(!url || !key){
+  alert("Supabase URL or public key is missing in config.js.");
+  return false;
+ }
+
+ smartpay = window.supabase.createClient(url,key);
+ return true;
+}
+
+/* PAGE NAVIGATION */
+function hideAllScreens(){
+ el("welcomePage").classList.add("hidden");
+ el("authPage").classList.add("hidden");
+ el("app").classList.add("hidden");
+}
+
+function showWelcome(){
+ hideAllScreens();
+ el("welcomePage").classList.remove("hidden");
+}
+
+function openAuth(type){
+ hideAllScreens();
+ el("authPage").classList.remove("hidden");
+ switchAuth(type);
+}
+
+function switchAuth(type){
+ el("loginBox").classList.toggle("hidden",type !== "login");
+ el("signupBox").classList.toggle("hidden",type !== "signup");
+
+ el("loginMessage").textContent = "";
+ el("signupMessage").textContent = "";
+}
+
+function showPage(pageId){
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+
+ const page = el(pageId);
+ if(page){
   page.classList.add("active");
-  currentPage = pageId;
+ }
 
-  const nav = document.getElementById("bottomNav");
-  nav.style.display = currentUser &&
-    !["welcomePage","loginPage","signupPage"].includes(pageId)
-    ? "flex" : "none";
-
-  document.querySelectorAll(".nav-item").forEach(btn => {
-    btn.classList.remove("active");
-  });
-
-  const navIndex = {
-    dashboardPage:0,
-    walletPage:1,
-    historyPage:2,
-    profilePage:3
-  };
-
-  const buttons = document.querySelectorAll(".nav-item");
-  if (navIndex[pageId] !== undefined && buttons[navIndex[pageId]]) {
-    buttons[navIndex[pageId]].classList.add("active");
-  }
-
-  window.scrollTo(0,0);
-}
-
-function showMessage(id,message,success=false) {
-  const el=document.getElementById(id);
-  if (!el) return;
-  el.textContent=message;
-  el.className="message "+(success?"success":"error");
-}
-
-function getSupabase() {
-  if (!window.SMARTPAY_CONFIG) {
-    throw new Error("Your config.js file is missing or not configured.");
-  }
-
-  const url=window.SMARTPAY_CONFIG.SUPABASE_URL;
-  const key=window.SMARTPAY_CONFIG.SUPABASE_ANON_KEY;
-
-  if (!url || !key) {
-    throw new Error("Supabase URL or public key is missing in config.js.");
-  }
-
-  if (!window.supabase) {
-    throw new Error("Supabase library did not load. Check your internet connection.");
-  }
-
-  if (!window.smartPayClient) {
-    window.smartPayClient=window.supabase.createClient(url,key);
-  }
-
-  return window.smartPayClient;
-}
-
-/* ACCOUNT SIGN UP */
-
-document.getElementById("signupForm").addEventListener("submit",async function(e){
-  e.preventDefault();
-
-  const button=document.getElementById("signupButton");
-  const name=document.getElementById("signupName").value.trim();
-  const phone=document.getElementById("signupPhone").value.trim();
-  const email=document.getElementById("signupEmail").value.trim();
-  const password=document.getElementById("signupPassword").value;
-
-  showMessage("signupMessage","");
-
-  if (!name || !phone || !email || password.length<6) {
-    showMessage("signupMessage","Please complete all fields. Password must be at least 6 characters.");
-    return;
-  }
-
-  button.disabled=true;
-  button.textContent="Creating account...";
-
-  try {
-    const db=getSupabase();
-
-    const {data,error}=await db.auth.signUp({
-      email,
-      password,
-      options:{
-        data:{
-          full_name:name,
-          phone:phone
-        }
-      }
-    });
-
-    if (error) throw error;
-
-    if (data.session) {
-      currentUser=data.user;
-      await loadAccount();
-      showPage("dashboardPage");
-    } else {
-      showMessage(
-        "signupMessage",
-        "Account created. Please check your email to confirm your address, then log in.",
-        true
-      );
-      document.getElementById("loginEmail").value=email;
-      showPage("loginPage");
-    }
-
-  } catch(error) {
-    showMessage("signupMessage",error.message || "Unable to create account.");
-  } finally {
-    button.disabled=false;
-    button.textContent="Create Account";
-  }
-});
-
-/* ACCOUNT LOGIN */
-
-document.getElementById("loginForm").addEventListener("submit",async function(e){
-  e.preventDefault();
-
-  const button=document.getElementById("loginButton");
-  const email=document.getElementById("loginEmail").value.trim();
-  const password=document.getElementById("loginPassword").value;
-
-  showMessage("loginMessage","");
-
-  button.disabled=true;
-  button.textContent="Logging in...";
-
-  try {
-    const db=getSupabase();
-
-    const {data,error}=await db.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) throw error;
-
-    currentUser=data.user;
-    await loadAccount();
-    showPage("dashboardPage");
-
-  } catch(error) {
-    showMessage("loginMessage",error.message || "Login failed.");
-  } finally {
-    button.disabled=false;
-    button.textContent="Login";
-  }
-});
-
-/* LOAD ACCOUNT */
-
-async function loadAccount() {
-  if (!currentUser) return;
-
-  const name=currentUser.user_metadata?.full_name ||
-    currentUser.email?.split("@")[0] || "User";
-
-  document.getElementById("dashboardName").textContent="Hello, "+name;
-  document.getElementById("profileName").textContent=name;
-  document.getElementById("profileEmail").textContent=currentUser.email || "";
-
-  await loadBalance();
-}
-
-/* LOAD WALLET BALANCE */
-
-async function loadBalance() {
-  const balanceElement=document.getElementById("walletBalance");
-  const pageBalance=document.getElementById("walletPageBalance");
-
-  try {
-    const db=getSupabase();
-
-    const {data,error}=await db
-      .from("Wallet")
-      .select("balance")
-      .eq("user_id",currentUser.id)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    const balance=Number(data?.balance || 0);
-    const formatted="₦"+balance.toLocaleString("en-NG",{
-      minimumFractionDigits:2,
-      maximumFractionDigits:2
-    });
-
-    balanceElement.textContent=formatted;
-    pageBalance.textContent=formatted;
-
-  } catch(error) {
-    console.error("Wallet loading:",error.message);
-    balanceElement.textContent="₦0.00";
-    pageBalance.textContent="₦0.00";
-  }
-}
-
-/* SERVICE NAVIGATION */
-
-function openService(service) {
-  const pages={
-    airtime:"airtimePage",
-    data:"dataPage",
-    electricity:"electricityPage",
-    cable:"cablePage",
-    exam:"examPage",
-    pin:"examPage"
-  };
-
-  const page=pages[service];
-  if (page && document.getElementById(page)) {
-    showPage(page);
-  }
-}
-
-function selectNetwork(network,button) {
-  currentNetwork=network;
-
-  const parent=button.parentElement;
-  parent.querySelectorAll(".provider").forEach(item=>{
-    item.classList.remove("selected");
-  });
-
-  button.classList.add("selected");
-}
-
-/* SERVICE SUBMISSION SAFETY */
-
-function submitService(service) {
-  const messages={
-    airtime:"airtimeMessage",
-    data:"dataMessage",
-    electricity:"electricityMessage",
-    cable:"cableMessage"
-  };
-
-  const id=messages[service];
-  if (!id) return;
-
-  showMessage(
-    id,
-    "Purchases are not enabled yet. A verified VTU payment connection and wallet debit system must be configured first."
+ document.querySelectorAll(".nav-item").forEach(button=>{
+  button.classList.toggle(
+   "active",
+   button.getAttribute("onclick")?.includes(pageId)
   );
+ });
+
+ document.querySelectorAll(".bottom-nav button").forEach(button=>{
+  button.classList.toggle(
+   "active",
+   button.getAttribute("onclick")?.includes(pageId)
+  );
+ });
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* TRANSACTION HISTORY */
+/* PASSWORD SHOW / HIDE */
+function togglePassword(inputId,button){
+ const input = el(inputId);
+ if(!input) return;
 
-async function loadTransactions() {
-  const list=document.getElementById("transactionList");
-  const recent=document.getElementById("recentTransactions");
+ if(input.type === "password"){
+  input.type = "text";
+  button.textContent = "Hide";
+ }else{
+  input.type = "password";
+  button.textContent = "Show";
+ }
+}
 
-  if (!currentUser) return;
+/* DISPLAY USER INFORMATION */
+function displayUser(user){
+ currentUser = user;
 
-  try {
-    const db=getSupabase();
+ const metadata = user.user_metadata || {};
+ const name = metadata.full_name || user.email || "Customer";
+ const phone = metadata.phone || "";
 
-    const {data,error}=await db
-      .from("Wallet transaction")
-      .select("*")
-      .eq("user_id",currentUser.id)
-      .order("created_at",{ascending:false})
-      .limit(20);
+ el("headerUser").textContent = name;
+ el("welcomeName").textContent = name.split(" ")[0];
+ el("userAvatar").textContent = name.charAt(0).toUpperCase();
 
-    if (error) throw error;
+ el("profileName").value = metadata.full_name || "";
+ el("profileEmail").value = user.email || "";
+ el("profilePhone").value = phone;
 
-    transactions=data || [];
+ el("dashboardBalance").textContent = "₦0.00";
+ el("walletBalance").textContent = "₦0.00";
+ el("transactionCount").textContent = "0";
+}
 
-    if (!transactions.length) {
-      list.textContent="No transactions yet.";
-      recent.textContent="No transactions yet.";
-      return;
+/* SHOW DASHBOARD */
+function showDashboard(user){
+ displayUser(user);
+ hideAllScreens();
+ el("app").classList.remove("hidden");
+ showPage("dashboardPage");
+}
+
+/* CREATE ACCOUNT */
+el("signupForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+
+ const name = el("signupName").value.trim();
+ const email = el("signupEmail").value.trim();
+ const phone = el("signupPhone").value.trim();
+ const password = el("signupPassword").value;
+ const confirm = el("confirmPassword").value;
+ const message = el("signupMessage");
+ const button = el("signupButton");
+
+ message.textContent = "";
+ message.className = "message";
+
+ if(password.length < 8){
+  message.textContent = "Password must contain at least 8 characters.";
+  message.classList.add("error");
+  return;
+ }
+
+ if(password !== confirm){
+  message.textContent = "Passwords do not match.";
+  message.classList.add("error");
+  return;
+ }
+
+ if(!smartpay){
+  message.textContent = "Supabase is not connected. Check your configuration.";
+  message.classList.add("error");
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "Creating account...";
+
+ try{
+  const {data,error} = await smartpay.auth.signUp({
+   email:email,
+   password:password,
+   options:{
+    data:{
+     full_name:name,
+     phone:phone
     }
+   }
+  });
 
-    const html=transactions.map(item=>`
-      <div class="list-row">
-        <span>${escapeHTML(item.description || item.type || "Transaction")}</span>
-        <strong>₦${Number(item.amount || 0).toLocaleString("en-NG")}</strong>
-      </div>
-    `).join("");
+  if(error) throw error;
 
-    list.innerHTML=html;
-    recent.innerHTML=html;
+  message.textContent = "Account created. Please log in.";
+  message.classList.add("success");
 
-  } catch(error) {
-    list.textContent="Transaction history is unavailable.";
-    recent.textContent="Transaction history is unavailable.";
-    console.error(error.message);
-  }
-}
+  el("loginEmail").value = email;
+  el("loginPassword").value = "";
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
+  setTimeout(()=>{
+   openAuth("login");
+   el("loginMessage").textContent =
+    "Account created. Log in to continue. Check your email if confirmation is required.";
+   el("loginMessage").className = "message success";
+  },900);
+
+ }catch(error){
+  message.textContent = error.message || "Account creation failed.";
+  message.classList.add("error");
+ }finally{
+  button.disabled = false;
+  button.textContent = "Create Account";
+ }
+});
+
+/* LOGIN */
+el("loginForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+
+ const email = el("loginEmail").value.trim();
+ const password = el("loginPassword").value;
+ const message = el("loginMessage");
+ const button = el("loginButton");
+
+ message.textContent = "";
+
+ if(!smartpay){
+  message.textContent = "Supabase is not connected. Check your configuration.";
+  message.className = "message error";
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "Logging in...";
+
+ try{
+  const {data,error} = await smartpay.auth.signInWithPassword({
+   email:email,
+   password:password
+  });
+
+  if(error) throw error;
+
+  showDashboard(data.user);
+
+ }catch(error){
+  message.textContent = error.message || "Login failed. Check your details.";
+  message.className = "message error";
+ }finally{
+  button.disabled = false;
+  button.textContent = "Login";
+ }
+});
 
 /* LOGOUT */
+async function logout(){
+ if(!smartpay) return;
 
-async function logout() {
-  try {
-    const db=getSupabase();
-    const {error}=await db.auth.signOut();
-    if (error) throw error;
+ const {error} = await smartpay.auth.signOut();
 
-    currentUser=null;
-    showPage("welcomePage");
+ if(error){
+  alert("Unable to log out: " + error.message);
+  return;
+ }
 
-  } catch(error) {
-    alert("Unable to log out: "+error.message);
-  }
+ currentUser = null;
+ showWelcome();
 }
 
-/* RESTORE EXISTING SESSION */
+/* NETWORK SELECTION */
+function selectProvider(button,inputId,value){
+ const panel = button.parentElement;
 
-async function initialiseSmartPay() {
-  try {
-    const db=getSupabase();
+ panel.querySelectorAll(".provider").forEach(item=>{
+  item.classList.remove("selected");
+ });
 
-    const {data,error}=await db.auth.getSession();
-    if (error) throw error;
-
-    if (data.session) {
-      currentUser=data.session.user;
-      await loadAccount();
-      await loadTransactions();
-      showPage("dashboardPage");
-    } else {
-      showPage("welcomePage");
-    }
-
-  } catch(error) {
-    console.error("SmartPay initialisation:",error.message);
-    showPage("welcomePage");
-  }
+ button.classList.add("selected");
+ el(inputId).value = value;
 }
 
-document.addEventListener("DOMContentLoaded",initialiseSmartPay);
+/* SERVICE VALIDATION */
+function submitService(type){
+ const messages = {
+  airtime:"airtimeMessage",
+  data:"dataMessage",
+  electricity:"electricityMessage",
+  cable:"cableMessage"
+ };
 
+ const message = el(messages[type]);
+
+ message.textContent =
+  "Your details are ready. Purchases are not enabled yet. A verified VTU provider and secure wallet payment connection are required.";
+
+ message.className = "message error";
+}
+
+/* WALLET FUNDING */
+function showFundingNotice(){
+ el("walletMessage").textContent =
+  "Wallet funding will become available after a secure payment gateway is connected.";
+
+ el("walletMessage").className = "message error";
+}
+
+/* CHECK EXISTING LOGIN SESSION */
+async function checkSession(){
+ if(!smartpay){
+  showWelcome();
+  return;
+ }
+
+ try{
+  const {data,error} = await smartpay.auth.getSession();
+
+  if(error) throw error;
+
+  if(data.session){
+   showDashboard(data.session.user);
+  }else{
+   showWelcome();
+  }
+ }catch(error){
+  console.error("Session error:",error);
+  showWelcome();
+ }
+}
+
+/* START SMARTPAY */
+document.addEventListener("DOMContentLoaded",async function(){
+ if(initializeSupabase()){
+  await checkSession();
+
+  smartpay.auth.onAuthStateChange((event,session)=>{
+   if(event === "SIGNED_OUT"){
+    showWelcome();
+   }
+  });
+ }else{
+  showWelcome();
+ }
+});
 </script>
+
 </body>
 </html>
