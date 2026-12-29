@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartPay — Payment Dashboard</title>
+<style>
+:root{--green:#079b3b;--green2:#087d32;--pale:#e8f8ed;--ink:#172033;--muted:#667085;--line:#e2e7ec;--bg:#f5f8f6;--white:#fff;--shadow:0 8px 28px rgba(16,24,40,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:1180px;margin:auto;min-height:100vh;display:grid;grid-template-columns:245px 1fr;background:#fff;box-shadow:var(--shadow)}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:850;color:var(--green);padding:0 9px}.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-size:23px}.nav-label{font-size:11px;letter-spacing:1.1px;color:#98a2b3;font-weight:800;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:12px;color:#475467;font-weight:650;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:var(--pale);color:var(--green2)}.nav .ico{width:22px;text-align:center;font-size:18px}.sidebar-bottom{margin-top:auto;border:1px solid #d8f0df;background:#f4fcf6;padding:15px;border-radius:15px;font-size:13px;color:#476252}.main{min-width:0;background:#fbfcfb}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.topbar-title{font-size:18px;font-weight:750}.top-actions{display:flex;align-items:center;gap:17px}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:12px;width:40px;height:40px}.avatar{width:39px;height:39px;border-radius:50%;background:#d9f4e1;color:var(--green2);display:grid;place-items:center;font-weight:800}.content{padding:30px 34px 50px;max-width:1050px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:15px}.welcome h1{font-size:25px;margin:0 0 5px}.welcome p{margin:0;color:var(--muted);font-size:14px}.date-pill{border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:#667085;font-size:12px;background:#fff}.balance{background:linear-gradient(115deg,#079b3b,#087d32);color:#fff;border-radius:20px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:0 12px 25px rgba(7,155,59,.16)}.balance small{opacity:.83;font-weight:600}.balance h2{font-size:34px;margin:7px 0 0;letter-spacing:-1px}.balance .wallet-icon{font-size:34px;background:#ffffff24;border-radius:15px;padding:12px}.btn{border:0;border-radius:12px;padding:12px 19px;font-weight:750;transition:.15s}.btn:hover{transform:translateY(-1px)}.btn-white{background:#fff;color:var(--green2)}.btn-green{background:var(--green);color:#fff}.btn-outline{border:1.5px solid var(--green);color:var(--green2);background:#fff}.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 14px}.section-head h2{font-size:18px;margin:0}.section-head span{font-size:13px;color:var(--muted)}.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.service{border:1px solid var(--line);background:#fff;border-radius:16px;padding:20px 13px;text-align:left;min-height:142px;transition:.18s}.service:hover{border-color:var(--green);box-shadow:0 8px 22px rgba(7,155,59,.09);transform:translateY(-2px)}.service .sico{width:43px;height:43px;border-radius:13px;background:var(--pale);display:grid;place-items:center;font-size:22px;margin-bottom:13px}.service b{display:block;font-size:14px;margin-bottom:4px}.service small{color:var(--muted);font-size:12px}.lower-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:17px;margin-top:27px}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px}.panel h3{font-size:15px;margin:0 0 16px}.transaction{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #f0f2f4;gap:10px}.tx-left{display:flex;align-items:center;gap:11px}.tx-icon{width:37px;height:37px;border-radius:11px;background:#effaf2;display:grid;place-items:center}.tx-left b{display:block;font-size:13px}.tx-left small{font-size:11px;color:var(--muted)}.amount{font-size:13px;font-weight:750}.positive{color:var(--green2)}.quick-list{display:grid;gap:10px}.quick{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:650}.quick span:last-child{color:var(--green2)}
+.page-title{display:flex;align-items:center;gap:12px;margin-bottom:22px}.back{width:39px;height:39px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:20px}.page-title h1{font-size:23px;margin:0}.page-title p{margin:4px 0 0;color:var(--muted);font-size:13px}.form-card{max-width:650px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}.hero-icon{width:72px;height:72px;border-radius:22px;background:var(--pale);display:grid;place-items:center;font-size:34px;margin:0 auto 14px}.form-card h2{text-align:center;margin:0 0 5px;font-size:22px}.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 23px}.provider-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:20px}.provider{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff;text-align:left;font-weight:750;display:flex;align-items:center;gap:12px}.provider .logo{width:42px;height:42px;border-radius:12px;background:#f0f7f2;display:grid;place-items:center;font-size:21px}.provider .logo:has(svg){width:66px;min-width:66px;height:46px;background:#fff;padding:2px;border-radius:8px}.provider .logo svg{display:block;width:100%;height:100%;overflow:visible}.provider .logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.provider.selected{border:2px solid var(--green);background:#f4fcf6;padding:14px}.field{margin:15px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;padding:13px 14px;border:1px solid #d7dee5;border-radius:11px;outline:none;background:#fff}.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #079b3b18}.plans{display:grid;gap:9px;margin:17px 0}.plan{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}.plan.selected{border:1.5px solid var(--green);background:#f5fcf7}.plan strong{font-size:14px}.plan small{color:var(--muted)}.plan input{accent-color:var(--green)}.full{width:100%;margin-top:12px}.method{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;margin:9px 0;cursor:pointer}.method.selected{border:1.5px solid var(--green);background:#f4fcf6}.method .micon{font-size:22px}.method b{font-size:14px;display:block}.method small{font-size:12px;color:var(--muted)}.amount-box{font-size:30px;font-weight:850;text-align:center;padding:17px;border:1px solid #d7dee5;border-radius:12px;margin:12px 0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:#fff;border-radius:25px;padding:9px 13px;font-size:12px;font-weight:700}.chip.active{background:var(--green);color:#fff;border-color:var(--green)}.summary{border:1px solid var(--line);border-radius:13px;padding:14px;margin:17px 0}.sumrow{display:flex;justify-content:space-between;padding:7px 0;font-size:13px}.notice{background:#e8f8ed;color:#21683a;border-radius:11px;padding:12px;font-size:12px;margin:15px 0}.success{text-align:center;padding:15px 0}.success-mark{width:85px;height:85px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:48px;margin:0 auto 18px}.success h2{font-size:23px}.success p{color:var(--muted);line-height:1.55}.pin-code{background:#e8f8ed;border:1px solid #b8e8c5;padding:15px;border-radius:12px;font-size:20px;font-weight:850;letter-spacing:2px;margin:18px 0}.hidden{display:none!important}.mobile-nav{display:none}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{height:64px;padding:0 18px}.content{padding:23px 18px 90px}.services{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.mobile-nav button{border:0;background:none;color:#667085;font-size:10px;display:grid;gap:3px;justify-items:center}.mobile-nav button span{font-size:19px}.mobile-nav button.active{color:var(--green);font-weight:800}.date-pill{display:none}}
+@media(max-width:480px){.welcome h1{font-size:21px}.balance{padding:19px}.balance h2{font-size:29px}.balance .btn{padding:10px 12px;font-size:12px}.form-card{padding:19px}.provider-grid{grid-template-columns:1fr}.service{min-height:130px;padding:15px 12px}}
+
+.auth-screen{min-height:100vh;background:radial-gradient(circle at 10% 5%,#e8f8ed 0,transparent 34%),#f7faf8;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.auth-wrap{width:min(100%,490px)}.auth-brand{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--green);font-size:27px;font-weight:850;margin-bottom:22px}.auth-card{background:#fff;border:1px solid #e4ebe6;border-radius:23px;padding:30px;box-shadow:0 18px 55px rgba(16,50,28,.09)}
+.auth-card h1{font-size:25px;text-align:center;margin:0 0 7px}.auth-intro{text-align:center;color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 24px}
+.auth-card .field{margin:14px 0}.auth-card .field label{font-size:12px}.auth-card .field input{padding:14px 13px}.auth-submit{width:100%;margin-top:13px;padding:14px}.auth-switch{text-align:center;color:var(--muted);font-size:13px;margin:19px 0 0}.text-link{border:0;background:none;color:var(--green2);font-weight:800;padding:4px}.auth-foot{text-align:center;color:#98a2b3;font-size:11px;margin:16px 0 0}.auth-error{display:none;background:#fff1f0;color:#b42318;border:1px solid #ffd5d2;padding:10px 12px;border-radius:10px;font-size:12px;margin:12px 0}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:22px 0}.pin-dots span{width:13px;height:13px;border-radius:50%;background:#e3e9e5}.pin-dots span.filled{background:var(--green)}
+@media(max-width:520px){.auth-card{padding:23px 19px}.auth-screen{align-items:flex-start;padding-top:32px}.auth-brand{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<section class="auth-screen" id="authScreen">
+  <div class="auth-wrap">
+    <div class="auth-brand"><div class="brand-mark">▣</div>SmartPay</div>
+    <div class="auth-card" id="authCard"></div>
+    <div class="auth-foot">Secure payments made simple · SmartPay</div>
+  </div>
+</section>
+<div class="app hidden" id="mainApp">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">▣</div>SmartPay</div>
+  <div><div class="nav-label">MENU</div><nav class="nav" id="sideNav">
+    <button class="active" data-page="home"><span class="ico">⌂</span>Dashboard</button>
+    <button data-page="airtime"><span class="ico">▣</span>Airtime</button>
+    <button data-page="data"><span class="ico">◎</span>Data bundles</button>
+    <button data-page="electricity"><span class="ico">ϟ</span>Electricity</button>
+    <button data-page="cable"><span class="ico">▣</span>Cable TV</button>
+    <button data-page="school"><span class="ico">🎓</span>School PIN</button>
+    <button data-page="wallet"><span class="ico">▰</span>Fund wallet</button>
+  </nav></div>
+  <div><div class="nav-label">ACCOUNT</div><nav class="nav">
+    <button data-page="history"><span class="ico">◷</span>Transaction history</button>
+    <button data-page="profile"><span class="ico">♙</span>My profile</button>
+  </nav></div>
+  <div class="sidebar-bottom"><b>Need help?</b><p style="margin:6px 0 0">Contact SmartPay support for assistance with your transactions.</p></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="topbar-title" id="topTitle">Dashboard</div><div class="top-actions"><button class="icon-btn" aria-label="Notifications">♧</button><div class="avatar">B</div></div></header>
+<div class="content" id="content"></div>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav">
+<button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="history"><span>◷</span>History</button><button data-page="wallet"><span>▰</span>Wallet</button><button data-page="profile"><span>♙</span>Profile</button>
+</nav>
+<script>
+
+const authCard=document.getElementById('authCard');
+function authError(msg){const e=document.getElementById('authError');if(e){e.textContent=msg;e.style.display='block';}}
+function showAuth(mode){
+ document.body.classList.add('auth-mode');
+ document.getElementById('authScreen').classList.remove('hidden');
+ document.getElementById('mainApp').classList.add('hidden');
+ document.getElementById('mobileNav').classList.add('hidden');
+ if(mode==='signup'){
+ authCard.innerHTML=`<h1>Create your SmartPay account</h1><p class="auth-intro">Join SmartPay to manage airtime, data, bills and wallet payments in one place.</p>
+ <div id="authError" class="auth-error"></div>
+ <form id="signupForm">
+ <div class="field"><label>Full name</label><input id="regName" autocomplete="name" placeholder="Enter your full name" required></div>
+ <div class="field"><label>Email address</label><input id="regEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+ <div class="field"><label>Phone number</label><input id="regPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="08012345678" required></div>
+ <div class="field"><label>Create password</label><input id="regPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></div>
+ <div class="field"><label>Confirm password</label><input id="regConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Enter password again" required></div>
+ <div class="field"><label>Create 6-digit security PIN</label><input id="regPin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6 digits" required></div>
+ <button class="btn btn-green auth-submit" type="submit">Create Account</button></form>
+ <p class="auth-switch">Already have an account? <button class="text-link" onclick="showAuth('login')">Log in</button></p>`;
+ document.getElementById('signupForm').onsubmit=(ev)=>{
+  ev.preventDefault();
+  const name=document.getElementById('regName').value.trim(),email=document.getElementById('regEmail').value.trim(),phone=document.getElementById('regPhone').value.trim(),pw=document.getElementById('regPassword').value,confirm=document.getElementById('regConfirm').value,pin=document.getElementById('regPin').value;
+  if(pw.length<8)return authError('Your password must contain at least 8 characters.');
+  if(pw!==confirm)return authError('The passwords do not match.');
+  if(!/^[0-9]{6}$/.test(pin))return authError('Your security PIN must contain exactly 6 digits.');
+  const user={name,email,phone};
+  localStorage.setItem('smartpay_demo_user',JSON.stringify(user));
+  localStorage.setItem('smartpay_demo_password',pw);
+  localStorage.setItem('smartpay_demo_pin',pin);
+  showAuth('created');
+ };
+ }else if(mode==='login'){
+ authCard.innerHTML=`<h1>Welcome back</h1><p class="auth-intro">Log in to continue to your SmartPay account.</p><div id="authError" class="auth-error"></div>
+ <form id="loginForm"><div class="field"><label>Email address or phone number</label><input id="loginIdentity" autocomplete="username" placeholder="Email or phone number" required></div>
+ <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+ <div style="text-align:right"><button type="button" class="text-link" onclick="showAuth('forgot')">Forgot password?</button></div>
+ <button class="btn btn-green auth-submit" type="submit">Log In</button></form>
+ <p class="auth-switch">New to SmartPay? <button class="text-link" onclick="showAuth('signup')">Create an account</button></p>`;
+ document.getElementById('loginForm').onsubmit=(ev)=>{ev.preventDefault();const u=JSON.parse(localStorage.getItem('smartpay_demo_user')||'null');const identity=document.getElementById('loginIdentity').value.trim().toLowerCase();const pw=document.getElementById('loginPassword').value;if(!u||!(identity===u.email.toLowerCase()||identity===u.phone)||pw!==localStorage.getItem('smartpay_demo_password'))return authError('We could not verify those login details. Create an account first or check your details.');showAuth('pin');};
+ }else if(mode==='created'){
+ const u=JSON.parse(localStorage.getItem('smartpay_demo_user')||'{}');
+ authCard.innerHTML=`<div class="success"><div class="success-mark">✓</div><h2>Account created!</h2><p>Welcome to SmartPay, ${escapeText(u.name||'there')}. Your demo account is ready.</p></div><button class="btn btn-green auth-submit" id="continueToSmartPay" type="button">Continue to SmartPay</button><p class="auth-foot">Demo account created on this browser. Live verification will be connected in production.</p>`;
+ document.getElementById('continueToSmartPay').addEventListener('click',()=>enterApp(u.name||'Customer'));
+ }else if(mode==='pin'){
+ const u=JSON.parse(localStorage.getItem('smartpay_demo_user')||'{}');
+ authCard.innerHTML=`<h1>Secure PIN access</h1><p class="auth-intro">Hello, ${escapeText(u.name||'Customer')}. Enter your 6-digit security PIN to continue.</p><div id="authError" class="auth-error"></div><div class="field"><label>6-digit security PIN</label><input id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter your PIN" autocomplete="off"></div><button class="btn btn-green auth-submit" onclick="verifyDemoPin()">Unlock SmartPay</button><p class="auth-switch"><button class="text-link" onclick="showAuth('login')">Back to login</button></p>`;
+ }else if(mode==='forgot'){
+ authCard.innerHTML=`<h1>Reset your password</h1><p class="auth-intro">Enter your registered email address. Password recovery will be connected when the live backend is added.</p><div id="authError" class="auth-error"></div><div class="field"><label>Email address</label><input id="forgotEmail" type="email" placeholder="you@example.com"></div><button class="btn btn-green auth-submit" onclick="authError('Password reset delivery is not connected in this design preview.')">Continue</button><p class="auth-switch"><button class="text-link" onclick="showAuth('login')">Back to login</button></p>`;
+ }
+}
+function verifyDemoPin(){const pin=document.getElementById('loginPin').value;if(!/^[0-9]{6}$/.test(pin)||pin!==localStorage.getItem('smartpay_demo_pin'))return authError('Incorrect PIN. Please try again.');const u=JSON.parse(localStorage.getItem('smartpay_demo_user')||'{}');enterApp(u.name||'Customer');}
+function enterStoredApp(){const u=JSON.parse(localStorage.getItem('smartpay_demo_user')||'{}');enterApp(u.name||'Customer');}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function enterApp(name){
+ document.body.classList.remove('auth-mode');
+ document.getElementById('authScreen').classList.add('hidden');
+ document.getElementById('mainApp').classList.remove('hidden');
+ document.getElementById('mobileNav').classList.remove('hidden');
+ localStorage.setItem('smartpay_demo_session','active');
+ go('home');
+ const heading=document.querySelector('.welcome h1');
+ if(heading) heading.textContent='Welcome, '+name+' 👋';
+}
+function logout(){
+ localStorage.removeItem('smartpay_demo_session');
+ selected={};
+ showAuth('login');
+}
+
+const content=document.getElementById('content');
+let page='home',balance=Number(localStorage.getItem('smartpay_demo_balance')||500),selected={},
+history=(()=>{try{return JSON.parse(localStorage.getItem('smartpay_demo_history')||'[]')}catch(e){return []}})();
+function saveDemoState(){
+ localStorage.setItem('smartpay_demo_balance',String(balance));
+ localStorage.setItem('smartpay_demo_history',JSON.stringify(history));
+}
+const naira=n=>'₦'+Number(n).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
+const services=[
+ ['airtime','📱','Airtime','Buy airtime instantly'],['data','🌐','Data','Purchase data bundles'],
+ ['electricity','⚡','Electricity','Pay electricity bills'],['cable','📺','Cable TV','Renew TV subscription'],
+ ['school','🎓','School PIN','Get examination PIN'],['wallet','▰','Wallet','Fund your wallet']
+];
+function go(p){page=p;render();document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('topTitle').textContent=({home:'Dashboard',airtime:'Buy Airtime',data:'Data Bundles',electricity:'Electricity Payment',cable:'Cable TV',school:'School PIN',wallet:'Fund Wallet',history:'Transaction History',profile:'My Profile'})[p]||'SmartPay';window.scrollTo(0,0)}
+function shell(title,subtitle,icon,body){return `<div class="page-title"><button class="back" onclick="go('home')">←</button><div><h1>${title}</h1><p>${subtitle}</p></div></div><section class="form-card"><div class="hero-icon">${icon}</div>${body}</section>`}
+function home(){return `<div class="welcome"><div><h1>Welcome, Blessing 👋</h1><p>Manage your payments with ease.</p></div><div class="date-pill">● Account overview</div></div>
+<div class="balance"><div><small>YOUR WALLET BALANCE</small><h2>${naira(balance)}</h2></div><div style="display:flex;align-items:center;gap:13px"><div class="wallet-icon">▰</div><button class="btn btn-white" onclick="go('wallet')">Fund Wallet</button></div></div>
+<div class="section-head"><h2>Our Services</h2><span>Select a service to continue</span></div>
+<div class="services">${services.map(s=>`<button class="service" onclick="go('${s[0]}')"><div class="sico">${s[1]}</div><b>${s[2]}</b><small>${s[3]}</small></button>`).join('')}</div>
+<div class="lower-grid"><section class="panel"><h3>Recent transactions</h3>${history.length?history.slice(-4).reverse().map(t=>tx(t)).join(''):`<p style="color:#667085;font-size:13px">Your recent transactions will appear here.</p>`}</section><section class="panel"><h3>Quick actions</h3><div class="quick-list"><button class="quick" onclick="go('airtime')">Buy airtime <span>→</span></button><button class="quick" onclick="go('data')">Buy data <span>→</span></button><button class="quick" onclick="go('electricity')">Pay electricity <span>→</span></button><button class="quick" onclick="go('school')">School PIN <span>→</span></button></div></section></div>`}
+function tx(t){return `<div class="transaction"><div class="tx-left"><div class="tx-icon">${t.icon}</div><div><b>${t.name}</b><small>${t.date} · ${t.status}</small></div></div><div class="amount ${t.type==='credit'?'positive':''}">${t.type==='credit'?'+':'−'}${naira(t.amount)}</div></div>`}
+function networkLogo(name){
+ const logos={
+  'MTN':'https://upload.wikimedia.org/wikipedia/commons/2/2a/MTN_2022_logo.svg',
+  'Airtel':'https://upload.wikimedia.org/wikipedia/commons/d/da/Airtel_Africa_logo.svg',
+  'Glo':'https://upload.wikimedia.org/wikipedia/commons/8/86/GloLogo.png',
+  '9mobile':'https://logowik.com/content/uploads/images/9-mobile6691.logowik.com.webp'
+ };
+ const src=logos[name];
+ return src?`<img src="${src}" alt="${name} official logo" loading="lazy" referrerpolicy="no-referrer">`:`<span>${name}</span>`;
+}
+function providers(items){return `<div class="provider-grid">${items.map((x,i)=>`<button class="provider ${selected.provider===x[0]?'selected':''}" onclick="selected.provider='${x[0]}';render()"><span class="logo">${['MTN','Airtel','Glo','9mobile'].includes(x[0])?networkLogo(x[0]):x[1]}</span><span>${x[0]}</span></button>`).join('')}</div>`}
+function dataPage(){return shell('Buy Data','Select your network provider.','🌐',`${providers([['MTN','🟡'],['Airtel','🔴'],['Glo','🟢'],['9mobile','🟩']])}<button class="btn btn-green full" onclick="if(!selected.provider)alert('Choose a network first');else go('dataPlans')">Next</button>`)}
+function plansPage(){let plans=[['1GB','₦1,000'],['2GB','₦1,500'],['3GB','₦2,000'],['5GB','₦3,000'],['10GB','₦5,000']];return shell(selected.provider+' Data','Select a data plan.','🌐',`<div class="plans">${plans.map((p,i)=>`<label class="plan ${selected.plan===i?'selected':''}"><span><strong>${p[0]}</strong><br><small>${p[1]}</small></span><input type="radio" name="plan" ${selected.plan===i?'checked':''} onchange="selected.plan=${i}"></label>`).join('')}</div><div class="field"><label>Phone number</label><input id="phone" placeholder="08012345678" inputmode="numeric"></div><button class="btn btn-green full" onclick="purchase('Data bundle', [1000,1500,2000,3000,5000][selected.plan??0], '🌐')">Continue</button>`)}
+function airtime(){return shell('Buy Airtime','Choose a network and enter the amount.','📱',`${providers([['MTN','🟡'],['Airtel','🔴'],['Glo','🟢'],['9mobile','🟩']])}<div class="field"><label>Phone number</label><input id="phone" placeholder="08012345678" inputmode="numeric"></div><div class="field"><label>Amount (₦)</label><input id="amount" type="number" placeholder="Enter amount"></div><button class="btn btn-green full" onclick="purchase('Airtime',val('amount'),'📱')">Continue</button>`)}
+function electricity(){return shell('Electricity Payment','Select your DisCo and enter meter details.','⚡',`${providers([['AEDC','🔵'],['EKEDC','🟠'],['Ikeja Electric','🟢'],['PHCN','🔷']])}<div class="field"><label>Meter type</label><select id="meterType"><option>Prepaid</option><option>Postpaid</option></select></div><div class="field"><label>Meter number</label><input id="meter" placeholder="Enter meter number"></div><div class="field"><label>Amount (₦)</label><input id="amount" type="number" placeholder="Enter amount"></div><button class="btn btn-green full" onclick="purchase('Electricity bill',val('amount'),'⚡')">Continue</button>`)}
+function cable(){return shell('Cable TV','Choose your provider and package.','📺',`${providers([['DStv','🔵'],['GOtv','🔴'],['StarTimes','🔶'],['TStv','🌈']])}<div class="field"><label>Smartcard / IUC number</label><input id="meter" placeholder="Enter decoder number"></div><div class="field"><label>Select package</label><select id="package"><option value="2800">Compact — ₦2,800</option><option value="3900">Compact Plus — ₦3,900</option><option value="7500">Premium — ₦7,500</option><option value="11500">Premium Plus — ₦11,500</option></select></div><button class="btn btn-green full" onclick="purchase('Cable TV subscription',val('package'),'📺')">Continue</button>`)}
+function school(){return shell('School PIN','Select your examination provider.','🎓',`${providers([['JAMB','🎓'],['WAEC','🌟'],['NECO','📚'],['KNEC','🏫']])}<div class="field"><label>Email address</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Phone number</label><input id="phone" placeholder="08012345678"></div><div class="field"><label>Amount (₦)</label><input id="amount" type="number" placeholder="Enter amount"></div><button class="btn btn-green full" onclick="purchase('School PIN',val('amount'),'🎓')">Continue</button>`)}
+function wallet(){return shell('Fund Your Wallet','Choose a funding method and amount.','▰',`${[['Bank Transfer','🏦','Fund from your bank'],['Card Payment','💳','Use your debit/credit card'],['USSD','▦','Dial your bank USSD code'],['Mobile Money','📲','Use your mobile wallet']].map((m,i)=>`<div class="method ${selected.method===m[0]?'selected':''}" onclick="selected.method='${m[0]}';render()"><span class="micon">${m[1]}</span><div><b>${m[0]}</b><small>${m[2]}</small></div><span style="margin-left:auto">›</span></div>`).join('')}<div class="field"><label>Amount to add (₦)</label><input id="amount" type="number" value="${selected.walletAmount||1000}" oninput="selected.walletAmount=this.value"></div><div class="chips">${[500,1000,2000,5000,10000,20000].map(n=>`<button class="chip ${Number(selected.walletAmount||1000)===n?'active':''}" onclick="selected.walletAmount=${n};render()">${naira(n).replace('.00','')}</button>`).join('')}</div><button class="btn btn-green full" onclick="walletConfirm()">Proceed</button>`)}
+function walletConfirm(){let a=Number(selected.walletAmount||1000);if(!selected.method)return alert('Choose a funding method first');if(a<100)return alert('Enter a valid amount');showConfirm('Wallet top up',a,'▰',()=>{balance+=a;history.push({name:'Wallet funding',amount:a,type:'credit',icon:'▰',date:new Date().toLocaleDateString(),status:'Demo success'});saveDemoState();success('Wallet funded successfully',`${naira(a)} has been added to your wallet.`,`New wallet balance: ${naira(balance)}`)})}
+function val(id){return Number(document.getElementById(id)?.value||0)}
+function purchase(name,amount,icon){if(!selected.provider)return alert('Please select a provider');if(!amount||amount<=0)return alert('Please enter a valid amount or select a plan');showConfirm(name,amount,icon,()=>{history.push({name,amount,type:'debit',icon,date:new Date().toLocaleDateString(),status:'Demo success'});saveDemoState();success('Purchase successful',`Your ${name.toLowerCase()} demo transaction has been completed.`,'Demo transaction only — no real service was purchased.')})}
+function showConfirm(name,amount,icon,done){content.innerHTML=shell('Confirm Payment','Review your transaction details.',icon,`<div class="summary"><div class="sumrow"><span>Service</span><b>${name}</b></div><div class="sumrow"><span>Provider / Method</span><b>${selected.provider||selected.method||'SmartPay'}</b></div><div class="sumrow"><span>Amount</span><b>${naira(amount)}</b></div><div class="sumrow"><span>Wallet balance</span><b>${naira(balance)}</b></div></div><div class="notice">This is a design preview. No money will be charged and no external provider will be contacted.</div><button class="btn btn-green full" id="confirmBtn">Confirm demo transaction</button><button class="btn btn-outline full" onclick="go('home')">Cancel</button>`);document.getElementById('confirmBtn').onclick=done}
+function success(title,desc,extra){content.innerHTML=`<section class="form-card success"><div class="success-mark">✓</div><h2>${title}</h2><p>${desc}</p><div class="pin-code">${extra}</div><button class="btn btn-green full" onclick="go('home')">Back to Dashboard</button><button class="btn btn-outline full" onclick="go('history')">View History</button></section>`}
+function historyPage(){return `<div class="page-title"><div><h1>Transaction History</h1><p>Review your recent SmartPay activity.</p></div></div><section class="panel">${history.length?history.slice().reverse().map(t=>tx(t)).join(''):'<p style="color:#667085">No transactions yet. Your activity will appear here.</p>'}</section>`}
+function profile(){return shell('My Profile','Your account information.','♙',`<div class="field"><label>Full name</label><input value="Blessing Ajao"></div><div class="field"><label>Email address</label><input value="blessing@example.com"></div><div class="field"><label>Phone number</label><input value="08012345678"></div><button class="btn btn-green full" onclick="alert('Profile editing is a preview only.')">Save changes</button><button class="btn btn-outline full" onclick="logout()">Log out</button>`)}
+function render(){content.innerHTML=page==='home'?home():page==='data'?dataPage():page==='dataPlans'?plansPage():page==='airtime'?airtime():page==='electricity'?electricity():page==='cable'?cable():page==='school'?school():page==='wallet'?wallet():page==='history'?historyPage():page==='profile'?profile():home()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));showAuth(localStorage.getItem('smartpay_demo_user') ? 'login' : 'signup');
+</script>
+</body>
+</html>
