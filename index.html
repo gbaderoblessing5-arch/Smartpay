@@ -65,6 +65,61 @@ border-radius:50%;
 background:white;font-size:19px;
 }
 
+/* SMALL PAGE HEADER */
+.page-topbar{
+display:flex;
+align-items:center;
+gap:11px;
+background:white;
+padding:13px 16px;
+border-bottom:1px solid var(--line);
+}
+
+.back-btn{
+width:34px;
+height:34px;
+border:1px solid var(--line);
+border-radius:50%;
+background:white;
+color:var(--green);
+font-size:21px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+}
+
+.page-brand{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.page-mini-logo{
+width:30px;
+height:30px;
+background:var(--green);
+color:white;
+border-radius:9px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:16px;
+font-weight:bold;
+}
+
+.page-brand-name{
+font-size:15px;
+font-weight:800;
+color:var(--green);
+}
+
+.page-heading{
+font-size:16px;
+font-weight:700;
+margin-left:auto;
+}
+
 main{padding:16px}
 .greeting{margin:8px 0 18px}
 .greeting small{color:var(--muted);font-size:13px}
@@ -328,6 +383,15 @@ body{padding:15px 0}
 
 <!-- SERVICES -->
 <section class="page" id="servicesPage">
+  <div class="page-topbar">
+    <button class="back-btn" onclick="goBack()">‹</button>
+    <div class="page-brand">
+      <div class="page-mini-logo">S</div>
+      <span class="page-brand-name">SmartPay</span>
+    </div>
+    <span class="page-heading">Services</span>
+  </div>
+
   <div class="greeting">
     <small>SmartPay</small><h2>All Services</h2>
   </div>
@@ -359,6 +423,15 @@ body{padding:15px 0}
 
 <!-- HISTORY -->
 <section class="page" id="historyPage">
+  <div class="page-topbar">
+    <button class="back-btn" onclick="goBack()">‹</button>
+    <div class="page-brand">
+      <div class="page-mini-logo">S</div>
+      <span class="page-brand-name">SmartPay</span>
+    </div>
+    <span class="page-heading">History</span>
+  </div>
+
   <div class="greeting">
     <small>Account activity</small><h2>Transaction History</h2>
   </div>
@@ -369,6 +442,15 @@ body{padding:15px 0}
 
 <!-- WALLET -->
 <section class="page" id="walletPage">
+  <div class="page-topbar">
+    <button class="back-btn" onclick="goBack()">‹</button>
+    <div class="page-brand">
+      <div class="page-mini-logo">S</div>
+      <span class="page-brand-name">SmartPay</span>
+    </div>
+    <span class="page-heading">Wallet</span>
+  </div>
+
   <div class="greeting">
     <small>Manage your funds</small><h2>My Wallet</h2>
   </div>
@@ -391,6 +473,15 @@ body{padding:15px 0}
 
 <!-- PROFILE -->
 <section class="page" id="profilePage">
+  <div class="page-topbar">
+    <button class="back-btn" onclick="goBack()">‹</button>
+    <div class="page-brand">
+      <div class="page-mini-logo">S</div>
+      <span class="page-brand-name">SmartPay</span>
+    </div>
+    <span class="page-heading">Profile</span>
+  </div>
+
   <div class="greeting">
     <small>Manage your account</small><h2>My Profile</h2>
   </div>
@@ -413,6 +504,15 @@ body{padding:15px 0}
 
 <!-- SERVICE DETAILS -->
 <section class="page" id="servicePage">
+  <div class="page-topbar">
+    <button class="back-btn" onclick="goBack()">‹</button>
+    <div class="page-brand">
+      <div class="page-mini-logo">S</div>
+      <span class="page-brand-name">SmartPay</span>
+    </div>
+    <span class="page-heading" id="serviceTopTitle">Service</span>
+  </div>
+
   <div class="greeting">
     <small>SmartPay services</small><h2 id="serviceTitle">Service</h2>
   </div>
@@ -448,14 +548,20 @@ body{padding:15px 0}
     <div id="serviceFields"></div>
 
     <button class="primary-btn" onclick="submitService()">Continue</button>
-    <button class="primary-btn"
-      style="background:white;color:var(--green);border:1px solid var(--green)"
-      onclick="openPage('servicesPage')">Go Back</button>
   </div>
 </section>
 
 <!-- LOGIN / SIGNUP -->
 <section class="page" id="authPage">
+  <div class="page-topbar">
+    <button class="back-btn" onclick="goBack()">‹</button>
+    <div class="page-brand">
+      <div class="page-mini-logo">S</div>
+      <span class="page-brand-name">SmartPay</span>
+    </div>
+    <span class="page-heading">Account</span>
+  </div>
+
   <div class="greeting">
     <small>Welcome to SmartPay</small><h2 id="authTitle">Sign In</h2>
   </div>
@@ -499,13 +605,7 @@ body{padding:15px 0}
 
 </div>
 </body>
-<!-- SUPABASE CONNECTION -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-
-<script>
-/* SMARTPAY DATABASE CONFIGURATION */
-
+/* SUPABASE CONNECTION */
 const SUPABASE_URL = window.SMARTPAY_CONFIG?.SUPABASE_URL;
 const SUPABASE_ANON_KEY = window.SMARTPAY_CONFIG?.SUPABASE_ANON_KEY;
 
@@ -520,42 +620,17 @@ let currentService = "";
 let selectedNetwork = "";
 let serviceCatalogue = [];
 
-/* GENERAL FUNCTIONS */
-
-function money(value) {
-  return "₦" + Number(value || 0).toLocaleString("en-NG", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
-}
-
-function safeText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-}
-
-function showNotice(message) {
-  const notice = document.getElementById("notice");
-  if (!notice) return;
-
-  notice.textContent = message;
-  notice.style.display = "block";
-
-  clearTimeout(window.smartPayNoticeTimer);
-
-  window.smartPayNoticeTimer = setTimeout(() => {
-    notice.style.display = "none";
-  }, 3000);
-}
-
-/* PAGE NAVIGATION */
+/* PAGE HISTORY FOR BACK ARROW */
+let smartPayPageHistory = ["homePage"];
 
 function openPage(pageId, clickedButton) {
+  const currentPage = document.querySelector(".page.active");
+  const currentId = currentPage?.id;
+
+  if (currentId && currentId !== pageId) {
+    smartPayPageHistory.push(pageId);
+  }
+
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
@@ -587,14 +662,86 @@ function openPage(pageId, clickedButton) {
   }
 
   const nav = document.getElementById("bottomNav");
+  if (nav) nav.style.display = pageId === "authPage" ? "none" : "grid";
 
-  if (nav) {
-    nav.style.display = pageId === "authPage" ? "none" : "grid";
+  window.scrollTo(0, 0);
+}
+
+/* BACK ARROW */
+function goBack() {
+  if (smartPayPageHistory.length > 1) {
+    smartPayPageHistory.pop();
+    const previousPage = smartPayPageHistory[
+      smartPayPageHistory.length - 1
+    ];
+
+    document.querySelectorAll(".page").forEach(page => {
+      page.classList.remove("active");
+    });
+
+    document.getElementById(previousPage)?.classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach(button => {
+      button.classList.remove("active");
+    });
+
+    const indexes = {
+      homePage: 0,
+      servicesPage: 1,
+      historyPage: 2,
+      walletPage: 3,
+      profilePage: 4
+    };
+
+    const index = indexes[previousPage];
+    if (index !== undefined) {
+      document.querySelectorAll(".nav-item")[index]
+        ?.classList.add("active");
+    }
+
+    const nav = document.getElementById("bottomNav");
+    if (nav) nav.style.display =
+      previousPage === "authPage" ? "none" : "grid";
+
+    window.scrollTo(0, 0);
+  } else {
+    openPage("homePage");
   }
 }
 
-/* LOGIN AND REGISTRATION */
+/* GENERAL FUNCTIONS */
+function money(value) {
+  return "₦" + Number(value || 0).toLocaleString("en-NG", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
 
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function showNotice(message) {
+  const notice = document.getElementById("notice");
+  if (!notice) return;
+
+  notice.textContent = message;
+  notice.style.display = "block";
+
+  clearTimeout(window.smartPayNoticeTimer);
+
+  window.smartPayNoticeTimer = setTimeout(() => {
+    notice.style.display = "none";
+  }, 3000);
+}
+
+/* LOGIN AND REGISTRATION */
 function toggleAuth() {
   authMode = authMode === "login" ? "signup" : "login";
 
@@ -666,8 +813,6 @@ async function authenticate() {
         await loadSmartPayAccount();
       } else {
         showNotice("Check your email to confirm your account.");
-        authMode = "signup";
-        toggleAuth();
       }
 
     } else {
@@ -693,10 +838,10 @@ async function authenticate() {
 }
 
 /* LOAD USER PROFILE AND WALLET */
-
 async function loadSmartPayAccount() {
   if (!db || !currentUser) return;
 
+  smartPayPageHistory = ["homePage"];
   openPage("homePage");
 
   try {
@@ -736,6 +881,8 @@ async function loadSmartPayAccount() {
     document.getElementById("overviewWallet").textContent = money(balance);
     document.getElementById("walletPageBalance").textContent = money(balance);
 
+    await loadTransactions();
+
   } catch (error) {
     console.error("Account loading error:", error);
     showNotice("Unable to load your profile or wallet.");
@@ -743,7 +890,6 @@ async function loadSmartPayAccount() {
 }
 
 /* UPDATE PROFILE */
-
 async function saveProfile() {
   if (!db || !currentUser) {
     showNotice("Please sign in first.");
@@ -786,7 +932,6 @@ async function saveProfile() {
 }
 
 /* TRANSACTION HISTORY */
-
 async function loadTransactions() {
   if (!db || !currentUser) return;
 
@@ -847,7 +992,6 @@ function renderTransactions(items) {
 }
 
 /* SIGN OUT */
-
 async function logout() {
   if (!db) return;
 
@@ -860,17 +1004,15 @@ async function logout() {
 
   currentUser = null;
   currentProfile = null;
+  smartPayPageHistory = ["authPage"];
 
-  openPage("authPage");
   authMode = "login";
-
   document.getElementById("authTitle").textContent = "Sign In";
   document.getElementById("signupFields").style.display = "none";
 
+  openPage("authPage");
   showNotice("You have signed out.");
 }
-</script>
-<script>
 /* SMARTPAY VTU SERVICE CONNECTION */
 
 const SERVICE_MAP = {
@@ -929,8 +1071,10 @@ async function openService(service) {
   selectedNetwork = "";
   serviceCatalogue = [];
 
-  document.getElementById("serviceTitle").textContent =
-    SERVICE_NAMES[service] || "SmartPay Service";
+  const serviceName = SERVICE_NAMES[service] || "SmartPay Service";
+
+  document.getElementById("serviceTitle").textContent = serviceName;
+  document.getElementById("serviceTopTitle").textContent = serviceName;
 
   const networkPicker = document.getElementById("networkPicker");
   const provider = document.getElementById("serviceProvider");
@@ -1191,15 +1335,6 @@ function submitService() {
   );
 }
 
-/* LOAD TRANSACTIONS AND ACCOUNT */
-
-async function refreshSmartPay() {
-  if (!db || !currentUser) return;
-
-  await loadSmartPayAccount();
-  await loadTransactions();
-}
-
 /* CHECK LOGIN SESSION */
 
 async function initialiseSmartPay() {
@@ -1216,7 +1351,7 @@ async function initialiseSmartPay() {
 
     if (data.session) {
       currentUser = data.session.user;
-      await refreshSmartPay();
+      await loadSmartPayAccount();
     } else {
       openPage("authPage");
     }
@@ -1225,6 +1360,7 @@ async function initialiseSmartPay() {
       if (event === "SIGNED_OUT") {
         currentUser = null;
         currentProfile = null;
+        smartPayPageHistory = ["authPage"];
         openPage("authPage");
       }
     });
